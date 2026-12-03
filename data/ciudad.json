@@ -1,0 +1,1689 @@
+[
+  {
+    "id": "entrar",
+    "title": "Entrar y crear un personaje",
+    "group": "Primeros pasos",
+    "resources": [
+      "rp_loadingscreen",
+      "rp_characters",
+      "rp_core",
+      "rp_spawn",
+      "rp_world",
+      "rp_peds"
+    ],
+    "intro": "Crea la identidad con la que vas a vivir en Los Santos y escoge dónde empieza su historia.",
+    "who": "Necesitas FiveM y una cuenta admitida en la lista de acceso de Grand Theft Stories. La admisión te permite jugar. Los permisos de staff están reservados al propietario y a Laurodrix.",
+    "start": "Intenta conectar a Grand Theft Stories desde FiveM. Si es tu primera vez, ten a mano el aviso que aparece durante la conexión.",
+    "steps": [
+      "Si tu cuenta aún no está admitida, txAdmin muestra un código de solicitud. Pásaselo en privado al propietario o a Laurodrix en la comunidad. Cuando te confirmen la aprobación, vuelve a conectar con la misma cuenta.",
+      "Una vez admitido, deja que termine la pantalla de carga hasta ver el selector de personajes.",
+      "Elige una ranura disponible, crea el personaje y completa sus datos de identidad.",
+      "Escoge la vivienda inicial entre las disponibles. Ajusta el aspecto y la ropa en el editor.",
+      "Encuadra la foto del DNI. Puedes repetir la toma antes de confirmar. Completa y firma la historia de creación.",
+      "Con un personaje existente, pulsa Entrar, elige un destino disponible o Última ubicación y confirma Aparecer aquí. Espera a que cargue el mundo antes de caminar."
+    ],
+    "controls": [
+      "Ratón · pulsa las opciones del selector y los botones de confirmación."
+    ],
+    "test": {
+      "setup": "Para probar el alta hacen falta una cuenta pendiente, el propietario o Laurodrix y una ranura de personaje de ensayo. Para probar solo la reentrada basta un jugador admitido con personaje.",
+      "steps": [
+        "El jugador intenta conectar y entrega el código a staff. El propietario o Laurodrix lo contrasta en Allowlist de txAdmin y aprueba la solicitud acordada. El jugador vuelve a conectar con la misma cuenta.",
+        "Completa la creación o anota el último paso alcanzado.",
+        "Sal de forma normal y vuelve a entrar con ese personaje. Comprueba el aspecto, el destino y los objetos propios."
+      ],
+      "expect": "El selector distingue tus personajes. La entrada completa termina con control del personaje, HUD e inventario disponibles.",
+      "cleanup": "Sal del editor o vuelve al punto inicial. Utiliza una ranura de prueba acordada para el alta."
+    },
+    "issues": "Si vuelves a ver la solicitud, verifica con el staff que aprobó el código correspondiente a esa cuenta. Puedes copiar la plantilla pública y reportar el fallo de acceso antes de entrar. Oculta el código y los datos personales en el vídeo. Si falla la foto del DNI, graba la toma y el aviso al guardarla.",
+    "evidence": "03/12/2026, ZAP. El propietario llegó a la vista previa del DNI y observó un error al guardar. Falta confirmar allí el guardado y la apertura posterior de F2. La entrada por Última ubicación sí se vio el 20/11 en el perfil anterior."
+  },
+  {
+    "id": "interacciones",
+    "title": "Interactuar con el mundo y usar el radial",
+    "group": "Primeros pasos",
+    "resources": [
+      "ox_target",
+      "rp_ui"
+    ],
+    "intro": "Habla con personas, usa un objeto cercano o elige una acción propia.",
+    "who": "Cualquier jugador con personaje activo. Cada opción depende de la distancia, los objetos y el rol.",
+    "start": "Acércate y mira a un elemento interactivo hasta que aparezca la indicación en pantalla.",
+    "steps": [
+      "Pulsa E al ver la indicación. Si hay varias opciones se abre la lista contextual.",
+      "Selecciona la acción sobre ese objeto o persona. En una conversación, escoge una respuesta o despídete.",
+      "Para una acción de tu personaje, pulsa Ctrl izquierdo y elige una sección del radial. Vuelve al mundo al terminar."
+    ],
+    "controls": [
+      "E · pulsa ante el aviso de interacción, reasignable.",
+      "Ctrl izquierdo · pulsa para abrir o cerrar el radial, reasignable."
+    ],
+    "test": {
+      "setup": "Un jugador delante de un mostrador o de un encargado de empleo.",
+      "steps": [
+        "Observa la indicación, abre el menú y ciérralo.",
+        "Gírate o aléjate. Abre el radial y verifica que sus acciones se refieren a tu personaje."
+      ],
+      "expect": "El aviso sigue al objetivo. Al cerrar la interfaz recuperas la cámara y el movimiento.",
+      "cleanup": "Cierra los menús y aléjate del punto."
+    },
+    "issues": "Un modo de colocación o una pantalla con foco puede capturar la tecla. Termina ese modo y vuelve a mirar al objetivo.",
+    "evidence": "20/11/2026. Se observó el menú de interacción en comercios y el radial de objetos. Las opciones de cada oficio dependen del contexto."
+  },
+  {
+    "id": "hud-voz",
+    "title": "Leer el HUD y hablar por proximidad",
+    "group": "Primeros pasos",
+    "resources": [
+      "rp_hud",
+      "pma-voice"
+    ],
+    "intro": "Consulta tu estado y cambia hasta dónde te oyen en el mundo.",
+    "who": "Cualquier jugador con un personaje y micrófono configurado para hablar.",
+    "start": "Mira el HUD al aparecer y abre Voz en el radial.",
+    "steps": [
+      "Consulta vida, hambre, sed, estrés y voz a pie. Al conducir se añaden velocidad y datos del vehículo.",
+      "Elige Susurrar, Normal o Gritar. Habla con el control de voz configurado en tu cliente.",
+      "Con otro jugador, aléjate y comprueba cuándo deja de oírte. Recupera el alcance normal al acabar."
+    ],
+    "controls": [
+      "Ctrl izquierdo · pulsa y elige Voz.",
+      "La tecla de hablar se consulta en los ajustes de voz de tu cliente. Mantén tu tecla si usas pulsar para hablar."
+    ],
+    "test": {
+      "setup": "Dos jugadores en el mismo espacio, con micrófonos habilitados. Un vehículo opcional para comparar el HUD.",
+      "steps": [
+        "Hablad cerca en Normal y después a mayor distancia en Susurrar.",
+        "Sube al vehículo, baja y compara ambos estados del HUD."
+      ],
+      "expect": "La conversación sigue el alcance elegido. El velocímetro aparece al usar el vehículo.",
+      "cleanup": "Vuelve a Normal y aparca el vehículo usado."
+    },
+    "issues": "El volumen de tu micrófono y el alcance del personaje son ajustes distintos. Comprueba que los dos están en el mismo interior o mundo.",
+    "evidence": "20/11/2026. Se vieron los indicadores a pie y el velocímetro al conducir. Se comprobó la conexión de voz. El alcance entre dos jugadores requiere una prueba específica."
+  },
+  {
+    "id": "menu-personaje",
+    "title": "Perfil, organizaciones y vehículos",
+    "group": "Primeros pasos",
+    "resources": [
+      "rp_menu"
+    ],
+    "intro": "Revisa tu perfil, las organizaciones a las que perteneces y tus vehículos.",
+    "who": "Cualquier jugador con personaje. Las acciones de gestión dependen de sus permisos.",
+    "start": "Abre el menú del jugador.",
+    "steps": [
+      "Consulta en Perfil la información del personaje y los saldos.",
+      "En Organizaciones elige una de tus afiliaciones y, si vas a trabajar, márcala como activa. Ve luego al punto de fichaje de esa organización.",
+      "Consulta Vehículos y vuelve al mundo al cerrar el menú."
+    ],
+    "controls": [
+      "F12 · pulsa para abrir el menú, reasignable."
+    ],
+    "test": {
+      "setup": "Un jugador. Para comprobar la selección de empleo, usa un personaje que ya tenga dos afiliaciones.",
+      "steps": [
+        "Abre Perfil, cambia a Organizaciones y elige una activa.",
+        "Visita el punto de fichaje correspondiente y comprueba la organización propuesta."
+      ],
+      "expect": "El perfil pertenece al personaje seleccionado. Marcar una organización activa y fichar son pasos separados.",
+      "cleanup": "Desficha si abriste turno y vuelve a seleccionar la organización inicial."
+    },
+    "issues": "Un personaje sin organización o sin vehículos tendrá secciones vacías. Gestionar la plantilla requiere el rango adecuado.",
+    "evidence": "20/11/2026. Se abrieron Perfil y Organizaciones, se marcó una organización activa y se pudo fichar."
+  },
+  {
+    "id": "historia",
+    "title": "Escribir y compartir la historia",
+    "group": "Primeros pasos",
+    "resources": [
+      "rp_backstory",
+      "rp_menu",
+      "rp_identity"
+    ],
+    "intro": "Redacta el expediente de tu personaje con sus orígenes, formación, trayectoria y antecedentes ficticios.",
+    "who": "Cualquier personaje. El jugador decide a quién comparte su ficha firmada.",
+    "start": "En creación, completa el paso Historia. Para un personaje existente, entra en F12, Perfil y Completar historia o Ver historia.",
+    "steps": [
+      "Rellena las pestañas. Al pasar de una a otra se conserva el borrador.",
+      "Revisa los apartados obligatorios antes de confirmar Firmar historia. La ficha pasa a formato de lectura.",
+      "Con otro personaje cerca, elige Compartir, selecciona a la persona y decide qué información incluir. Esa persona puede aceptar o rechazar."
+    ],
+    "controls": [
+      "F12 · pulsa para entrar por Perfil, reasignable.",
+      "Flechas izquierda y derecha · pasa páginas en el libro. Esc · cierra la vista."
+    ],
+    "test": {
+      "setup": "Una ficha en borrador. Para probar lectura compartida hacen falta dos jugadores en la misma instancia.",
+      "steps": [
+        "Guarda un dato ficticio, cierra y vuelve a abrir.",
+        "Comprueba el bloqueo de la firma con campos pendientes. Para probar el envío, usa una ficha de prueba ya firmada y rechaza la primera invitación."
+      ],
+      "expect": "El borrador conserva los datos y solo el invitado que acepta lee lo compartido.",
+      "cleanup": "Cierra el libro. Una reapertura administrativa de una ficha firmada corresponde al propietario o a Laurodrix."
+    },
+    "issues": "La creación nueva exige firmar. La ficha firmada queda cerrada a ediciones ordinarias.",
+    "evidence": "23/11/2026. Se abrió el borrador desde F12 y se vio el bloqueo al faltar campos. Firma y lectura compartida quedaron pendientes."
+  },
+  {
+    "id": "identificacion",
+    "title": "DNI y licencias con foto",
+    "group": "Primeros pasos",
+    "resources": [
+      "rp_identity",
+      "jobsystem"
+    ],
+    "intro": "Obtén documentos y enséñalos a otra persona sin entregar el objeto.",
+    "who": "Cualquier personaje puede pedir DNI. El carné necesita licencia de conducir vigente. La licencia de armas requiere un agente autorizado de servicio y concesión en el MDT.",
+    "start": "Para una primera foto o reposición, habla con el funcionario del ayuntamiento y entra en Documentos.",
+    "steps": [
+      "Escoge DNI. Si falta la foto, encuadra, dispara, repite si hace falta y confirma.",
+      "Con la foto y la licencia correspondiente, pide el carné. Para la tarjeta de armas, el agente comprueba la licencia y te la entrega en persona.",
+      "Usa la tarjeta desde el inventario para verla. Para enseñarla, mira al destinatario cercano, elige Mostrar documento y selecciona la tarjeta."
+    ],
+    "controls": [
+      "E · pulsa ante el funcionario o ante la persona, reasignable.",
+      "F2 · pulsa para abrir el inventario, reasignable. Usa el menú del objeto."
+    ],
+    "test": {
+      "setup": "Dos personajes de prueba. Para comprobar una licencia, un tercero con el rol policial adecuado y una licencia de juego válida.",
+      "steps": [
+        "Muestra el DNI a corta distancia y repite desde fuera de alcance.",
+        "Abre en inventario el documento recibido o propio y compara el titular con el que aparece en la tarjeta."
+      ],
+      "expect": "El destinatario ve el documento elegido. La tarjeta conserva los datos de su titular y el estado de la licencia.",
+      "cleanup": "Devuelve cualquier tarjeta prestada y cierra las vistas. Usa identidades ficticias durante la grabación."
+    },
+    "issues": "Si el carné está atenuado, comprueba la licencia y la foto. La tarjeta de armas la entrega la policía.",
+    "evidence": "20/11/2026, perfil anterior. Se abrió la cámara en el ayuntamiento y se guardó una foto. El 03/12, en la creación de ZAP, la vista previa funcionó y el guardado dio error."
+  },
+  {
+    "id": "inventario",
+    "title": "Inventario, comida y entrega de objetos",
+    "group": "Primeros pasos",
+    "resources": [
+      "rp_inventory",
+      "rp_core"
+    ],
+    "intro": "Organiza lo que llevas, consume objetos y entrega cantidades concretas.",
+    "who": "Cualquier personaje activo, con espacio y peso disponibles para recoger.",
+    "start": "Abre el inventario y comprueba las zonas de ropa, objetos y suelo.",
+    "steps": [
+      "Elige el objeto y, si parte de una pila, indica la cantidad.",
+      "Arrástralo a USAR o elige Usar con clic derecho. Para entregar, arrástralo a DAR con el otro personaje cerca y selecciona el destinatario cuando se ofrezca.",
+      "Con comida o bebida apta, usa el objeto y termina la animación o los bocados y tragos del artículo. Comprueba el peso restante y las necesidades.",
+      "Cierra el inventario y vuelve a abrirlo para revisar las cantidades."
+    ],
+    "controls": [
+      "F2 · pulsa para abrir, reasignable. Esc · cierra el inventario.",
+      "Ratón · arrastra a USAR o DAR o pulsa el botón derecho para el menú del objeto."
+    ],
+    "test": {
+      "setup": "Dos jugadores juntos, dos objetos apilables de poco valor y espacio libre para ambos.",
+      "steps": [
+        "Entrega una unidad y compara el recuento en los dos inventarios.",
+        "Usa otra unidad consumible y comprueba la cantidad y el efecto que indica el objeto."
+      ],
+      "expect": "La entrega mueve solo la cantidad seleccionada y el consumo actualiza el estado del personaje.",
+      "cleanup": "Devuelve los objetos prestados. Acuerda de antemano qué consumible se gastará."
+    },
+    "issues": "USAR y DAR reciben el objeto al soltarlo encima. Comprueba peso, cantidad, estado del personaje y distancia si la entrega falla.",
+    "evidence": "20/11/2026. F2 abrió el inventario y Esc lo cerró. Se comprobó el uso por menú contextual. En el recorrido de alta de ZAP del 03/12 quedó pendiente llegar a F2."
+  },
+  {
+    "id": "contenedores",
+    "title": "Cartera, llavero, bolsos y mochilas",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "rp_inventory",
+      "rp_bolsos"
+    ],
+    "intro": "Lleva documentos, tarjetas, llaves y carga en contenedores que puedes tener en la mano.",
+    "who": "Cualquier persona con el contenedor. Los bolsos y mochilas se compran en tiendas de ropa.",
+    "start": "Usa una cartera, llavero o bolso desde el inventario.",
+    "steps": [
+      "Abre el panel del objeto que llevas en la mano. Pulsa una pieza compatible del bolsillo para guardarla y vuelve a pulsarla para sacarla.",
+      "Guarda documentos, tarjetas y efectivo en la cartera o llaves en el llavero. Una llave vigente o tarjeta sigue funcionando desde su contenedor.",
+      "En un bolso, consulta peso y huecos antes de meter objetos. Al dar el bolso, su contenido viaja con él."
+    ],
+    "controls": [
+      "F2 · pulsa para abrir inventario.",
+      "Clic izquierdo · pulsa con el contenedor en la mano para abrirlo. Esc · cierra el panel. Retroceso · guarda el contenedor."
+    ],
+    "test": {
+      "setup": "Dos personajes próximos, un bolso vacío y un objeto barato. Para llaves, una llave propia vigente.",
+      "steps": [
+        "Mete el objeto en el bolso, pásalo al otro personaje y ábrelo allí.",
+        "Recupera el bolso. Prueba abrir tu puerta con la llave dentro del llavero."
+      ],
+      "expect": "El contenido y las cantidades acompañan al bolso. La llave abre solo la puerta que le corresponde.",
+      "cleanup": "Devuelve el bolso y su contenido. Deja puerta y llave en su estado inicial."
+    },
+    "issues": "Si un objeto no aparece para guardarlo, revisa el tipo de contenedor. Los contenedores no se anidan.",
+    "evidence": "23/11/2026. Dos modelos de bolso cargaron en FiveM. El traspaso entre personajes y sus contenidos requieren prueba en pareja."
+  },
+  {
+    "id": "objetos-suelo",
+    "title": "Lanzar, colocar y recoger objetos",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "rp_throwitem",
+      "rp_inventory"
+    ],
+    "intro": "Deja un objeto con su cantidad y sus datos en un lugar concreto del mundo para que otra persona lo recoja.",
+    "who": "Cualquier personaje a pie con el objeto y en condiciones de manipularlo.",
+    "start": "Abre Objetos en el radial o usa Lanzar en el menú contextual de un objeto del inventario.",
+    "steps": [
+      "Elige Lanzar objeto o Colocar objeto y selecciona el hueco y la cantidad.",
+      "En lanzamiento, apunta y mantén el clic para realizar el gesto. En colocación, orienta la vista previa y confirma en un punto válido.",
+      "Mira el objeto caído, pulsa E y selecciona Recoger. Comprueba cantidad y descripción en el inventario del receptor."
+    ],
+    "controls": [
+      "Ctrl izquierdo · pulsa y abre Objetos.",
+      "Ratón · mantén el clic en el lanzamiento o pulsa para confirmar la colocación.",
+      "E · pulsa sobre el aviso Recoger. Z · pulsa a pie con un arma de juego equipada para soltarla, reasignable.",
+      "En lanzamiento apunta con clic derecho y usa X para cancelar antes de soltar. En colocación gira con la rueda y confirma con clic izquierdo."
+    ],
+    "test": {
+      "setup": "Dos jugadores en la misma zona despejada, con un objeto barato y espacio libre.",
+      "steps": [
+        "Coloca una unidad, anota cuántas quedan y deja que el segundo la recoja.",
+        "Repite el inicio del gesto y cancélalo antes de soltar."
+      ],
+      "expect": "Solo una persona recoge la unidad. Cancelar antes de soltar conserva el objeto.",
+      "cleanup": "Recoge todos los objetos del ensayo y devuélvelos a su dueño."
+    },
+    "issues": "Con una pantalla abierta, dentro de un vehículo o con el personaje incapacitado pueden bloquearse los gestos.",
+    "evidence": "20/11/2026. Se observaron lanzamiento, colocación y recogida con inventario actualizado en una sesión individual."
+  },
+  {
+    "id": "ropa-peluqueria",
+    "title": "Comprar ropa y cambiar de aspecto",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "rp_appearance",
+      "rp_peds",
+      "rp_inventory"
+    ],
+    "intro": "Prueba prendas y accesorios, actualiza el peinado y conserva conjuntos propios.",
+    "who": "Cualquier personaje con acceso al probador y dinero para comprar. Llevar un uniforme de servicio puede bloquear la tienda.",
+    "start": "Visita una tienda de ropa o peluquería y mira al mostrador dentro del local.",
+    "steps": [
+      "Pulsa E y abre el probador. Elige categoría, modelo y variante, y revisa cómo queda en tu personaje.",
+      "Sal sin guardar para recuperar el aspecto inicial o confirma el precio para comprar. Las prendas propias se equipan desde el inventario.",
+      "En un armario de vivienda con permiso, guarda el conjunto puesto y pruébalo otra vez."
+    ],
+    "controls": [
+      "E · pulsa en el probador o en el armario.",
+      "F2 · pulsa para revisar ropa y equipamiento."
+    ],
+    "test": {
+      "setup": "Un personaje civil, algo de dinero y espacio para una prenda. Un armario propio o autorizado para ensayar conjuntos.",
+      "steps": [
+        "Prueba una variante y sal sin guardar. Repite con una compra económica.",
+        "Equipa la prenda y vuelve a tu conjunto anterior."
+      ],
+      "expect": "Cancelar restaura el aspecto. La compra entrega la prenda correcta y solo cobra el precio confirmado.",
+      "cleanup": "Recupera tu conjunto de calle y elimina solo el conjunto de prueba que hayas creado."
+    },
+    "issues": "Verifica modelo, catálogo y espacio libre. Un uniforme puede restringir las ranuras o impedir el probador.",
+    "evidence": "26/11/2026. El propietario comprobó que la tienda se abre al mirar dentro de su zona. El 20/11 se observó en Binco que salir sin guardar restauraba la ropa."
+  },
+  {
+    "id": "uniformes",
+    "title": "Vestuario y uniformes de servicio",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "rp_appearance"
+    ],
+    "intro": "Equipa la dotación de tu agencia y recupera la ropa civil al finalizar la guardia.",
+    "who": "Personal de la agencia de servicio, con uniforme disponible para su modelo y rango. El mando de rango 8, 9 o 10 puede gestionar los de su agencia.",
+    "start": "Ficha y acude al vestuario de la sede de tu agencia.",
+    "steps": [
+      "Elige un uniforme de tu modelo que permita tu rango. Comprueba los accesorios personales que siguen permitidos.",
+      "Un mando autorizado puede usar Gestionar uniformes de la agencia, editar o crear una definición y guardar su revisión.",
+      "Selecciona Ropa de calle o termina el servicio. Las prendas de dotación se retiran."
+    ],
+    "controls": [
+      "E · pulsa ante el punto de vestuario.",
+      "Ratón · selecciona y confirma el conjunto del catálogo."
+    ],
+    "test": {
+      "setup": "Un miembro y un mando de la misma agencia, ambos de servicio. Si faltan permisos para preparar el ensayo, solo el propietario o Laurodrix los tramitan.",
+      "steps": [
+        "Equipa un uniforme existente. Prueba una ranura bloqueada y una permitida.",
+        "Vuelve a ropa civil y compara con el conjunto anterior."
+      ],
+      "expect": "Se respetan modelo, rango y posiciones bloqueadas. La dotación no se añade como ropa civil.",
+      "cleanup": "Deja puesta la ropa inicial y cierra ambos turnos. Si se creó un conjunto de prueba, el mando lo retira."
+    },
+    "issues": "Si otro mando guardó antes la misma revisión, vuelve a abrir el conjunto antes de aplicar tus cambios.",
+    "evidence": "24/11/2026. Se comprobaron en FiveM las plantillas de USMS y SASPS. Cada agencia, modelo y rango necesita su propia comprobación."
+  },
+  {
+    "id": "chat-gestos",
+    "title": "Chat de rol, identidad y animaciones",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "socialsystem",
+      "rp_anims"
+    ],
+    "intro": "Representa acciones, conversa en tu entorno y utiliza animaciones individuales o compartidas.",
+    "who": "Cualquier jugador. Algunos canales corresponden a una profesión de servicio. Las animaciones compartidas requieren otra persona.",
+    "start": "Abre el chat para hablar o el panel de animaciones para buscar un gesto.",
+    "steps": [
+      "Escribe un mensaje local, una acción con /me o una descripción con /do. Usa el susurro para una conversación corta de alcance.",
+      "Abre el catálogo, busca una animación, ejecútala y guárdala en favoritas si quieres repetirla.",
+      "Para una acción compartida, pide permiso al otro personaje y espera su respuesta. Cancela el gesto para recuperar la postura normal."
+    ],
+    "controls": [
+      "T · pulsa para abrir el chat, reasignable.",
+      "F7 · pulsa para abrir animaciones. X · pulsa para cancelar la animación activa. Ambos son reasignables."
+    ],
+    "test": {
+      "setup": "Dos personajes próximos y un texto breve ficticio.",
+      "steps": [
+        "Envía una acción, separa a los jugadores y comprueba su visibilidad.",
+        "Ejecuta un gesto y cancélalo. Invita al compañero a una animación compartida y prueba también Rechazar."
+      ],
+      "expect": "El texto local se ve en su alcance y cada persona puede salir de la animación.",
+      "cleanup": "Cancela las animaciones y cierra el chat. Usa una escena acordada sin afectar al rol de terceros."
+    },
+    "issues": "El mensaje de voz, el chat local y el canal de empleo tienen destinatarios distintos. Un canal de servicio exige haber fichado.",
+    "evidence": "20/11/2026. Se probaron mensajes de rol, comandos sociales y el rechazo del canal sanitario fuera de servicio. El resultado compartido necesita dos clientes."
+  },
+  {
+    "id": "salud",
+    "title": "Estadísticas, salud y consulta médica",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "rp_health"
+    ],
+    "intro": "Sigue las necesidades, el estado del cuerpo y los síntomas de tu personaje a lo largo del rol.",
+    "who": "Cada jugador consulta su propio panel. La exploración clínica y el tratamiento corresponden al personal sanitario autorizado.",
+    "start": "Abre el inventario y pulsa Estadísticas. Para una consulta, reúnete con un sanitario de servicio.",
+    "steps": [
+      "Anota los valores iniciales y lee los síntomas. La actividad, el clima, la alimentación y el consumo de objetos pueden modificarlos.",
+      "Si hay una molestia, describe lo ocurrido al sanitario. Este puede examinar al paciente presente, hacer las comprobaciones propuestas y consultar la información clínica en su MDT.",
+      "Revisa los cambios con el tiempo. Las escenas íntimas entre personajes adultos requieren aceptación y se pueden rechazar o cancelar.",
+      "En Estadísticas, Reducir efectos suaviza algunos efectos físicos y de adicción. Para molestias que persisten acuerda seguimiento de rol con el personal sanitario."
+    ],
+    "controls": [
+      "F2 · pulsa y abre Estadísticas.",
+      "E · pulsa ante el otro personaje cuando exista una acción del rol correspondiente."
+    ],
+    "test": {
+      "setup": "Un jugador para consultar el panel. Un sanitario de servicio y un paciente voluntario para el examen. Utiliza condiciones simuladas de rol.",
+      "steps": [
+        "Compara Estadísticas antes y después de una actividad ligera.",
+        "Pide el examen a corta distancia y contrasta lo que observa cada participante. Comprueba que se puede rechazar una interacción opcional."
+      ],
+      "expect": "Cada uno ve la información correspondiente a su rol y conserva el control al cerrar.",
+      "cleanup": "Termina la consulta y cierra paneles y escenas. Si hace falta restaurar un personaje de prueba, coordínalo con el propietario o Laurodrix."
+    },
+    "issues": "Las necesidades y los registros clínicos son del personaje. Preserva la privacidad del paciente si grabas un fallo.",
+    "evidence": "20/11/2026. Se vieron lesiones en la pantalla de un personaje caído. El tratamiento y los resultados en el MDT quedaron pendientes para dos jugadores."
+  },
+  {
+    "id": "banco",
+    "title": "Ventanilla, tarjetas, cajeros y facturas",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "rp_bank",
+      "rp_money",
+      "rp_inventory"
+    ],
+    "intro": "Gestiona efectivo y saldo, revisa movimientos y paga deudas de tu personaje.",
+    "who": "Cualquier personaje con cuenta. En el cajero hace falta una tarjeta activa y conocer su PIN de juego.",
+    "start": "Habla con la ventanilla de una sucursal. Para retirar en un cajero, mira el aparato y elige Usar el cajero.",
+    "steps": [
+      "Crea o introduce el PIN en ventanilla. Revisa saldo, historial y deudas antes de mover dinero.",
+      "Ingresa o retira una cantidad, transfiere a la cuenta correcta o paga una deuda pendiente. Confirma la operación y comprueba el movimiento.",
+      "Solicita la tarjeta en la ventanilla. En un cajero, elige la tarjeta, introduce el PIN y retira. Si olvidas el PIN, lleva tu DNI a la ventanilla."
+    ],
+    "controls": [
+      "E · pulsa al mirar la ventanilla o el cajero.",
+      "Ratón y teclado · introduce importe y PIN dentro del panel."
+    ],
+    "test": {
+      "setup": "Un personaje con DNI de prueba, algo de efectivo, tarjeta y PIN propios. Evita que el PIN aparezca en la grabación.",
+      "steps": [
+        "Anota saldo y efectivo. Ingresa una pequeña cantidad en ventanilla.",
+        "Retira la misma cantidad en un cajero y compara los movimientos."
+      ],
+      "expect": "El dinero cambia de bolsillo una sola vez por operación. La suma de efectivo y saldo cuadra tras el recorrido.",
+      "cleanup": "Sal del panel y guarda la tarjeta. Deja el efectivo en su ubicación inicial."
+    },
+    "issues": "Sin tarjeta activa, el cajero no ofrece una retirada. Varios PIN incorrectos pueden bloquear temporalmente la cuenta. Pide la reposición solo si quieres invalidar la tarjeta anterior.",
+    "evidence": "20/11/2026. Se abrió la ventanilla de Fleeca Legion hasta el PIN. Los movimientos bancarios de ese recorrido quedaron sin comprobar."
+  },
+  {
+    "id": "movil",
+    "title": "Móvil, SIM, llamadas y agenda",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "sgphone",
+      "sgphone_prop"
+    ],
+    "intro": "Lleva tu línea de juego en la mano, llama y guarda los contactos de otros personajes.",
+    "who": "Personajes con un móvil equipado, SIM asociada y batería. Para una llamada hacen falta dos líneas disponibles.",
+    "start": "Abre el móvil o usa el objeto desde el inventario. Si falta SIM, usa una SIM desde el inventario y sigue su menú.",
+    "steps": [
+      "Desbloquea la pantalla, abre Teléfono y llama a otro número de juego. El receptor puede contestar o rechazar.",
+      "Guarda el contacto o, con el otro personaje al lado, solicita el intercambio de números. Respeta su respuesta.",
+      "Envía un texto o una nota de voz desde Mensajes. Comprueba la conversación en ambos terminales y cuelga al acabar.",
+      "Para cargarlo, entra en un vehículo de motor o en una vivienda. Revisa el indicador de carga y espera a recuperar batería."
+    ],
+    "controls": [
+      "F1 · pulsa para abrir el móvil. Alt izquierdo · pulsa para alternar el cursor. Reasignables.",
+      "Intro · pulsa para contestar una llamada. Retroceso · pulsa para rechazarla. La solicitud de intercambio muestra sus propias teclas.",
+      "En una solicitud de intercambio, pulsa E para aceptar o W para rechazar. Son teclas físicas fijas en esa tarjeta."
+    ],
+    "test": {
+      "setup": "Dos jugadores con móviles de prueba, SIM y batería. Usa números ficticios en las capturas públicas.",
+      "steps": [
+        "Llama, deja que el otro acepte y cuelga desde un terminal.",
+        "Prueba el intercambio, rechaza una vez y acepta la siguiente. Verifica los contactos y un mensaje en cada teléfono."
+      ],
+      "expect": "La llamada termina en ambos móviles. Solo un intercambio aceptado crea los contactos previstos.",
+      "cleanup": "Cuelga, borra los contactos y conversaciones de ensayo cuando proceda y guarda ambos móviles."
+    },
+    "issues": "Comprueba teléfono equipado, SIM, batería y cobertura. Una línea que rechaza la llamada o la invitación conserva su decisión.",
+    "evidence": "20/11/2026. Se vio F1, desbloqueo, Ajustes y carga de batería en un coche. El intercambio completo necesita dos clientes."
+  },
+  {
+    "id": "movil-aplicaciones",
+    "title": "Cámara, galerías, redes y utilidades",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "sgphone"
+    ],
+    "intro": "Usa las aplicaciones del móvil para crear medios de juego, comunicarte y consultar servicios de la ciudad.",
+    "who": "Un personaje con móvil operativo. Publicar, contactar o anunciarse puede requerir una cuenta dentro de la aplicación.",
+    "start": "Desde la pantalla de inicio, abre Cámara, Galería, Mensajes, una red social o Servicios.",
+    "steps": [
+      "En Cámara elige foto o vídeo, cambia de cámara y captura. Revisa el resultado en la galería antes de adjuntarlo a una conversación. El indicador de inicio del móvil se pulsa para desbloquear.",
+      "En las redes sociales del móvil crea un perfil de personaje, publica o comparte solo el material previsto y revisa su visibilidad. También puedes usar correo, notas, reloj, música, anuncios y mercado desde sus iconos disponibles.",
+      "En Servicios, elige el organismo y consulta su disponibilidad para llamar o escribir. Wallet permite consultar operaciones del personaje. Empresas y Velvet disponen de recorridos propios."
+    ],
+    "controls": [
+      "F1 · pulsa para abrir el móvil.",
+      "En Cámara, pulsa ↑ para girarla, ← o → para cambiar de modo, E para el flash e Intro para capturar. Controles reasignables del móvil."
+    ],
+    "test": {
+      "setup": "Dos móviles de prueba, una escena vacía y un motivo de grabación sin datos personales. Para Servicios, un trabajador voluntario de servicio.",
+      "steps": [
+        "Captura una foto, envíala y abre el adjunto en el otro móvil.",
+        "Busca el organismo en Servicios, compara disponibilidad antes y después del fichaje del voluntario."
+      ],
+      "expect": "El archivo se puede abrir desde el destinatario. Servicios refleja el organismo y su personal según el servicio y el estado del teléfono.",
+      "cleanup": "Borra las publicaciones, anuncios y archivos de prueba que controles. Cierra cualquier retransmisión o llamada."
+    },
+    "issues": "Una cuenta social, una publicación de pago y una conversación privada tienen audiencias distintas. Comprueba la pantalla de destino antes de publicar.",
+    "evidence": "23/11/2026. Se probó Servicios y la consulta de personal. Ese resultado no incluye todas las aplicaciones ni la grabación de vídeo."
+  },
+  {
+    "id": "velvet",
+    "title": "Velvet para creadores y seguidores",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "rp_velvet",
+      "sgphone"
+    ],
+    "intro": "Publica contenido de personaje para seguidores y gestiona suscripciones, mensajes y desbloqueos.",
+    "who": "Usuarios del móvil. El alta como creador pide confirmar la mayoría de edad. Las compras requieren saldo bancario del juego.",
+    "start": "Abre Velvet en el móvil. Usa Explorar para buscar un alias o Perfil para darte de alta.",
+    "steps": [
+      "Como creador, escoge con cuidado el alias permanente, completa tu perfil y selecciona el precio mensual. Publica texto o medios propios de tu galería con acceso libre, por suscripción o de pago.",
+      "Como lector, busca el perfil, revisa el precio y elige el seguimiento o desbloqueo. Un contenido de pago individual exige su propio desbloqueo.",
+      "Comprueba el estado de la suscripción y su renovación. Mensajes y propinas se gestionan desde el perfil del creador."
+    ],
+    "controls": [
+      "F1 · pulsa para abrir el móvil. Usa los botones de Velvet para confirmar importes."
+    ],
+    "test": {
+      "setup": "Dos personajes adultos ficticios, una cuenta creadora y una seguidora. Acuerda el presupuesto del juego antes de confirmar.",
+      "steps": [
+        "Crea una publicación libre e intenta abrirla desde el segundo móvil.",
+        "Prueba después una publicación restringida, observa su bloqueo y desbloquéala solo si el importe fue acordado."
+      ],
+      "expect": "Las publicaciones libres se abren. Antes de pagar, el contenido restringido se mantiene oculto al lector.",
+      "cleanup": "Retira el contenido de ensayo, revisa la renovación y ciérrala si procede."
+    },
+    "issues": "Un alias ya usado o un cambio de precio impiden completar la acción. Revisa la confirmación y el saldo mostrado.",
+    "evidence": "23/11/2026. Se abrieron las vistas vacías de Inicio, Explorar, Mensajes y Perfil. Quedan pendientes publicación, compra y conversación entre dos móviles."
+  },
+  {
+    "id": "casa",
+    "title": "Comprar, alquilar y visitar una vivienda",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "housingsystem",
+      "rp_shells",
+      "rp_doorlock",
+      "rp_doors"
+    ],
+    "intro": "Visita un piso, consulta sus condiciones y entra en tu vivienda o en la de un anfitrión.",
+    "who": "Cualquier personaje puede visitar una oferta disponible. Comprar o alquilar requiere fondos y aceptar las condiciones.",
+    "start": "Busca una vivienda anunciada. En un bloque, mira a la entrada y elige Apartamentos para seleccionar el piso.",
+    "steps": [
+      "Elige Visitar o Ver las condiciones y examina precio, alquiler o hipoteca antes de aceptar.",
+      "En tu vivienda, usa la llave para abrir y entra por la puerta. En una ajena, llama al timbre y espera al anfitrión.",
+      "Dentro, el anfitrión puede mirar por la mirilla y abrir al visitante. Salid por el punto de la puerta y cerrad si corresponde."
+    ],
+    "controls": [
+      "E · pulsa sobre el aviso de la puerta o el punto del interior.",
+      "Ctrl izquierdo · pulsa y elige Casa cerca de la vivienda."
+    ],
+    "test": {
+      "setup": "Dos jugadores, uno con piso y llave propios y otro visitante sin acceso. Para comprobar una compra, acuerda una propiedad de prueba con el propietario o Laurodrix.",
+      "steps": [
+        "El visitante intenta entrar estando cerrada, llama al timbre y espera.",
+        "El anfitrión abre y ambos salen por la puerta. Comprueba después el acceso con la llave correcta."
+      ],
+      "expect": "Los permisos y la cerradura corresponden al piso seleccionado. Los ocupantes vuelven a la calle al salir.",
+      "cleanup": "Cierra la vivienda, devuelve la llave prestada y abandona el interior. Una visita basta para probar el recorrido previo a la compra."
+    },
+    "issues": "Una llave de otro piso no abre la cerradura. Un edificio sin pisos disponibles no ofrece una nueva compra.",
+    "evidence": "23/11/2026. Se comprobó el rechazo de una llave ajena y la entrada y salida del piso propio. El timbre con otro jugador quedó pendiente."
+  },
+  {
+    "id": "casa-llaves",
+    "title": "Llaves domésticas, permisos, muebles y garaje",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "housingsystem",
+      "rp_doors",
+      "rp_doorlock",
+      "rp_shells"
+    ],
+    "intro": "Comparte accesos concretos, guarda objetos, organiza el interior y usa los servicios que tenga el inmueble.",
+    "who": "El titular gestiona permisos. Otras personas necesitan acceso específico para almacén, armario, decoración o gestión de llaves.",
+    "start": "Dentro de la vivienda o junto a su puerta, abre Casa en el radial.",
+    "steps": [
+      "En Llaves e historial revisa las llaves vigentes y los permisos. Asigna solo los pactados al otro personaje o solicita un duplicado permitido.",
+      "En Amueblar y decorar elige un mueble, sitúalo en el interior y confirma. Los muebles compatibles con alijo y armario ofrecen su propia interacción.",
+      "Usa el almacén, guarda un conjunto o visita el garaje cuando la vivienda tenga esos servicios. En Administración y Equipamiento el titular puede revisar mejoras y sus precios."
+    ],
+    "controls": [
+      "Ctrl izquierdo · pulsa para abrir Casa. E · pulsa en el armario, almacén o puerta.",
+      "Durante la colocación usa las indicaciones del editor. Esc cancela la edición."
+    ],
+    "test": {
+      "setup": "Un titular y un invitado, llave temporal, mueble de prueba y objeto de poco valor. Utiliza una vivienda dedicada al ensayo.",
+      "steps": [
+        "Concede acceso de visita sin almacén y comprueba las opciones del invitado.",
+        "Activa solo el permiso necesario y repite. Guarda un objeto, recupéralo y revisa el historial de llaves."
+      ],
+      "expect": "Solo se ofrecen las acciones autorizadas. El dueño puede identificar la llave y el inventario conserva el objeto.",
+      "cleanup": "Recoge el objeto, guarda el mueble añadido, revoca el permiso temporal y recupera la llave."
+    },
+    "issues": "La caducidad de una llave o un cambio de cerradura invalida accesos. Tener la llave para entrar no otorga por sí solo todos los permisos interiores.",
+    "evidence": "23/11/2026. Se guardó y equipó un conjunto desde la vivienda y se consultaron llaves, permisos y equipamiento. La comprobación de accesos cruzados requiere dos clientes."
+  },
+  {
+    "id": "tatuajes",
+    "title": "Estudios de tatuajes, henna y retirada",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "rp_tattosystem",
+      "rp_tattoos",
+      "rp_tattoos_addons",
+      "rp_tattoos_png"
+    ],
+    "intro": "Previsualiza diseños, acuerda un ticket y paga el trabajo terminado. También puedes iniciar una retirada por etapas.",
+    "who": "Clientes con fondos. Un estudio atendido necesita cliente y tatuador autorizados. Los diseños exclusivos tienen sus propios requisitos.",
+    "start": "Entra en un estudio de autoservicio o acude a una cita con un tatuador y mira al punto de atención.",
+    "steps": [
+      "Abre Elegir un tatuaje, filtra por zona, busca el diseño y comprueba su vista previa, opacidad y precio.",
+      "Añádelo al ticket. En un estudio atendido acepta la invitación y presupuesto. El tatuador realiza las líneas aprobadas.",
+      "Revisa los trabajos terminados y paga con efectivo o tarjeta. Una henna caduca y la retirada definitiva se completa en varias sesiones pagadas."
+    ],
+    "controls": [
+      "E · pulsa junto al punto del estudio. Usa el ratón para filtrar, previsualizar y confirmar."
+    ],
+    "test": {
+      "setup": "Un personaje en autoservicio. Para el trabajo atendido, cliente y tatuador con fondos y un personaje de prueba autorizado para cambios persistentes.",
+      "steps": [
+        "Añade una línea y cancela el ticket para probar la vista previa.",
+        "En una sesión pactada, aprueba una línea, complétala y verifica cobro y aspecto al volver al mundo."
+      ],
+      "expect": "La previsualización no supone una compra. El trabajo pagado se refleja en el cuerpo y se conserva.",
+      "cleanup": "Cancela las líneas de prueba antes del pago si quieres conservar el personaje intacto. Usa un personaje de ensayo si se necesita comprobar persistencia."
+    },
+    "issues": "Si el saldo no cubre el importe o falta acceso al diseño, revisa el ticket. Un tatuador no debe cobrar un trabajo a un cliente ausente.",
+    "evidence": "23/11/2026. En Vinewood se abrió el estudio, se buscaron diseños y se comprobó la vista previa. Pago, henna, retirada y sesión en pareja quedaron pendientes."
+  },
+  {
+    "id": "documentos-legales",
+    "title": "Formularios, firma judicial y archivo",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "rp_documents"
+    ],
+    "intro": "Convierte un formulario judicial en un documento numerado, obtén la resolución del juez y consulta las copias selladas.",
+    "who": "Personal de Justicia de servicio con la competencia de la plantilla. Quien tenga el documento puede leerlo. Firmar exige un juez autorizado distinto del emisor.",
+    "start": "Ficha en Justicia. Abre Documentos en el radial y elige Pedir formulario.",
+    "steps": [
+      "Selecciona la plantilla y usa el formulario en blanco desde el inventario. Rellena los campos obligatorios con datos ficticios del caso de rol y emítelo.",
+      "Entrega el documento pendiente al juez autorizado. El juez lo abre, registra la resolución y firma.",
+      "La persona con acceso al archivo puede buscar por número y obtener una copia del documento sellado."
+    ],
+    "controls": [
+      "Ctrl izquierdo · pulsa y elige Documentos.",
+      "F2 · pulsa y usa el formulario o documento."
+    ],
+    "test": {
+      "setup": "Dos personajes de Justicia con funciones de emisión y firma, ambos de servicio. Si faltan roles de ensayo, su preparación administrativa corresponde al propietario o a Laurodrix.",
+      "steps": [
+        "Emite un formulario con un identificador ficticio de ensayo. Prueba leerlo antes de firmar.",
+        "Entrégalo al juez, registra la resolución y coteja número, estado y copia."
+      ],
+      "expect": "Un formulario incompleto no se emite. El firmante debe ser distinto del emisor. La copia conserva el número y la resolución.",
+      "cleanup": "Devuelve los objetos a custodia de Justicia y documenta el número de ensayo en su registro de pruebas."
+    },
+    "issues": "Llevar un formulario no concede el permiso para emitir o resolver. Comprueba servicio activo, competencia de plantilla y huecos del inventario.",
+    "evidence": "20/11/2026. El radial se ocultó correctamente a un personaje policial. El ciclo de emisión y firma requiere dos jugadores de Justicia."
+  },
+  {
+    "id": "empleos",
+    "title": "Elegir una profesión en la ciudad",
+    "group": "Trabajo y negocios",
+    "resources": [
+      "jobsystem",
+      "playerjob"
+    ],
+    "intro": "Localiza la ventanilla que corresponde al trabajo que quieres empezar.",
+    "who": "Cualquier jugador. Un empleo público, la afiliación a una organización y un turno de servicio se tramitan por separado.",
+    "start": "Para taxi o reparto de combustible, habla con el funcionario del Ayuntamiento. Para tren, colmenas o granja, ve a la Oficina de empleo de Del Perro.",
+    "steps": [
+      "En la ventanilla municipal, usa Buscar trabajo, revisa el cambio de empleo legal y elige Taxista o Repartidor de combustible. Usa Dejar mi trabajo solo si deseas dejar el empleo legal.",
+      "En la Oficina de empleo de Del Perro elige Maquinista de Trenes, Apicultor o Granjero lechero. La selección queda guardada por personaje.",
+      "Desplázate al depósito, andén, tienda apícola o granero. El turno ferroviario se inicia allí. Apicultura y lechería permiten trabajar directamente con su profesión seleccionada."
+    ],
+    "controls": [
+      "E · pulsa ante el funcionario y el encargado de empleo."
+    ],
+    "test": {
+      "setup": "Un personaje civil sin un turno abierto. Apunta su profesión anterior para poder restaurarla si lo desea.",
+      "steps": [
+        "Abre ambas ventanillas y compara los oficios.",
+        "Selecciona uno de los trabajos públicos disponibles y vuelve a abrir el selector antes de ir al lugar de trabajo."
+      ],
+      "expect": "La oficina identifica la profesión actual. Elegir maquinista no genera un tren hasta iniciar turno en el andén.",
+      "cleanup": "Cierra los turnos y vuelve a elegir el oficio inicial si corresponde."
+    },
+    "issues": "Basurero, Camionero y Minero figuran como Próximamente. Un miembro de un organismo puede tener restricciones al sustituir su empleo legal.",
+    "evidence": "20/11/2026. Se abrieron las dos ventanillas y se contrató Maquinista en la oficina. Se vieron los tres oficios todavía desactivados."
+  },
+  {
+    "id": "tren",
+    "title": "Conducir el metro o el tren de mercancías",
+    "group": "Trabajo y negocios",
+    "resources": [
+      "playerjob"
+    ],
+    "intro": "Lleva pasajeros o carga por una línea, atiende las paradas y completa el turno.",
+    "who": "Maquinista contratado en la oficina, fuera de servicio en otra organización y en condiciones de conducir.",
+    "start": "Ve al marcador Inicio de turno · Metro o Inicio de turno · Mercancías y habla con el encargado.",
+    "steps": [
+      "Empieza turno y comprueba la primera parada del HUD. Acelera y frena con antelación.",
+      "Detente en la estación marcada, abre Turno de trabajo y elige Atender parada. Espera el tiempo mostrado. Los puntos sin parada se validan al pasar.",
+      "Sigue el orden hasta la terminal para terminar y cobrar la prima. Si cancelas, te bajas donde estés y conservas solo los pagos confirmados."
+    ],
+    "controls": [
+      "E · pulsa ante el encargado.",
+      "W · mantén para acelerar. S · mantén para frenar dentro de la cabina.",
+      "Ctrl izquierdo · pulsa y elige Atender parada, Freno de emergencia o Terminar turno."
+    ],
+    "test": {
+      "setup": "Un maquinista fuera de servicio, con espacio y efectivo inicial anotado. Selecciona una sola línea para la prueba.",
+      "steps": [
+        "Intenta atender antes de la estación y repite ya detenido en el punto.",
+        "Anota el efectivo después de la parada y de la terminal. En otro turno comprueba la cancelación."
+      ],
+      "expect": "El HUD avanza en orden, se admite la parada válida y el pago aparece una sola vez. La composición desaparece al cerrar.",
+      "cleanup": "Termina turno en el radial o completa la línea. Comprueba que ya no quede el tren ni el menú de turno."
+    },
+    "issues": "Salir de la cabina, cambiar de mundo o entrar de servicio puede cerrar el turno. Si falta un pago, registra parada, dinero anterior y aviso exacto.",
+    "evidence": "20/11/2026. Se condujo el metro hasta Strawberry, se atendió la parada y se canceló el turno. Tras el ajuste del cobro quedó pendiente repetir el pago y probar la línea de mercancías."
+  },
+  {
+    "id": "apicultura",
+    "title": "Criar abejas y vender miel",
+    "group": "Trabajo y negocios",
+    "resources": [
+      "playerjob"
+    ],
+    "intro": "Gestiona una colmena, procesa panales y vende la cosecha.",
+    "who": "Personaje con la profesión Apicultor e inventario con espacio, materiales y fondos para el equipo.",
+    "start": "Consigue el oficio en Del Perro. En la Tienda apícola compra colmena, abejas, cuadros, agua azucarada, protección, ahumador y tarros según necesites.",
+    "steps": [
+      "Usa el mapa del colmenar para localizar una zona permitida y la colmena para colocarla. Ponte el traje antes de acercarte.",
+      "Abre la colmena, coloca los cuadros, introduce las abejas, alimenta y usa el ahumador. Espera a que esté lista y recoge los panales.",
+      "En la sala de extracción deposita los panales. Desopercula, carga la cesta, gira la manivela y llena un tarro vacío.",
+      "Acude al comprador de miel para vender tarros o panales. Comprueba efectivo y cantidades al terminar."
+    ],
+    "controls": [
+      "E · pulsa ante tienda, colmena, estación o comprador.",
+      "F2 · pulsa y usa el mapa, el traje o la colmena. En extracción sigue la ayuda del puesto."
+    ],
+    "test": {
+      "setup": "Un apicultor, zona permitida con cupo, material para una colmena y tiempo para maduración.",
+      "steps": [
+        "Comprueba que fuera de la zona se rechace la colocación.",
+        "Completa una cosecha y una extracción hasta el tarro. Vende una unidad y compara objeto y saldo."
+      ],
+      "expect": "La colmena avanza con sus cuidados, el tarro consume insumos y la venta entrega un solo pago.",
+      "cleanup": "Quita el traje, guarda el material y gestiona solo la colmena propia. Deja registrada si debe seguir madurando."
+    },
+    "issues": "Revisa profesión, propiedad, cuadros, ocupación de la zona y maduración. Sin traje hay picaduras."
+  },
+  {
+    "id": "lecheria",
+    "title": "Ordeño, mantequilla y queso",
+    "group": "Trabajo y negocios",
+    "resources": [
+      "playerjob",
+      "risk-dairy"
+    ],
+    "intro": "Trabaja en la granja de Grapeseed y convierte la leche en productos para vender.",
+    "who": "El granjero lechero puede trabajar y vender. Cualquier cliente puede comprar productos en la máquina.",
+    "start": "Selecciona Granjero lechero en Del Perro y ve al marcador Lechería de Grapeseed.",
+    "steps": [
+      "Compra cubo, sal y cuajo según el producto que quieras preparar. Ordeña en el prado.",
+      "Usa la separadora para obtener nata y leche desnatada. Para mantequilla usa la mantequera y deja endurecer el producto en su estante.",
+      "Para queso usa leche desnatada, sal y cuajo en la prensa y deja madurar en su estante. Recoge los productos terminados y véndelos en la máquina."
+    ],
+    "controls": [
+      "E · pulsa junto a vacas, máquinas, estantes o tendera. El puesto muestra sus propios controles mientras trabajas."
+    ],
+    "test": {
+      "setup": "Un granjero con suministros y un segundo personaje sin ese oficio para comprobar acceso público.",
+      "steps": [
+        "Haz una tanda y comprueba que recuperas el cubo al separar la leche.",
+        "Recoge un producto maduro. Comprueba que otro civil puede comprar en la máquina y que vender exige el oficio."
+      ],
+      "expect": "Cada puesto transforma el insumo indicado. La maduración persiste y el granjero puede cobrar la venta.",
+      "cleanup": "Recoge lo que dejaste en estantes y guarda el cubo y los productos. Si aún madura, anota la tanda para retirarla."
+    },
+    "issues": "Si no aparecen los puntos de trabajo, revisa la profesión. La venta exige el producto terminado y el oficio correcto.",
+    "evidence": "21/11/2026. Se probó desde la elección de empleo hasta el ordeño, la separación, la mantequera, la prensa y los estantes. El 23/11 se comprobó la tienda y quedó pendiente verificar el pago por venta."
+  },
+  {
+    "id": "taxi",
+    "title": "Trabajar en Downtown Cab Co.",
+    "group": "Trabajo y negocios",
+    "resources": [
+      "jobsystem"
+    ],
+    "intro": "Alquila un taxi de la empresa y haz carreras con pasajeros de la ciudad.",
+    "who": "Taxista contratado y de servicio para alquilar y conducir. Los pasajeros pueden pedir asistencia por las opciones disponibles del móvil.",
+    "start": "Consigue el empleo en el Ayuntamiento. En Downtown Cab Co., marca Taxi como organización activa si corresponde y ficha ante el empleado.",
+    "steps": [
+      "Abre la tablet o el depósito, reserva un modelo que permita tu nivel y recoge las llaves en el mostrador.",
+      "Conduce tu taxi alquilado y abre el tablón desde el radial. Acepta una carrera antes de que caduque. Para el viaje con NPC, detente junto a la recogida y espera a que suba.",
+      "Sigue el destino, aparca cerca y deja que baje. Observa taxímetro, pago, progreso y clasificaciones en la tablet.",
+      "Al terminar regresa a la zona de devolución, baja, mira tu taxi, devuélvelo y deja el servicio."
+    ],
+    "controls": [
+      "E · pulsa en fichaje, mostrador y devolución.",
+      "Ctrl izquierdo · pulsa al volante para el taxímetro y el tablón."
+    ],
+    "test": {
+      "setup": "Un conductor con el rol de taxi y sin alquiler previo. Para probar llamada de un personaje, añade un pasajero voluntario.",
+      "steps": [
+        "Reserva un taxi, recoge llaves y acepta una carrera. Registra el taxímetro antes y después.",
+        "Comprueba el destino, el pago y la devolución desde fuera del vehículo."
+      ],
+      "expect": "El pasajero NPC sube y baja al detenerse. La carrera se cierra una sola vez y el coche vuelve al depósito al devolverlo.",
+      "cleanup": "Cancela las carreras abiertas, devuelve el taxi y desficha."
+    },
+    "issues": "El tablón requiere el taxi del propio alquiler. Si llevas varias afiliaciones, comprueba la activa antes de fichar. El taxi puede retirarse tras un tiempo sin conductor.",
+    "evidence": "23/11/2026. Se verificó el alquiler y que el vehículo seguía en su plaza tras recoger llaves y desaparecía tras cinco minutos sin conductor. Ese ensayo no confirma una carrera completa."
+  },
+  {
+    "id": "empresas",
+    "title": "Dirigir una empresa y consultar la plantilla",
+    "group": "Trabajo y negocios",
+    "resources": [
+      "rp_bossmenu",
+      "sgphone"
+    ],
+    "intro": "Consulta tus organizaciones legales y gestiona caja, plantilla, sueldos y avisos cuando te corresponda.",
+    "who": "Un empleado ve Resumen y Plantilla. La dirección accede a las funciones de gestión de su propia organización.",
+    "start": "Abre Empresas en el móvil o usa el ordenador habilitado en tu lugar de trabajo.",
+    "steps": [
+      "Selecciona la organización y revisa sus miembros y la pestaña Resumen.",
+      "Con rango de dirección, usa las pestañas de Caja, Sueldos y Avisos. Si contratas a alguien, acerca al candidato, verifica que se trata del personaje correcto y confirma el rango.",
+      "Comprueba el movimiento, el cambio de plantilla o el aviso desde la vista de quien lo recibe."
+    ],
+    "controls": [
+      "F1 · pulsa y abre Empresas. E · pulsa en un ordenador autorizado."
+    ],
+    "test": {
+      "setup": "Un empleado y un directivo de una empresa de prueba. Acuerda una cantidad pequeña para la prueba de caja.",
+      "steps": [
+        "Compara las pestañas visibles de los dos personajes.",
+        "Ingresa y retira el mismo importe desde dirección y revisa saldo y movimientos."
+      ],
+      "expect": "El empleado solo ve sus opciones autorizadas. Cada movimiento aparece una vez y el saldo final coincide con el inicial.",
+      "cleanup": "Devuelve el dinero de prueba y restaura cualquier cambio pactado de rango o sueldo."
+    },
+    "issues": "Las bandas tienen sus herramientas propias. Una contratación requiere que el candidato esté a cinco metros o menos.",
+    "evidence": "20/11/2026. En el móvil se vieron las pestañas según rango y se comprobó el ingreso y retirada del mismo importe. El ordenador físico quedó pendiente."
+  },
+  {
+    "id": "restaurante-pedidos",
+    "title": "Pedir, cobrar y recoger en un restaurante",
+    "group": "Trabajo y negocios",
+    "resources": [
+      "restaurantsystem"
+    ],
+    "intro": "Consulta la carta, encarga comida y recoge el pedido preparado por el restaurante.",
+    "who": "Clientes con fondos y personal de servicio con la competencia correspondiente. Hace falta un local configurado con carta publicada.",
+    "start": "Ve a la carta, al cajero o a la caja del local abierto.",
+    "steps": [
+      "Abre la carta, revisa productos y cantidades, envía el pedido y paga la cuenta. En una caja atendida el empleado puede enviarte la cuenta para que tú la confirmes.",
+      "El personal abre la pantalla de pedidos, identifica el tuyo y lo pasa de pagado a preparación. Cuando termina, marca Listo y prepara la bandeja.",
+      "Recoge el pedido que te corresponde, revisa el inventario y usa el producto. Si el local atiende NPC, el personal también puede servir su cola."
+    ],
+    "controls": [
+      "E · pulsa al mirar la carta, caja, bandeja o estación. En caja atendida el empleado mira al cliente para Cobrar pedido."
+    ],
+    "test": {
+      "setup": "Un empleado de servicio, un cliente con saldo y un negocio de pruebas con receta publicada, caja, bandeja e ingredientes.",
+      "steps": [
+        "El cliente pide una unidad. El empleado observa el pedido y prepara la entrega.",
+        "Comprueba importe, estado y recogida. Repite el acceso a la bandeja después de recoger."
+      ],
+      "expect": "El cobro coincide con la carta. Solo el pedido correspondiente queda disponible y la recogida no duplica productos.",
+      "cleanup": "Vacía la bandeja de prueba, termina el pedido y cierra el turno cuando corresponda."
+    },
+    "issues": "Si la dirección no ha publicado carta, Pedir queda deshabilitado. Comprueba que estás dentro del local y que el pago se completó.",
+    "evidence": "25/11/2026. En Vanilla Unicorn se comprobó el alcance de la carta dentro del local y su cierre al salir. Pago, bandeja y caja con dos jugadores quedaron pendientes."
+  },
+  {
+    "id": "restaurante-cocina",
+    "title": "Cocina, barra, higiene y pedidos de suministros",
+    "group": "Trabajo y negocios",
+    "resources": [
+      "restaurantsystem"
+    ],
+    "intro": "Prepara la carta con ingredientes del local, sirve bebidas y mantiene las estaciones en condiciones.",
+    "who": "Personal de servicio con permiso para cocinar o abastecer. La inspección corresponde al rol sanitario autorizado.",
+    "start": "Ficha en el local, revisa el pedido y localiza almacén, cocina, grifo, coctelera o granizadora.",
+    "steps": [
+      "Comprueba existencias y receta. Si faltan ingredientes, solicita suministros y recoge la entrega en el almacén según el pedido.",
+      "Usa la estación del producto. En cocina selecciona receta y recoge el resultado al terminar la preparación. En barra sigue el utensilio y el minijuego de la bebida.",
+      "Entrega el producto al pedido correcto. Lava y limpia el puesto. Un inspector autorizado puede usar Inspeccionar restaurante y completar el informe."
+    ],
+    "controls": [
+      "E · pulsa ante la estación correspondiente. Sigue los controles de la pantalla del utensilio mientras dura la preparación."
+    ],
+    "test": {
+      "setup": "Un empleado de servicio, un pedido de prueba e ingredientes de una receta. Para inspección, añade un personaje autorizado.",
+      "steps": [
+        "Anota los ingredientes, prepara una ración y comprueba cantidades y producto.",
+        "Limpia el puesto y prueba el menú de inspección con el rol correspondiente."
+      ],
+      "expect": "El trabajo consume los ingredientes y deja disponible la ración correcta. La inspección no concede acceso a cocinar ni al almacén privado.",
+      "cleanup": "Recoge preparaciones y entregas pendientes, limpia la estación y termina el turno."
+    },
+    "issues": "Verifica la estación y las existencias. Los alimentos tienen caducidad y su estado importa al consumirlos."
+  },
+  {
+    "id": "tiendas-cesta",
+    "title": "Comprar en tiendas y máquinas",
+    "group": "Trabajo y negocios",
+    "resources": [
+      "restaurantsystem"
+    ],
+    "intro": "Recorre las estanterías con una cesta, paga la compra y recoge los artículos. Las máquinas ofrecen su propio surtido.",
+    "who": "Clientes con fondos, una tienda abastecida y espacio para la compra. Reponer existencias exige permiso de personal.",
+    "start": "En una tienda con cesta, acércate al punto de recogida. En una máquina, mira directamente al aparato.",
+    "steps": [
+      "Toma la cesta y selecciona productos en las estanterías o neveras. Revisa lo que llevas y retira lo que no vayas a comprar.",
+      "Pasa por la caja, escanea los productos, paga y recoge la compra. Devuelve la cesta.",
+      "En una expendedora, elige entre las existencias disponibles y confirma el precio. Comprueba inventario y saldo."
+    ],
+    "controls": [
+      "E · pulsa ante cesta, estantería, caja o máquina."
+    ],
+    "test": {
+      "setup": "Un cliente y una tienda con productos, cesta y caja. Para reponer, un empleado con permiso.",
+      "steps": [
+        "Añade dos productos, quita uno y pasa la cesta por caja.",
+        "Paga solo el que queda, recógelo y comprueba que una segunda recogida no genera otra unidad."
+      ],
+      "expect": "El importe sigue al contenido final. La tienda descuenta existencias y el cliente conserva una unidad comprada.",
+      "cleanup": "Devuelve la cesta y guarda la compra. Si se preparó stock exclusivo de prueba, el empleado lo recoge."
+    },
+    "issues": "Una máquina vacía avisa y una cesta sin pagar debe volver por caja. Comprueba el espacio de inventario.",
+    "evidence": "20/11/2026. Una máquina vacía del Vanilla Unicorn mostró su aviso. El recorrido de la cesta y el cobro siguen pendientes de prueba de jugador."
+  },
+  {
+    "id": "local-negocio",
+    "title": "Abrir, amueblar y mantener un negocio",
+    "group": "Trabajo y negocios",
+    "resources": [
+      "restaurantsystem",
+      "rp_bossmenu"
+    ],
+    "intro": "Prepara un restaurante o tienda con sus puntos de trabajo, flota, llavero y carta para atender clientes.",
+    "who": "La creación administrativa está reservada al propietario y a Laurodrix. La dirección del negocio y empleados actúan con sus permisos de rol.",
+    "start": "Para preparar una prueba, acuerda un local dedicado con el propietario o Laurodrix. La dirección usa su ordenador y los empleados su punto de fichaje.",
+    "steps": [
+      "Staff configura local, zona, fichaje, caja o cajero, garaje y llavero. La dirección revisa la carta y los puestos y puede decorar según sus permisos.",
+      "Desde el decorador selecciona un mueble, visualiza su posición y confirma dentro de la zona. Un puesto puede asociarse a un objeto del local.",
+      "Ficha y comprueba el estado de apertura. Recoge las llaves de flota cuando proceda y usa el garaje de empresa. Al cerrar, devuelve vehículo y llaves y termina el servicio."
+    ],
+    "controls": [
+      "E · pulsa ante ordenador, fichaje, llavero y garaje.",
+      "En el decorador, mueve la cámara con W/A/S/D, Q/E para altura y la rueda para girar. Esc permite cancelar."
+    ],
+    "test": {
+      "setup": "Propietario o Laurodrix para altas administrativas. Un encargado y un empleado para el recorrido de rol, con fondos y un local de prueba.",
+      "steps": [
+        "Revisa los puntos obligatorios, prueba el fichaje y comprueba el estado desde el lado del cliente.",
+        "Mueve un mueble de ensayo, guarda el cambio y visita la estación. Repite con un empleado sin permiso de mobiliario."
+      ],
+      "expect": "El local solo puede abrir completo. La posición confirmada se conserva y el empleado solo ve lo permitido.",
+      "cleanup": "Devuelve las llaves y el vehículo, guarda el mueble añadido y desficha. Staff gestiona el cierre de cualquier alta ficticia."
+    },
+    "issues": "Si al fichar aparecen puntos pendientes, completa el elemento que identifica la pantalla. Un rango de negocio no equivale a staff.",
+    "evidence": "25/11/2026. Dos solicitudes de fichaje simultáneas abrieron un solo turno en Vanilla Unicorn, que se cerró al volver a fichar. Garaje y llavero requieren su propio ensayo."
+  },
+  {
+    "id": "identidad-publica",
+    "title": "Presentarte a otro personaje",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "socialsystem"
+    ],
+    "intro": "Controla cómo se presenta tu personaje en el rol y reconoce a quienes has conocido.",
+    "who": "Dos personajes presentes en el mismo lugar. Las presentaciones son voluntarias.",
+    "start": "Acércate a la otra persona y usa la opción de presentación que aparece sobre ella.",
+    "steps": [
+      "Observa la etiqueta pública antes de presentaros. Mira a la otra persona, pulsa E y selecciona la presentación.",
+      "El destinatario revisa la solicitud y puede aceptarla. Consulta de nuevo el rótulo y comprueba el nombre de rol.",
+      "En el radial encontrarás las acciones sobre tu identidad y la visualización de los nombres."
+    ],
+    "controls": [
+      "E · pulsa sobre la otra persona. Ctrl izquierdo · pulsa para abrir tus opciones del radial."
+    ],
+    "test": {
+      "setup": "Dos jugadores de prueba que aún no se conocen. Una máscara del juego permite comprobar el cambio de visibilidad.",
+      "steps": [
+        "Rechaza la primera oferta. Comprueba el rótulo y repite aceptándola.",
+        "Compara la identificación con el rostro visible y al cubrirlo."
+      ],
+      "expect": "La presentación aceptada permite reconocer el nombre de rol y la máscara limita la información visible. La etiqueta pública distingue al personaje.",
+      "cleanup": "Recupera el aspecto anterior, cierra las solicitudes y usa personajes de ensayo si quieres conservar intactos los vínculos habituales."
+    },
+    "issues": "Si no aparece la opción, acércate, apunta al personaje correcto y deja que termine o caduque la solicitud ya abierta."
+  },
+  {
+    "id": "telefonia-lineas",
+    "title": "Cambiar de SIM, recuperar una línea y usar cabinas",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "sgphone"
+    ],
+    "intro": "Traslada una SIM entre teléfonos y usa los servicios físicos de telefonía de la ciudad.",
+    "who": "Un personaje con SIM y un teléfono vacío para cambiar de terminal. Para un duplicado, utiliza solo una línea propia de prueba.",
+    "start": "Abre el menú de tu móvil desde el inventario o busca el marcador Telefonía para gestionar tu línea.",
+    "steps": [
+      "Saca la SIM desde el menú del objeto. Usa la SIM, selecciona el hueco del teléfono sin línea y espera la confirmación.",
+      "En Telefonía abre Línea para consultar Bloquear mi línea o Duplicar mi SIM. Revisa la decisión antes de confirmar porque afecta al terminal anterior.",
+      "En una cabina compatible, abre la llamada, lee el precio, introduce el número de juego del destinatario y confirma. El prepago se adquiere en su punto de venta."
+    ],
+    "controls": [
+      "F2 · pulsa para abrir el inventario. En Telefonía suelta G, el control GTA de interacción auxiliar por defecto. En cabina o prepago suelta E, el control de contexto de GTA."
+    ],
+    "test": {
+      "setup": "Dos teléfonos de ensayo, una SIM y un segundo jugador que acepte la llamada. Un pequeño saldo para la cabina.",
+      "steps": [
+        "Traslada la SIM, llama desde el segundo terminal y comprueba qué número recibe el compañero.",
+        "Cuelga y realiza otra llamada desde la cabina. Compara el importe con el precio anunciado."
+      ],
+      "expect": "La SIM queda asociada al terminal seleccionado. La cabina usa el servicio de llamada de pago sin presentar tu línea habitual.",
+      "cleanup": "Cuelga y devuelve la SIM a su teléfono inicial. Reserva las pruebas de bloqueo para líneas dedicadas."
+    },
+    "issues": "Si no hay teléfonos vacíos, la lista de inserción no ofrece destino. No grabes números de jugadores ajenos."
+  },
+  {
+    "id": "taxi-pasajero",
+    "title": "Pedir un taxi desde el móvil",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "jobsystem",
+      "sgphone"
+    ],
+    "intro": "Solicita un viaje de precio cerrado y sigue la recogida desde la aplicación Taxi.",
+    "who": "Un pasajero con móvil y saldo bancario del juego. Puede atender un taxista de servicio o una cabina de la ciudad si no hay conductor disponible.",
+    "start": "Abre Taxi en el móvil y marca el destino en el mapa o usa el punto del GPS.",
+    "steps": [
+      "Comprueba el precio y pide el taxi. El importe queda retenido. Mira en la app el estado de la recogida.",
+      "Espera en el punto y elige Subir al taxi sobre el vehículo asignado cuando llegue.",
+      "Al llegar al destino, completa el viaje y comprueba el historial. Antes de subir puedes usar Cancelar y recuperar."
+    ],
+    "controls": [
+      "F1 · pulsa y abre Taxi. E · pulsa junto al taxi asignado para subir."
+    ],
+    "test": {
+      "setup": "Un pasajero con saldo y un taxista de servicio con su alquiler. Para probar la cabina urbana, aprovecha un momento sin taxistas de servicio.",
+      "steps": [
+        "Pide un trayecto válido y cancela antes de subir. Revisa saldo.",
+        "Repite, deja que el conductor acepte desde el tablón, sube, llega al destino y comprueba el historial."
+      ],
+      "expect": "La cancelación previa devuelve el importe. El trayecto completado queda una vez en el historial y el conductor cobra su parte.",
+      "cleanup": "Cierra los avisos pendientes, devuelve el taxi de prueba y finaliza el turno del conductor."
+    },
+    "issues": "Un destino demasiado cercano o lejano, saldo insuficiente o un viaje ya pendiente impiden otra solicitud.",
+    "evidence": "23/11/2026. Se probó el pedido en mapa, la retención, la cancelación con devolución y un viaje pagado en cabina NPC. La pareja de conductor y pasajero sigue pendiente."
+  },
+  {
+    "id": "movil-pagos",
+    "title": "Wallet, pagos entre personajes y mercado del móvil",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "sgphone",
+      "rp_bank"
+    ],
+    "intro": "Envía un pago de juego, consulta movimientos y usa los anuncios de compraventa de la ciudad.",
+    "who": "Un personaje con móvil operativo, saldo para transferir y destinatario de juego conocido.",
+    "start": "Abre Wallet para gestionar el dinero del personaje o la aplicación de mercado para consultar anuncios.",
+    "steps": [
+      "En Wallet revisa el saldo, indica el destinatario y el importe y confirma después de comprobar ambos. Si la conversación ofrece enviar dinero, revisa allí los mismos datos.",
+      "Comprueba el movimiento propio y pide al destinatario que revise el suyo. Para una factura pendiente, usa el teléfono desde el inventario y abre Facturas.",
+      "En el mercado del móvil crea un anuncio de prueba solo si vas a atenderlo. Revisa su publicación, contacta con el vendedor desde el juego y retira el anuncio al acabar."
+    ],
+    "controls": [
+      "F1 · pulsa para abrir Wallet o el mercado. F2 · pulsa para usar el teléfono como objeto."
+    ],
+    "test": {
+      "setup": "Dos personajes con móviles y saldo anotado. Usa cantidades pequeñas y un artículo ficticio de ensayo.",
+      "steps": [
+        "Envía una cantidad acordada y compara ambos saldos. Devuélvela con una segunda transferencia identificable.",
+        "Publica y retira un anuncio de prueba. Comprueba su presencia desde el segundo móvil en ambos momentos."
+      ],
+      "expect": "La transferencia descuenta y abona el mismo importe. La visibilidad del anuncio cambia al retirarlo.",
+      "cleanup": "Devuelve el dinero de ensayo, retira la publicación y elimina las conversaciones ficticias si procede."
+    },
+    "issues": "Asegúrate de que el número pertenece al personaje de prueba. No compartas datos bancarios o de contacto reales."
+  },
+  {
+    "id": "inmobiliaria",
+    "title": "Preparar una vivienda y su garaje",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "housingsystem",
+      "rp_shells",
+      "rp_doorlock",
+      "rp_doors"
+    ],
+    "intro": "Da de alta un inmueble de juego, delimita la parcela, prepara el interior y comprueba qué ve un posible visitante.",
+    "who": "El agente inmobiliario necesita su empleo de servicio. Las acciones administrativas quedan reservadas al propietario y a Laurodrix.",
+    "start": "Abre el menú de inmobiliaria con el rol autorizado en un lugar acordado. La acción admite asignación en los ajustes de FiveM.",
+    "steps": [
+      "En una parcela de ensayo sin adjudicar, define el contorno, el acceso, la modalidad de interior y la oferta. En un edificio revisa qué unidades se anuncian.",
+      "Si procede, selecciona el tamaño del garaje y coloca la salida en un punto libre dentro de la parcela. Comprueba el cartel desde la calle.",
+      "Haz que otro personaje consulte condiciones y visite el interior. Prueba su salida antes de publicar una oferta utilizable por clientes."
+    ],
+    "controls": [
+      "Menú de inmobiliaria · sin tecla inicial asignada. Puedes asignarla en Ajustes de FiveM.",
+      "E · pulsa para la visita desde la puerta. En el editor usa los controles que muestra la herramienta."
+    ],
+    "test": {
+      "setup": "Un agente inmobiliario de turno y un comprador ficticio. El propietario o Laurodrix acuerdan y supervisan cualquier alta administrativa.",
+      "steps": [
+        "Prepara una vivienda de ensayo sin ocupantes. Visítala desde una cuenta ordinaria y comprueba puerta, garaje y salida.",
+        "Comprueba que al entrar en el garaje se ofrecen los vehículos propios del personaje autorizado."
+      ],
+      "expect": "La visita lleva a la unidad correcta y el garaje respeta los permisos de acceso. El anuncio muestra las condiciones de esa vivienda.",
+      "cleanup": "Cierra la oferta ficticia con el responsable y comprueba que nadie quede dentro. No modifiques viviendas de terceros."
+    },
+    "issues": "Una vivienda o edificio ya adjudicado restringe quién puede cambiar su garaje. Una llave de vecino no autoriza mover el punto."
+  },
+  {
+    "id": "stock-puerto",
+    "title": "Abastecer una tienda desde el puerto",
+    "group": "Trabajo y negocios",
+    "resources": [
+      "restaurantsystem"
+    ],
+    "intro": "Compra mercancía a cargo del negocio y repón sus estanterías.",
+    "who": "Un empleado de tienda con permiso de stock, fondos en la cuenta del negocio y espacio de carga.",
+    "start": "Abre la pestaña Tienda en la gestión del local. Revisa las existencias antes de pedir.",
+    "steps": [
+      "Selecciona artículos del catálogo del proveedor y confirma el pedido. Comprueba el importe y las líneas que quedan por recoger.",
+      "Ve al proveedor del puerto, habla con él y elige Recoger pedido. Si solo te cabe una parte, vuelve a por el resto después de descargar.",
+      "En el local, selecciona Reponer en la estantería adecuada y comprueba cuántas unidades ve un cliente y a qué precio."
+    ],
+    "controls": [
+      "E · pulsa sobre el proveedor y la estantería.",
+      "Ratón · selecciona productos y cantidades en el panel."
+    ],
+    "test": {
+      "setup": "Un encargado con permiso de stock y una tienda de prueba. Un segundo personaje comprueba el precio de cara al público.",
+      "steps": [
+        "Pide pocas unidades, recógelas en el puerto y repón una estantería.",
+        "Compara saldo de empresa, unidades disponibles y cantidad recogida."
+      ],
+      "expect": "Se cobra el importe del pedido una vez. La estantería ofrece solo las unidades repuestas.",
+      "cleanup": "Recoge los pedidos pendientes y acuerda con dirección qué hacer con la mercancía y los precios de prueba."
+    },
+    "issues": "La marca del proveedor depende del permiso de stock. Si queda parte del pedido, libera espacio antes de volver."
+  },
+  {
+    "id": "tatuador",
+    "title": "Trabajar como tatuador en un estudio atendido",
+    "group": "Trabajo y negocios",
+    "resources": [
+      "rp_tattosystem",
+      "rp_bossmenu"
+    ],
+    "intro": "Propón servicios y completa el trabajo artístico con la aprobación del cliente.",
+    "who": "Cliente y tatuador autorizados en un estudio activo con negocio asignado. El alta administrativa de un estudio corresponde al propietario o a Laurodrix.",
+    "start": "El cliente ocupa la silla y el tatuador se coloca junto a él. Elige Ofrecer sesión de tatuaje.",
+    "steps": [
+      "El cliente acepta. El tatuador selecciona diseños disponibles para ese cliente y propone los servicios.",
+      "El cliente aprueba cada línea con su precio. El tatuador completa el minijuego de la línea elegida. Una línea fallida puede repetirse o retirarse.",
+      "Al cerrar la sesión el cliente revisa y paga los trabajos terminados. Desde el escritorio del estudio se consultan los tickets según el rango."
+    ],
+    "controls": [
+      "E · pulsa sobre el cliente en la silla. El minijuego muestra los controles de la sesión."
+    ],
+    "test": {
+      "setup": "Dos personajes de prueba con fondos de juego y un estudio activo. El tatuador debe pertenecer al negocio.",
+      "steps": [
+        "Rechaza la primera invitación y acepta la siguiente. Propón dos líneas y aprueba una.",
+        "Completa esa línea y compara el precio final con el aprobado y el ticket de ambos participantes."
+      ],
+      "expect": "El catálogo respeta los derechos del cliente y solo se publica lo terminado y pagado.",
+      "cleanup": "Cancela las líneas sobrantes y revisa los tickets pendientes. Usa un personaje de ensayo para cualquier tatuaje que deba publicarse."
+    },
+    "issues": "Un estudio sin negocio asignado no permite la sesión atendida. Un ticket que quedó pendiente tiene plazo para pagarse o rechazarse."
+  },
+  {
+    "id": "inventarios-secundarios",
+    "title": "Guantera, maletero y accesos rápidos",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "rp_inventory"
+    ],
+    "intro": "Accede al compartimento que tienes delante y utiliza tus primeras ranuras sin abrir todo el inventario.",
+    "who": "Un personaje con permiso sobre el vehículo o almacén y un objeto permitido por su capacidad.",
+    "start": "En un vehículo autorizado abre el inventario secundario. Desde fuera sitúate en el maletero o utiliza el punto de almacén al que tengas acceso.",
+    "steps": [
+      "Compara los nombres de los dos inventarios antes de mover nada. Arrastra una unidad del bolsillo al contenedor.",
+      "Vuelve a abrir el mismo compartimento y recupérala. Un vehículo distinto y un almacén distinto guardan objetos independientes.",
+      "Para acceso rápido, pon un objeto utilizable en uno de los cinco primeros huecos, cierra el inventario y pulsa su número."
+    ],
+    "controls": [
+      "K · pulsa para el inventario secundario. Dentro de un vehículo abre la guantera. Fuera depende de lo que tengas delante.",
+      "Tab · pulsa para ver u ocultar la barra rápida. 1–5 · pulsa para usar el hueco correspondiente. Son asignaciones de FiveM.",
+      "F2 · pulsa para el inventario propio. Esc · cierra la interfaz."
+    ],
+    "test": {
+      "setup": "Un vehículo propio abierto con llaves válidas, espacio y un objeto de ensayo. Otro jugador puede verificar el rechazo si no tiene acceso.",
+      "steps": [
+        "Deja una unidad en la guantera, baja, comprueba el maletero y vuelve a la guantera.",
+        "Mueve un consumible al primer hueco y compara el uso por tecla con el uso desde el menú."
+      ],
+      "expect": "La unidad permanece en el contenedor elegido. La tecla rápida usa el hueco correspondiente si la interfaz está cerrada.",
+      "cleanup": "Recupera los objetos de ambos compartimentos, devuelve la llave y cierra el vehículo."
+    },
+    "issues": "Si K coincide con tu tecla del inventario principal, cambia una asignación. Peso, cerradura, distancia y foco de otras pantallas condicionan el acceso."
+  },
+  {
+    "id": "canales-movil",
+    "title": "Conversaciones por canal en DarkChat",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "sgphone"
+    ],
+    "intro": "Crea o utiliza canales de chat dentro del teléfono de tu personaje.",
+    "who": "Dos jugadores con móviles operativos y perfiles propios de prueba en la aplicación.",
+    "start": "Abre DarkChat desde el móvil. Registra o abre una cuenta de rol, usando credenciales exclusivas del juego.",
+    "steps": [
+      "Crea un canal de ensayo y elige si necesita contraseña. Comparte únicamente la invitación con el otro participante.",
+      "El segundo jugador se une al canal correcto y envía un mensaje reconocible. Comprueba su llegada y el historial al volver a abrirlo.",
+      "Para terminar, abandona el canal desde la propia aplicación y cierra sesión si usaste una cuenta temporal."
+    ],
+    "controls": [
+      "F1 · pulsa para abrir el móvil. Usa los botones de DarkChat para crear, entrar o salir de un canal."
+    ],
+    "test": {
+      "setup": "Dos móviles de prueba. Acordad un nombre ficticio de canal. Mantén fuera de la grabación las pantallas con datos de acceso.",
+      "steps": [
+        "Comprueba el historial de un mensaje enviado por cada participante.",
+        "Intenta entrar sin los datos válidos de un canal protegido y vuelve con la invitación correcta."
+      ],
+      "expect": "Los mensajes llegan al canal elegido. El acceso al canal protegido exige sus datos.",
+      "cleanup": "Ambos participantes salen del canal y cierran las sesiones de ensayo."
+    },
+    "issues": "Revisa cuenta activa y canal antes de enviar el mensaje. Utiliza nombres y conversaciones ficticios en un reporte."
+  },
+  {
+    "id": "compras-mostrador",
+    "title": "Comprar en un 24/7, una ferretería o una farmacia",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "rp_inventory",
+      "rp_money"
+    ],
+    "intro": "Adquiere un objeto directamente del catálogo del mostrador. Cada cadena ofrece un surtido propio.",
+    "who": "Cualquier cliente con fondos y hueco en el inventario. Los artículos con licencia tienen requisitos adicionales.",
+    "start": "Acude, por ejemplo, al 24/7 de Strawberry, a la ferretería de Davis o a Telefonía Legion y mira hacia el punto de venta.",
+    "steps": [
+      "Abre el catálogo del establecimiento. Elige un artículo, comprueba el precio de esa tienda e indica la cantidad.",
+      "Confirma la compra y revisa el ejemplar entregado en tu inventario. Si compras suministros para un oficio, llévalos a su lugar de trabajo.",
+      "En farmacia y comercios de conveniencia busca los artículos de cuidado de personaje por su nombre. Cada establecimiento tiene su propio surtido."
+    ],
+    "controls": [
+      "E · pulsa sobre el aviso del comercio. F2 · pulsa para comprobar la compra."
+    ],
+    "test": {
+      "setup": "Un personaje con fondos y espacio. Usa agua en un 24/7 para la prueba básica.",
+      "steps": [
+        "Anota efectivo y cantidad inicial. Compra una unidad y comprueba el cambio.",
+        "Ve a otra clase de tienda y compara los artículos disponibles sin confirmar una segunda compra."
+      ],
+      "expect": "El pago coincide con el precio mostrado y recibes una unidad del artículo seleccionado.",
+      "cleanup": "Cierra la tienda y usa o conserva la compra de prueba acordada."
+    },
+    "issues": "Si el artículo no aparece, revisa el tipo de tienda. Si se rechaza al confirmar, comprueba fondos, licencia y capacidad."
+  },
+  {
+    "id": "consumible-en-mano",
+    "title": "Comer por bocados y guardar lo que queda",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "rp_inventory",
+      "rp_health",
+      "rp_core"
+    ],
+    "intro": "Dosifica los alimentos y bebidas de varios usos y conserva el resto para más tarde.",
+    "who": "Cualquier personaje con un consumible de varios usos y la mano disponible.",
+    "start": "En el inventario usa un producto de varias raciones o un plato preparado en un restaurante.",
+    "steps": [
+      "Comprueba el porcentaje restante en el panel de la mano. Da un bocado o trago y espera a que termine el gesto.",
+      "Guarda el producto a medias. Ábrelo otra vez y comprueba que la ración restante sigue en ese ejemplar.",
+      "Puedes terminarlo de golpe. En el champán, la misma acción corresponde a Rociar, tal como indica su panel."
+    ],
+    "controls": [
+      "E · pulsa para un trago o bocado. G · pulsa para terminar o rociar según el producto. Retroceso · pulsa para guardar. Las tres acciones de la mano son reasignables."
+    ],
+    "test": {
+      "setup": "Un personaje con una bebida de varios usos y espacio para separar una unidad abierta de su pila.",
+      "steps": [
+        "Toma un trago, guarda, reabre y compara el porcentaje.",
+        "Termina la unidad y comprueba cantidad, efecto en necesidades y envase si el artículo lo entrega."
+      ],
+      "expect": "Guardar conserva los usos restantes. Terminar la unidad actualiza inventario y necesidades una sola vez por uso.",
+      "cleanup": "Guarda los productos sin terminar y recoge el envase."
+    },
+    "issues": "Un consumible de un solo uso sigue su propio flujo. Un cambio de personaje o entrar en un vehículo puede guardar lo que llevas en la mano."
+  },
+  {
+    "id": "proteccion-personaje",
+    "title": "Equipar chaleco y placa de protección",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "rp_inventory",
+      "rp_core"
+    ],
+    "intro": "Gestiona la protección equipada de tu personaje y comprueba su diferencia con el chaleco de ropa.",
+    "who": "Personaje con los objetos de protección. El repuesto de placa en Ammu-Nation exige la licencia de juego correspondiente.",
+    "start": "Abre el inventario con un chaleco de protección y una placa de repuesto.",
+    "steps": [
+      "Usa el chaleco de protección para equipar su placa inicial.",
+      "Usa una placa de repuesto sobre el chaleco equipado para reforzarlo. Comprueba el número de repuestos que conserva tu inventario.",
+      "Con el refuerzo lleno, un segundo intento debe conservar el nuevo repuesto. Un chaleco de vestuario cumple una función visual."
+    ],
+    "controls": [
+      "F2 · pulsa, selecciona el objeto correcto y usa Usar en su menú."
+    ],
+    "test": {
+      "setup": "Un personaje de ensayo, un chaleco y dos placas de juego adquiridas con los permisos adecuados. La comprobación de inventario se puede hacer sin combate.",
+      "steps": [
+        "Anota los ejemplares disponibles, equipa el chaleco y coloca la primera placa.",
+        "Intenta colocar la segunda con el refuerzo intacto. Comprueba que siga en su ranura."
+      ],
+      "expect": "El primer refuerzo se consume al aplicarlo y el segundo permanece cuando el chaleco ya está lleno.",
+      "cleanup": "Guarda la placa sobrante y registra qué material se consumió en el ensayo."
+    },
+    "issues": "Sin el chaleco de protección equipado, una prenda de apariencia o de uniforme no habilita la placa de repuesto.",
+    "evidence": "02/12/2026. En FiveM se usaron el chaleco y la primera placa. La segunda se conservó al intentar reemplazar el refuerzo lleno."
+  },
+  {
+    "id": "hipotecas-alquileres",
+    "title": "Hipoteca, alquiler y reventa de una vivienda",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "housingsystem",
+      "rp_bank"
+    ],
+    "intro": "Lee el contrato de un inmueble y organiza los pagos o su anuncio de reventa.",
+    "who": "Comprador o inquilino con saldo bancario suficiente. Para anunciar se requiere la titularidad correspondiente sobre una vivienda que admita la operación.",
+    "start": "Consulta condiciones desde el cartel o la puerta de una vivienda anunciada. El titular dispone de Administración en Casa.",
+    "steps": [
+      "Revisa precio, gastos y modalidad. Si eliges crédito, comprueba entrada, importe pendiente y cuota antes de confirmar. El alquiler cobra el primer recibo al firmar y los siguientes al inquilino periódicamente.",
+      "Como propietario, abre Administración y elige anunciar a otro jugador o poner en alquiler, con el precio pactado. Un segundo personaje puede consultar el anuncio desde la calle.",
+      "Tras una operación de prueba autorizada, cada parte revisa movimientos bancarios y accesos. Si solo ensayas la publicación de venta, retira el anuncio antes de que alguien compre."
+    ],
+    "controls": [
+      "E · pulsa ante cartel o puerta. Ctrl izquierdo · pulsa y elige Casa cerca de tu vivienda."
+    ],
+    "test": {
+      "setup": "Dos personajes de prueba con saldo y un inmueble sin ocupantes reservado al ensayo. Coordina con el propietario o Laurodrix cualquier modificación administrativa excepcional.",
+      "steps": [
+        "Publica y cancela una oferta sin transferir el título. Compara el importe mostrado al comprador.",
+        "Para validar pagos, firma únicamente un contrato autorizado para ese inmueble de ensayo. Ambos revisan la primera operación y el acceso."
+      ],
+      "expect": "La oferta refleja el precio del titular. El contrato de alquiler carga el recibo al inquilino y la compra asigna el título y acceso al comprador.",
+      "cleanup": "Retira el anuncio temporal. Deja constancia de cualquier contrato firmado y coordina su finalización por las vías normales de vivienda."
+    },
+    "issues": "La vivienda inicial y la compraventa de un inmueble ajeno tienen restricciones. El alquiler puede seguir generando recibos con el inquilino desconectado."
+  },
+  {
+    "id": "camara-casa",
+    "title": "Cámaras domésticas y mirilla",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "housingsystem"
+    ],
+    "intro": "Comprueba quién se encuentra ante la vivienda y consulta las cámaras instaladas en ella.",
+    "who": "Ocupante con acceso autorizado. Para inspeccionar una cámara instalada hace falta que el inmueble tenga ese equipamiento.",
+    "start": "Dentro de la vivienda, usa la interacción de la puerta para la mirilla o abre el panel de la casa para consultar sus cámaras.",
+    "steps": [
+      "Mira por la mirilla y pide al visitante que se coloque ante la entrada. Sal de la vista antes de abrirle.",
+      "Para una cámara instalada, selecciona una de las disponibles en el panel. Comprueba que la imagen corresponde al punto elegido.",
+      "Sal de la cámara y, si el visitante ha llamado, atiéndelo desde dentro. Conserva el control de tu personaje al cerrar."
+    ],
+    "controls": [
+      "E · pulsa al mirar la puerta interior. Ctrl izquierdo · pulsa para abrir Casa. Usa la salida que muestra la vista de cámara."
+    ],
+    "test": {
+      "setup": "Dueño, visitante y vivienda de pruebas con mirilla. Una cámara ya instalada para la segunda parte.",
+      "steps": [
+        "Que el visitante llame y se mueva ante la puerta. Mira por la mirilla, cierra y abre al visitante.",
+        "Selecciona una cámara existente y sal. Verifica desde dónde puedes caminar tras cerrarla."
+      ],
+      "expect": "El observador sigue en el interior y recupera su cámara normal. El visitante solo entra cuando la puerta lo permite.",
+      "cleanup": "Cierra las vistas y la puerta. El visitante sale y conserva únicamente los accesos que tenía antes."
+    },
+    "issues": "La lista puede estar vacía si no hay cámaras colocadas. Repítelo en una vivienda preparada y acuerda la grabación con el visitante."
+  },
+  {
+    "id": "instrumentos-animacion",
+    "title": "Sacar una guitarra en una escena de rol",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "socialsystem",
+      "rp_anims"
+    ],
+    "intro": "Representa a un músico con una guitarra visible en las manos o con el gesto de guitarra invisible.",
+    "who": "Cualquier personaje que pueda iniciar animaciones.",
+    "start": "Abre el catálogo de animaciones y busca «Guitarra».",
+    "steps": [
+      "Elige Guitarra o Guitarra eléctrica para usar una animación con instrumento. Guitarra invisible ofrece un gesto sin accesorio.",
+      "Colócate para la escena y comprueba cómo aparece el objeto desde otro personaje. El gesto del catálogo mueve el personaje y su accesorio.",
+      "Cancela al acabar o cambia de animación. Si quieres acompañamiento de audio, utiliza una fuente de sonido disponible en la escena con su propio control."
+    ],
+    "controls": [
+      "F7 · pulsa para abrir el catálogo. X · pulsa para cancelar. Ambas acciones son reasignables."
+    ],
+    "test": {
+      "setup": "Un personaje y un observador. Busca un lugar libre para la animación.",
+      "steps": [
+        "Ejecuta una guitarra de accesorio, cancela y prueba Guitarra invisible.",
+        "Comprueba desde ambas pantallas que el accesorio desaparece al cancelar."
+      ],
+      "expect": "La variante elegida muestra el gesto correspondiente y el objeto se retira al terminar.",
+      "cleanup": "Cancela la animación y cierra cualquier fuente de sonido que hayas usado aparte."
+    },
+    "issues": "El instrumento de este catálogo es un accesorio de animación. Si no aparece, anota la variante exacta que seleccionaste."
+  },
+  {
+    "id": "moneda-movil",
+    "title": "Comprar, vender y transferir SG Coin",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "sgphone"
+    ],
+    "intro": "Gestiona SG Coin, la moneda virtual de la aplicación de cripto del teléfono dentro del juego.",
+    "who": "Un personaje con móvil operativo, fondos del juego para comprar o unidades disponibles para vender o transferir.",
+    "start": "Abre la aplicación de cripto y selecciona SG Coin, identificada con las siglas SGC.",
+    "steps": [
+      "Revisa la cotización visible y el importe de la orden. Introduce una cantidad y confirma la compra.",
+      "Comprueba las unidades de tu posición. Para transferir selecciona la moneda, la cantidad y el número de teléfono del destinatario de juego.",
+      "Para vender, revisa el cambio que ofrece la aplicación en ese momento y confirma. Vuelve a abrir la cartera para comparar la posición."
+    ],
+    "controls": [
+      "F1 · pulsa para abrir el teléfono. Usa los botones de la aplicación para comprar, vender y transferir."
+    ],
+    "test": {
+      "setup": "Dos teléfonos de prueba y un presupuesto pequeño de dinero ficticio. Anota saldo, número de prueba y cotización inicial.",
+      "steps": [
+        "Compra una pequeña cantidad y transfiere una parte al otro teléfono.",
+        "Comparad unidades antes y después. Probad una venta por una cantidad que el vendedor posea."
+      ],
+      "expect": "Las unidades de la operación aparecen en la cartera correcta. El importe de venta puede variar con la cotización del juego.",
+      "cleanup": "Acuerda el destino de las unidades restantes. Entrega al titular las unidades prestadas y registra los cambios de valor del ensayo."
+    },
+    "issues": "Una transferencia necesita moneda suficiente y un destinatario válido. Espera al resultado antes de iniciar una segunda orden."
+  },
+  {
+    "id": "redes-movil",
+    "title": "Publicar fotos, mensajes y vídeos en las redes del móvil",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "sgphone"
+    ],
+    "intro": "Publica como tu personaje y comprueba qué recibe otro jugador en Birdy, InstaPic o Trendy.",
+    "who": "Usuarios del móvil con un perfil de rol en cada aplicación que quieran probar.",
+    "start": "Abre Birdy para mensajes breves, InstaPic para fotos, historias y directos o Trendy para vídeos cortos.",
+    "steps": [
+      "En Birdy redacta un mensaje ficticio y publícalo. El lector puede buscarlo, seguir su perfil, responder o compartirlo.",
+      "En InstaPic elige una foto de la galería y publícala en el perfil o como historia. Si abres un directo, comprueba desde un segundo móvil quién puede verlo y termina la emisión al acabar.",
+      "En Trendy selecciona un vídeo propio, súbelo y localízalo desde el perfil. El lector puede guardarlo, comentarlo o marcar que le gusta."
+    ],
+    "controls": [
+      "F1 · pulsa para abrir el teléfono. Usa el cursor del móvil para publicar o detener un directo."
+    ],
+    "test": {
+      "setup": "Dos móviles con perfiles ficticios. Usa solo medios de una escena de juego acordada para el ensayo.",
+      "steps": [
+        "Publica una pieza distinta por aplicación. Desde el segundo teléfono busca el autor y deja una reacción o comentario.",
+        "Finaliza el directo si se abrió y comprueba qué deja de estar disponible desde el otro móvil."
+      ],
+      "expect": "Los lectores ven los contenidos permitidos por cada perfil, y cada publicación y reacción queda en su aplicación.",
+      "cleanup": "Retira los mensajes, fotos, historias y vídeos de ensayo que controles. Cierra las emisiones y las sesiones temporales."
+    },
+    "issues": "Los perfiles son independientes por aplicación. Revisa permisos de seguidores y visibilidad antes de compartir."
+  },
+  {
+    "id": "spark",
+    "title": "Coincidencias y mensajes en Spark",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "sgphone"
+    ],
+    "intro": "Conoce otros personajes mediante perfiles de rol y conversa cuando ambos expresan interés.",
+    "who": "Dos personajes con teléfonos y perfiles de Spark. El intercambio de mensajes depende de la coincidencia entre perfiles.",
+    "start": "Abre Spark y completa el perfil con datos ficticios del personaje y fotos del juego.",
+    "steps": [
+      "Revisa los perfiles ofrecidos por la aplicación y elige pasar o indicar interés.",
+      "Si el otro perfil también expresa interés, abre Coincidencias y selecciona la conversación.",
+      "Envía un breve mensaje de rol y comprueba la respuesta en la bandeja del otro teléfono."
+    ],
+    "controls": [
+      "F1 · pulsa y selecciona Spark. Usa sus botones o gestos en la pantalla del teléfono."
+    ],
+    "test": {
+      "setup": "Dos voluntarios con personajes y perfiles ficticios. Acuerda el ensayo antes de interactuar.",
+      "steps": [
+        "Comprueba el perfil y la lista previa de conversaciones. Si el catálogo os muestra mutuamente, indicad interés desde ambos teléfonos.",
+        "Abre la coincidencia y envía un mensaje reconocible. Verifica que llega al destinatario."
+      ],
+      "expect": "El historial muestra la conversación de los dos perfiles que coincidieron.",
+      "cleanup": "Retira las fotos de ensayo desde el perfil y deja de usar la conversación. Mantén fuera de la guía identidades personales reales."
+    },
+    "issues": "Si no aparece el perfil del compañero, revisa las preferencias y los datos del perfil. Que una persona marque interés por sí sola no abre la coincidencia."
+  },
+  {
+    "id": "utilidades-movil",
+    "title": "Correo, notas, alarmas y grabadora",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "sgphone"
+    ],
+    "intro": "Organiza información del personaje y guarda mensajes escritos o grabaciones dentro del teléfono.",
+    "who": "Cualquier personaje con teléfono en funcionamiento. El correo necesita una cuenta de la aplicación.",
+    "start": "Abre el icono de Correo, Notas, Reloj o Grabadora en el teléfono.",
+    "steps": [
+      "En Correo inicia sesión con la cuenta del juego, redacta un asunto y envíalo a la dirección de juego acordada. El destinatario puede buscarlo y abrirlo.",
+      "En Notas crea un título y contenido, guarda, vuelve a abrir y edita. En Reloj crea una alarma, ponle hora y etiqueta, y actívala.",
+      "En Grabadora captura un mensaje corto con permiso de las personas presentes. Guárdalo y cámbiale el nombre para encontrarlo."
+    ],
+    "controls": [
+      "F1 · pulsa para abrir el móvil. Usa los controles de cada aplicación para guardar, activar o eliminar."
+    ],
+    "test": {
+      "setup": "Dos móviles con correos ficticios. Una alarma próxima y una grabación de tu propia voz o de una escena autorizada.",
+      "steps": [
+        "Comprueba la recepción del correo y la persistencia de una nota tras cerrar y abrir.",
+        "Activa la alarma y localiza la grabación guardada por su nombre."
+      ],
+      "expect": "El destinatario recibe el correo y el teléfono conserva su nota, la alarma y la grabación correspondientes.",
+      "cleanup": "Borra las notas, correos y audios del ensayo en los teléfonos que controles. Desactiva o elimina la alarma."
+    },
+    "issues": "Comprueba la cuenta activa, el estado del teléfono y que la hora elegida corresponda a la alarma que quieres probar."
+  },
+  {
+    "id": "listas-musica",
+    "title": "Listas de reproducción del teléfono",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "sgphone"
+    ],
+    "intro": "Crea y organiza listas en la aplicación Música. El catálogo de artistas, álbumes y canciones configurado en el perfil revisado está vacío.",
+    "who": "Un personaje con teléfono operativo. Gestionar una lista propia es posible aunque no haya pistas configuradas para añadir.",
+    "start": "Abre Música en el teléfono y busca la vista de listas.",
+    "steps": [
+      "Crea una lista con un nombre reconocible y ábrela para ver su contenido.",
+      "Edita el título, guarda y vuelve a entrar en Música. Si el catálogo actual está vacío, puedes comprobar la lista y su nombre sin intentar reproducir una canción.",
+      "Elimina la lista de ensayo al acabar. La mesa de DJ y el audio del vehículo tienen sus propios recorridos."
+    ],
+    "controls": [
+      "F1 · pulsa para abrir Música. Usa los botones de la aplicación para editar la lista."
+    ],
+    "test": {
+      "setup": "Un móvil de prueba. Anota los nombres de las listas previas para distinguir la nueva.",
+      "steps": [
+        "Crea una lista, cámbiale el nombre y vuelve a abrirla.",
+        "Revisa por separado el catálogo de canciones y elimina únicamente tu lista de prueba."
+      ],
+      "expect": "La lista conserva el nombre editado. En el catálogo actual no se espera una pista nativa disponible para probar reproducción.",
+      "cleanup": "Retira la lista que creaste y conserva las demás."
+    },
+    "issues": "Una biblioteca vacía en este perfil es coherente con su catálogo configurado. Si falla crear o guardar el nombre, registra esa acción concreta."
+  },
+  {
+    "id": "hud-impactos-juego",
+    "title": "Munición, HUD e impactos entre personajes",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "rp_inventory",
+      "rp_ambulancejob",
+      "govsystem"
+    ],
+    "intro": "Comprueba dónde se muestra la munición y cómo se comunica un impacto de juego al sistema de heridas y asistencia.",
+    "who": "Para comprobar la interfaz basta un personaje con equipo de juego autorizado. Una prueba de impactos requiere dos voluntarios en un escenario de ensayo acordado.",
+    "start": "Prepara la escena con el propietario o Laurodrix y anota equipo, estado médico inicial y quién observará cada pantalla.",
+    "steps": [
+      "Equipa el objeto desde el inventario. Al apuntar sigue visible la mira, mientras que la cantidad de munición se consulta en F2.",
+      "Tras usar o recargar el equipo, vuelve a F2 y comprueba la cantidad real. Anota si aparece un indicador numérico de GTA sobre el mundo durante los cambios.",
+      "Si ambos personajes ensayan un impacto de juego, el receptor registra lo que aparece en su pantalla. Según el caso puede haber desgaste de la placa de torso, una caída breve o el estado de herido atendido por EMS."
+    ],
+    "controls": [
+      "F2 · pulsa para abrir y consultar el inventario. R · pulsa para recargar el objeto equipado si hay munición compatible, reasignable."
+    ],
+    "test": {
+      "setup": "Un personaje para la prueba de HUD. Dos personajes de ensayo, equipo de juego y una persona preparada para la asistencia para la prueba de impacto. Mantén ajenos fuera de la escena.",
+      "steps": [
+        "Compara la munición en F2 antes y después de la prueba de interfaz y graba las transiciones al equipar y guardar.",
+        "Con la prueba PvP acordada, ambos registran por separado hora, protección inicial, cambio observable y asistencia posterior. Si el resultado queda incierto, adjunta el vídeo de ambos puntos de vista cuando sea posible."
+      ],
+      "expect": "La mira y los indicadores de estado siguen visibles. El recuento pertenece al inventario. La respuesta médica y el desgaste se aplican al personaje que corresponda a un impacto validado.",
+      "cleanup": "Termina la escena, atiende al personaje de ensayo, guarda el equipo y deja anotados los consumibles usados."
+    },
+    "issues": "Las observaciones de HUD y de protección son comprobaciones distintas. Un uniforme por sí solo no equipa protección médica.",
+    "evidence": "02/12/2026. Se vio la mira sin el contador numérico de GTA y se probó equipar chaleco y refuerzo. Las zonas de impacto, las caídas entre dos jugadores y las transiciones del HUD al recargar o guardar quedaron pendientes."
+  },
+  {
+    "id": "salud-autocuidado",
+    "title": "Temperatura, síntomas y pruebas de salud del personaje",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "rp_health",
+      "rp_core",
+      "rp_inventory"
+    ],
+    "intro": "Sigue la evolución de tu personaje entre sesiones y usa los indicadores y artículos de salud del juego.",
+    "who": "Un personaje activo para su propio panel. Los diagnósticos y datos clínicos de otro personaje requieren el rol y la escena adecuados.",
+    "start": "Abre Estadísticas desde el inventario para ver cuerpo, condición física, mente, temperatura, síntomas y diagnósticos conocidos.",
+    "steps": [
+      "Revisa los indicadores antes y después de una actividad ligera o de cambiar el abrigo del personaje. Observa si aparecen molestias o síntomas con el paso del tiempo.",
+      "En un 24/7 o farmacia con existencias, elige el artículo de juego que quieras ensayar. Un glucómetro o un test ofrece su resultado para ese personaje al usar el objeto.",
+      "El embarazo de rol avanza con tiempo jugado. Solo el test dentro de la partida puede indicar el estado en la fase correspondiente. Si se busca seguimiento clínico, acuerda una consulta dentro del juego.",
+      "En Estadísticas puedes activar Reducir efectos de pantalla para atenuar efectos físicos compatibles. Compara los ajustes antes de cerrar."
+    ],
+    "controls": [
+      "F2 · pulsa para abrir Estadísticas o usar un artículo de prueba desde su ranura."
+    ],
+    "test": {
+      "setup": "Un personaje ficticio, dos conjuntos de ropa o un artículo de cuidado del juego y presupuesto para el consumible. Usa un personaje dedicado para estados persistentes.",
+      "steps": [
+        "Anota la temperatura y el ajuste de efectos. Cambia de abrigo o de entorno y revisa pasado un tiempo.",
+        "Usa un artículo de prueba, anota el texto exacto del juego y comprueba qué ocurrió con el objeto. No hace falta provocar una enfermedad."
+      ],
+      "expect": "El panel refleja condiciones del personaje. El aviso del artículo y su consumo corresponden al objeto utilizado. Los diagnósticos visibles son los que ya conoce ese personaje.",
+      "cleanup": "Recupera ropa y opciones anteriores. Deja los resultados clínicos ficticios fuera de canales públicos salvo los imprescindibles para el reporte."
+    },
+    "issues": "Un síntoma por sí solo no determina un diagnóstico del juego. Comprueba el momento de la simulación antes de interpretar una prueba ficticia.",
+    "evidence": "21/11/2026. En FiveM se observó un aviso de síntoma del personaje. El 24/11 se comprobó que la crisis mental dejó de producir su antiguo filtro visual. Los tests del inventario y los resultados de embarazo siguen pendientes de prueba de jugador."
+  },
+  {
+    "id": "direccion-taxi",
+    "title": "Tablet, retos y gestión de Downtown Cab Co.",
+    "group": "Trabajo y negocios",
+    "resources": [
+      "jobsystem"
+    ],
+    "intro": "Consulta el progreso de taxista y administra las mejoras de la empresa con el rango apropiado.",
+    "who": "El personal de taxi accede a su tablet. La gestión económica y las mejoras dependen de las facultades de su rango de juego.",
+    "start": "Acude al empleado del depósito Downtown Cab Co. y elige Tablet de la empresa. En tu turno también puedes entrar desde Panel en el radial.",
+    "steps": [
+      "En Inicio y Vehículos revisa el progreso y los modelos disponibles para tu nivel. Un alquiler se recoge en el depósito.",
+      "Abre Retos y Clasificación antes y después de una carrera terminada para comparar tu progreso.",
+      "En Empresa, el mando autorizado revisa las mejoras y la caja. Si la empresa dispone de la mejora de letreros, puede configurar el texto de las caras del taxi desde esa pestaña."
+    ],
+    "controls": [
+      "E · pulsa sobre el empleado del depósito. Ctrl izquierdo · pulsa durante el servicio y elige el panel de Taxi."
+    ],
+    "test": {
+      "setup": "Un taxista y un miembro de dirección. Utiliza una empresa y un vehículo disponibles para la prueba. Si necesitas asignar rangos extraordinarios, acude al propietario o Laurodrix.",
+      "steps": [
+        "Compara qué pestañas puede abrir cada rango. Anota el progreso del conductor, completa una carrera y vuelve a comprobarlo.",
+        "Con una mejora de letrero ya habilitada, guarda un texto de ensayo y observa el taxi desde fuera."
+      ],
+      "expect": "Las acciones de dirección quedan en manos del rango autorizado. Las carreras completadas alimentan el progreso y el letrero usa el texto admitido por la mejora.",
+      "cleanup": "Restaura el texto anterior, devuelve el taxi y desficha. Evita comprar mejoras persistentes para probar solo la pantalla."
+    },
+    "issues": "Estar en posesión de un taxi no concede capacidad económica. Comprueba rango, servicio y mejora comprada antes de buscar una opción ausente."
+  }
+]

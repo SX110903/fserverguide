@@ -1,0 +1,210 @@
+[
+  {
+    "id": "interiores",
+    "title": "Mapas e interiores",
+    "group": "Mundo y soporte",
+    "resources": [
+      "rp_maps",
+      "fivem-ipl",
+      "mapmanager"
+    ],
+    "intro": "Los barrios, hospitales, comisarías y locales se cargan al entrar en la ciudad. El escenario también condiciona qué actividades caben en cada sitio.",
+    "who": "Cualquier personaje. Las puertas del edificio pueden exigir llave o servicio.",
+    "start": "Empieza en la calle, frente a la entrada pública del Kivo Medical Center.",
+    "steps": [
+      "Espera a que termine la aparición y acércate a la entrada.",
+      "Cruza a pie, recorre el vestíbulo y vuelve a la calle por la misma puerta.",
+      "Al visitar un lugar por primera vez, espera a ver el suelo y los objetos antes de continuar."
+    ],
+    "controls": [
+      "Movimiento habitual de GTA. Los mapas se cargan automáticamente."
+    ],
+    "test": {
+      "setup": "Un personaje a pie. Para comprobar un problema de visibilidad, un segundo jugador puede recorrer el mismo tramo.",
+      "steps": [
+        "Anota el barrio y la entrada. Recorre el trayecto exterior → interior → exterior.",
+        "Compara desde el mismo punto si ambos ven las paredes y el suelo y pueden caminar."
+      ],
+      "expect": "El suelo sostiene al personaje, el interior se ve una sola vez y se recupera la vista de la calle al salir.",
+      "cleanup": "Sal del edificio y deja libre la entrada."
+    },
+    "issues": "Si aparece un interior vacío, registra desde qué calle llegaste y si el problema persiste tras volver al exterior."
+  },
+  {
+    "id": "objetos-escenario",
+    "title": "Objetos y cestas de tienda",
+    "group": "Mundo y soporte",
+    "resources": [
+      "rp_props",
+      "bzzz_basket"
+    ],
+    "intro": "Las cestas de compra y los objetos de trabajo dan forma visible a las acciones de tiendas, viviendas y talleres.",
+    "who": "Cliente de una tienda con compra por cesta. Para ver otros objetos, usa el oficio o la actividad correspondiente.",
+    "start": "Acércate a una tienda que utilice cesta y busca la interacción disponible.",
+    "steps": [
+      "Toma la cesta y acércate a un expositor.",
+      "Elige un artículo y pasa por caja. Comprueba el artículo que recibiste y el final de la compra.",
+      "Si solo pruebas el modelo, usa una compra pequeña con dinero de tu personaje de prueba."
+    ],
+    "controls": [
+      "E cuando aparezca la acción de la tienda. El modelo de cesta carece de tecla propia."
+    ],
+    "test": {
+      "setup": "Un comprador con espacio y saldo para un artículo. Un observador puede vigilar cómo se ve la cesta.",
+      "steps": [
+        "Recoge la cesta, añade un producto y paga en la caja habilitada.",
+        "Comprueba por separado la cesta visible, el cobro y el inventario."
+      ],
+      "expect": "El objeto se ve al usar la cesta y la compra entrega la cantidad cobrada.",
+      "cleanup": "Cierra la compra y devuelve el material prestado. Anota cualquier cesta que siga visible."
+    },
+    "issues": "Una cesta invisible y una operación rechazada en caja son fallos distintos. Indica cuál ocurrió."
+  },
+  {
+    "id": "espacios-privados",
+    "title": "Probadores y espacios privados",
+    "group": "Mundo y soporte",
+    "resources": [
+      "rp_instances"
+    ],
+    "intro": "Un probador puede mostrarte una vista privada mientras otras personas siguen en el local.",
+    "who": "Un cliente de una tienda de ropa. Para la prueba completa hacen falta dos personajes.",
+    "start": "Ve con otra persona a una tienda de ropa y deja a una de las dos junto a la entrada.",
+    "steps": [
+      "Entra en el probador y previsualiza una prenda.",
+      "Pide a quien espera fuera que compruebe si seguís compartiendo el mismo espacio.",
+      "Cancela la vista previa y vuelve junto a la otra persona."
+    ],
+    "controls": [
+      "Usa la interacción del probador. La separación y el regreso son automáticos."
+    ],
+    "test": {
+      "setup": "Dos personajes en la misma tienda con la ropa inicial anotada.",
+      "steps": [
+        "A entra y B espera en la tienda. A prueba una prenda y cancela.",
+        "Al salir, ambos vuelven a acercarse y comprueban que se ven."
+      ],
+      "expect": "La vista privada se cierra, ambos vuelven a coincidir y la prenda descartada no se cobra.",
+      "cleanup": "Sal de la tienda con el conjunto inicial."
+    },
+    "issues": "Si los dos dejan de verse, indica cuándo salieron y el lugar donde intentaron reencontrarse.",
+    "evidence": "La ficha de noviembre de 2026 registró la creación y el cierre del probador. La visibilidad entre dos clientes queda para una prueba conjunta."
+  },
+  {
+    "id": "entrada-vehiculo",
+    "title": "Detección de entradas y salidas de vehículo",
+    "group": "Mundo y soporte",
+    "resources": [
+      "baseevents"
+    ],
+    "intro": "La ciudad detecta cuándo ocupas o dejas un asiento para que los sistemas de conducción respondan al cambio.",
+    "who": "Un personaje a pie y un coche que tenga permiso para usar.",
+    "start": "Ponte junto a la puerta de un vehículo autorizado y detenido.",
+    "steps": [
+      "Entra en el asiento del conductor y espera a que se estabilicen los indicadores de conducción.",
+      "Quita el cinturón si te lo has puesto, baja y comprueba la vuelta al HUD a pie."
+    ],
+    "controls": [
+      "F con los controles predeterminados de GTA para entrar y salir. Si has cambiado los controles de vehículo, usa tu asignación."
+    ],
+    "test": {
+      "setup": "Un conductor de prueba y su vehículo, aparcado fuera de la circulación.",
+      "steps": [
+        "Sube al coche, espera a ocupar el asiento y vuelve a bajar.",
+        "Repite desde el asiento de pasajero con otro jugador al volante."
+      ],
+      "expect": "Cada cambio de asiento deja los controles y la interfaz en el estado correspondiente.",
+      "cleanup": "Baja del coche y guárdalo en su garaje."
+    },
+    "issues": "Distingue una puerta cerrada, un cinturón abrochado y una interfaz que sigue visible después de bajar.",
+    "evidence": "La ficha de noviembre de 2026 registró en FiveM la entrada y la salida de un Blista. El cambio entre dos jugadores requiere su propia observación."
+  },
+  {
+    "id": "menus-compartidos",
+    "title": "Avisos, menús y confirmaciones",
+    "group": "Mundo y soporte",
+    "resources": [
+      "ox_lib"
+    ],
+    "intro": "Las actividades usan menús y avisos compartidos para elegir opciones, confirmar o explicar un rechazo.",
+    "who": "Cualquier personaje que abra una actividad con menú.",
+    "start": "Busca una ventanilla pública con atención por conversación.",
+    "steps": [
+      "Habla con el personaje de la ventanilla y recorre sus opciones.",
+      "Vuelve un nivel o elige la despedida antes de iniciar una operación.",
+      "Comprueba que vuelves a mover al personaje y que puedes hablar de nuevo."
+    ],
+    "controls": [
+      "E al ver «Hablar». Dentro del menú usa sus botones visibles."
+    ],
+    "test": {
+      "setup": "Una persona a pie en una ventanilla accesible. Evita operaciones con importe durante esta comprobación.",
+      "steps": [
+        "Abre, retrocede y cierra la conversación. Vuelve a abrirla desde el mundo.",
+        "Observa el cursor, el foco de teclado y cualquier aviso repetido."
+      ],
+      "expect": "Cada cierre devuelve el control del personaje, y la conversación puede volver a abrirse.",
+      "cleanup": "Despídete y aléjate del mostrador."
+    },
+    "issues": "Si el cursor continúa visible, anota la última opción que seleccionaste y graba el intento de moverte."
+  },
+  {
+    "id": "persistencia",
+    "title": "Conservar los cambios al volver",
+    "group": "Mundo y soporte",
+    "resources": [
+      "oxmysql"
+    ],
+    "intro": "Los sistemas de personaje, banco y teléfono guardan cambios para la siguiente sesión. El guardado funciona en segundo plano.",
+    "who": "Cualquier personaje con acceso normal a la función que se comprueba.",
+    "start": "Abre el teléfono del personaje de prueba y crea un contacto ficticio.",
+    "steps": [
+      "Guarda un contacto de prueba con un nombre que puedas reconocer.",
+      "Cierra el móvil, sal de la sesión de forma normal y vuelve con el mismo personaje.",
+      "Vuelve a Contactos y comprueba el nombre guardado."
+    ],
+    "controls": [
+      "F1 abre el móvil con la asignación inicial. El guardado carece de tecla propia."
+    ],
+    "test": {
+      "setup": "Un personaje con teléfono. Usa un contacto ficticio que puedas borrar después.",
+      "steps": [
+        "Crea y guarda el contacto. Comprueba que se muestra antes de salir.",
+        "Vuelve a entrar con el mismo personaje y búscalo de nuevo."
+      ],
+      "expect": "El contacto permanece una sola vez y conserva el nombre introducido.",
+      "cleanup": "Borra exclusivamente el contacto creado para la prueba."
+    },
+    "issues": "Comprueba que has entrado con el mismo personaje y teléfono. Oculta el resto de los contactos en el vídeo."
+  },
+  {
+    "id": "registro-operativo",
+    "title": "Seguimiento interno de incidencias",
+    "group": "Mundo y soporte",
+    "resources": [
+      "rp_logs",
+      "rp_devsync"
+    ],
+    "intro": "El registro y las herramientas de mantenimiento ayudan al staff a situar una incidencia en el tiempo. Funcionan en segundo plano.",
+    "who": "Cualquier jugador puede comunicar un fallo. El seguimiento administrativo corresponde al propietario y a Laurodrix.",
+    "start": "Si encuentras un problema, abre la plantilla «Reportar un error» en Discord dentro de esta guía.",
+    "steps": [
+      "Graba el recorrido que lleva al fallo y anota la hora con zona horaria.",
+      "Comprueba el enlace del vídeo en incógnito, completa la plantilla y pásala al staff.",
+      "Guarda la referencia del reporte para poder añadir otra reproducción si te la piden."
+    ],
+    "controls": [
+      "Estos dos recursos carecen de controles de jugador."
+    ],
+    "test": {
+      "setup": "Para una comprobación del seguimiento, acuerda con el propietario o Laurodrix un caso de ensayo y una hora.",
+      "steps": [
+        "El jugador reproduce la acción acordada y entrega la hora y el vídeo.",
+        "El propietario o Laurodrix contrasta el momento y deja constancia del resultado en el registro privado de la prueba."
+      ],
+      "expect": "El staff puede relacionar el caso con una sesión y comunicar al jugador el alcance de lo que ha podido verificar.",
+      "cleanup": "Marca el caso como ensayo y ciérralo. Conserva la evidencia en el canal acordado."
+    },
+    "issues": "Si falta el momento del fallo, añade minuto y segundo al reporte. Evita publicar registros internos o datos de terceros."
+  }
+]

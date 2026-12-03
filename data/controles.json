@@ -1,0 +1,562 @@
+[
+  {
+    "resource": "ox_target",
+    "context": "Interacciones cercanas",
+    "key": "E",
+    "gesture": "Pulsar",
+    "action": "Abre las acciones del objeto anunciado. Una conversación directa puede iniciarse en ese momento.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_ui",
+    "context": "Acciones del personaje",
+    "key": "Ctrl izquierdo",
+    "gesture": "Pulsar",
+    "action": "Abre o cierra el menú radial. Las opciones dependen del personaje y del lugar.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_menu",
+    "context": "Perfil de jugador",
+    "key": "F12",
+    "gesture": "Pulsar",
+    "action": "Abre el menú del jugador.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "socialsystem",
+    "context": "Chat y animaciones",
+    "key": "T",
+    "gesture": "Pulsar",
+    "action": "Abre la caja del chat.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "socialsystem",
+    "context": "Chat y animaciones",
+    "key": "F7",
+    "gesture": "Pulsar",
+    "action": "Abre el panel de animaciones.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "socialsystem",
+    "context": "Chat y animaciones",
+    "key": "X",
+    "gesture": "Pulsar",
+    "action": "Detiene la animación activa.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "adminsystem",
+    "context": "Ayuda y moderación",
+    "key": "J",
+    "gesture": "Pulsar",
+    "action": "Abre el reporte del jugador o permite volver a él.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "adminsystem",
+    "context": "Ayuda y moderación",
+    "key": "F10",
+    "gesture": "Pulsar",
+    "action": "Abre el panel de staff para el propietario y Laurodrix.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_inventory",
+    "context": "Inventario",
+    "key": "F2",
+    "gesture": "Pulsar",
+    "action": "Abre el inventario a pie o la guantera dentro de un vehículo.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_inventory",
+    "context": "Inventario",
+    "key": "K",
+    "gesture": "Pulsar",
+    "action": "Abre el inventario secundario cuando hay un contenedor disponible.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_inventory",
+    "context": "Inventario",
+    "key": "Tab",
+    "gesture": "Pulsar",
+    "action": "Muestra u oculta la barra de acceso rápido.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_inventory",
+    "context": "Inventario",
+    "key": "1–5",
+    "gesture": "Pulsar",
+    "action": "Usa el objeto de la ranura rápida correspondiente.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_inventory",
+    "context": "Inventario",
+    "key": "Clic izquierdo",
+    "gesture": "Pulsar",
+    "action": "Abre la cartera, el llavero o el bolso que llevas en la mano.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_inventory",
+    "context": "Inventario",
+    "key": "Retroceso",
+    "gesture": "Pulsar",
+    "action": "Guarda el objeto de mano.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_inventory",
+    "context": "Inventario",
+    "key": "E",
+    "gesture": "Pulsar",
+    "action": "Da un trago o bocado con un consumible en la mano.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_inventory",
+    "context": "Inventario",
+    "key": "G",
+    "gesture": "Pulsar",
+    "action": "Con un consumible compatible en la mano, lo termina o lo rocía según el objeto.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_throwitem",
+    "context": "Objetos en el suelo",
+    "key": "Z",
+    "gesture": "Pulsar",
+    "action": "Suelta el arma equipada cuando estás a pie y puedes actuar.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_throwitem",
+    "context": "Objetos en el suelo",
+    "key": "E",
+    "gesture": "Pulsar",
+    "action": "Recoge el objeto que muestra el aviso de recogida.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "sgphone",
+    "context": "Teléfono y llamadas",
+    "key": "F1",
+    "gesture": "Pulsar",
+    "action": "Abre el móvil.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "sgphone",
+    "context": "Teléfono y llamadas",
+    "key": "Alt izquierdo",
+    "gesture": "Pulsar",
+    "action": "Alterna el cursor del móvil.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "sgphone",
+    "context": "Teléfono y llamadas",
+    "key": "Intro",
+    "gesture": "Pulsar",
+    "action": "Acepta una llamada entrante.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "sgphone",
+    "context": "Teléfono y llamadas",
+    "key": "Retroceso",
+    "gesture": "Pulsar",
+    "action": "Rechaza la llamada entrante.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "sgphone",
+    "context": "Teléfono y llamadas",
+    "key": "Espacio",
+    "gesture": "Pulsar",
+    "action": "Desbloquea la pantalla del móvil cuando aparece esta acción.",
+    "remap": "De la pantalla"
+  },
+  {
+    "resource": "sgphone",
+    "context": "Cámara del móvil",
+    "key": "↑",
+    "gesture": "Pulsar",
+    "action": "Alterna la cámara.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "sgphone",
+    "context": "Cámara del móvil",
+    "key": "Intro",
+    "gesture": "Pulsar",
+    "action": "Toma la foto o controla la grabación en el modo elegido.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "sgphone",
+    "context": "Cámara del móvil",
+    "key": "E",
+    "gesture": "Pulsar",
+    "action": "Alterna el flash.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "sgphone",
+    "context": "Cámara del móvil",
+    "key": "← / →",
+    "gesture": "Pulsar",
+    "action": "Cambia de modo.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "sgphone",
+    "context": "Cámara del móvil",
+    "key": "Z / C",
+    "gesture": "Accionar",
+    "action": "Inclina la cámara a izquierda o derecha.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "sgphone",
+    "context": "Cámara del móvil",
+    "key": "X",
+    "gesture": "Pulsar",
+    "action": "Fija la cámara.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "mst_seatbelt",
+    "context": "Vehículo",
+    "key": "Ctrl izquierdo",
+    "gesture": "Pulsar",
+    "action": "Abre el radial dentro de un vehículo compatible y elige Cinturón.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "vehiclesystem",
+    "context": "Vehículo",
+    "key": "Y / N",
+    "gesture": "Pulsar",
+    "action": "Acepta o rechaza una invitación de lowrider cuando esté en pantalla.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "mechanicsystem",
+    "context": "Taller",
+    "key": "Y / N",
+    "gesture": "Pulsar",
+    "action": "Acepta o rechaza el presupuesto recibido.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "mechanicsystem",
+    "context": "Taller",
+    "key": "K",
+    "gesture": "Pulsar",
+    "action": "Muestra el detalle del presupuesto.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "mechanicsystem",
+    "context": "Taller",
+    "key": "N",
+    "gesture": "Mantener",
+    "action": "Activa el nitro mientras lo permita el vehículo equipado.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "govsystem",
+    "context": "Radio de servicio",
+    "key": "F9",
+    "gesture": "Pulsar",
+    "action": "Abre la radio operativa.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "govsystem",
+    "context": "Radio de servicio",
+    "key": "Bloq Mayús",
+    "gesture": "Mantener y soltar",
+    "action": "Transmite en el canal seleccionado. Suelta para dejar de emitir.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "govsystem",
+    "context": "Radio de servicio",
+    "key": "M",
+    "gesture": "Mantener y soltar",
+    "action": "Habla con centralita.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "govsystem",
+    "context": "Radio de servicio",
+    "key": "K",
+    "gesture": "Mantener y soltar",
+    "action": "Transmite a la facción cuando tengas acceso.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "govsystem",
+    "context": "Megafonía de servicio",
+    "key": "Y",
+    "gesture": "Mantener y soltar",
+    "action": "Habla por megáfono con el equipo o vehículo habilitado.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "govsystem",
+    "context": "Centralita de servicio",
+    "key": "U",
+    "gesture": "Pulsar",
+    "action": "Muestra u oculta el panel reducido de avisos.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "govsystem",
+    "context": "Centralita de servicio",
+    "key": "O",
+    "gesture": "Pulsar",
+    "action": "Alterna el cursor del panel de avisos.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_mdt",
+    "context": "Terminal de servicio",
+    "key": "F6",
+    "gesture": "Pulsar",
+    "action": "Abre el MDT cuando el personaje cumple los requisitos de su servicio.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "policesystem",
+    "context": "Vehículo de servicio",
+    "key": "Q",
+    "gesture": "Pulsar",
+    "action": "Alterna las luces de emergencia.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "policesystem",
+    "context": "Vehículo de servicio",
+    "key": "Coma",
+    "gesture": "Pulsar",
+    "action": "Cambia el tono de la sirena.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "policesystem",
+    "context": "Vehículo de servicio",
+    "key": "Num 8",
+    "gesture": "Pulsar",
+    "action": "Acciona el lector de matrículas en un vehículo compatible.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "policesystem",
+    "context": "Vehículo de servicio",
+    "key": "Num 4 / Num 5",
+    "gesture": "Pulsar",
+    "action": "Fija la lectura delantera o trasera del lector.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_ambulancejob",
+    "context": "Asistencia y estado herido",
+    "key": "G",
+    "gesture": "Mantener",
+    "action": "Solicita asistencia desde la pantalla de herido.",
+    "remap": "Del modo de juego"
+  },
+  {
+    "resource": "rp_ambulancejob",
+    "context": "Asistencia y estado herido",
+    "key": "E",
+    "gesture": "Mantener",
+    "action": "Tras la espera indicada, permite rendirse desde la pantalla de herido.",
+    "remap": "Del modo de juego"
+  },
+  {
+    "resource": "crimesystem",
+    "context": "Invitación a actividad de banda",
+    "key": "Y / N",
+    "gesture": "Pulsar",
+    "action": "Acepta o rechaza la invitación que aparece en pantalla.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_bowling",
+    "context": "Bolos",
+    "key": "Espacio",
+    "gesture": "Pulsar",
+    "action": "Lanza la bola al llegar tu turno.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_bowling",
+    "context": "Bolos",
+    "key": "R",
+    "gesture": "Pulsar",
+    "action": "Recupera los ajustes del tiro anterior.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_bowling",
+    "context": "Bolos",
+    "key": "Retroceso",
+    "gesture": "Pulsar",
+    "action": "Abandona la partida.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_golf",
+    "context": "Golf",
+    "key": "Espacio",
+    "gesture": "Pulsar",
+    "action": "Golpea la bola en tu turno.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_golf",
+    "context": "Golf",
+    "key": "C",
+    "gesture": "Pulsar",
+    "action": "Alterna la vista de caída y la vista de la bola.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_golf",
+    "context": "Golf",
+    "key": "Retroceso",
+    "gesture": "Pulsar",
+    "action": "Deja la vuelta.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_tennis",
+    "context": "Tenis",
+    "key": "Clic izquierdo",
+    "gesture": "Mantener y soltar",
+    "action": "Carga el saque. Al soltar, sirve con la potencia indicada.",
+    "remap": "Del modo de juego"
+  },
+  {
+    "resource": "rp_tennis",
+    "context": "Tenis",
+    "key": "C",
+    "gesture": "Pulsar",
+    "action": "Cambia la cámara.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_tennis",
+    "context": "Tenis",
+    "key": "Retroceso",
+    "gesture": "Pulsar",
+    "action": "Abandona el partido.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_pingpong",
+    "context": "Ping pong",
+    "key": "Clic izquierdo",
+    "gesture": "Pulsar",
+    "action": "Lanza la pelota para sacar.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_pingpong",
+    "context": "Ping pong",
+    "key": "1–4 o rueda",
+    "gesture": "Seleccionar",
+    "action": "Escoge el tipo de golpe.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_pingpong",
+    "context": "Ping pong",
+    "key": "C",
+    "gesture": "Pulsar",
+    "action": "Cambia la cámara de la mesa.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_pingpong",
+    "context": "Ping pong",
+    "key": "F7",
+    "gesture": "Pulsar",
+    "action": "Abre el menú de la mesa.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_pingpong",
+    "context": "Ping pong",
+    "key": "Retroceso",
+    "gesture": "Pulsar",
+    "action": "Sale de la mesa.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_airhockey",
+    "context": "Air hockey",
+    "key": "E",
+    "gesture": "Pulsar",
+    "action": "Abre las opciones desde un extremo de la mesa.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_airhockey",
+    "context": "Air hockey",
+    "key": "Clic izquierdo",
+    "gesture": "Mantener y soltar",
+    "action": "Carga y lanza el golpe dirigido.",
+    "remap": "Del modo de juego"
+  },
+  {
+    "resource": "rp_airhockey",
+    "context": "Air hockey",
+    "key": "Clic derecho",
+    "gesture": "Pulsar",
+    "action": "Cancela el golpe dirigido.",
+    "remap": "Del modo de juego"
+  },
+  {
+    "resource": "rp_airhockey",
+    "context": "Air hockey",
+    "key": "V",
+    "gesture": "Pulsar",
+    "action": "Cambia la cámara.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_airhockey",
+    "context": "Air hockey",
+    "key": "F7",
+    "gesture": "Pulsar",
+    "action": "Abre o cierra el panel de la mesa.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_airhockey",
+    "context": "Air hockey",
+    "key": "Retroceso",
+    "gesture": "Pulsar",
+    "action": "Rechaza la invitación o abandona la mesa según el contexto.",
+    "remap": "FiveM"
+  },
+  {
+    "resource": "rp_inventory",
+    "context": "Inventario y HUD",
+    "key": "R",
+    "gesture": "Pulsar",
+    "action": "Recarga el arma de juego equipada si llevas la munición compatible.",
+    "remap": "FiveM"
+  }
+]

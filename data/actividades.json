@@ -1,0 +1,2434 @@
+[
+  {
+    "id": "tenis",
+    "title": "Tenis",
+    "group": "Deporte y ocio",
+    "resources": [
+      "rp_tennis"
+    ],
+    "intro": "Disputa puntos, juegos y sets en una pista de la ciudad.",
+    "who": "Un jugador contra la máquina o dos rivales humanos.",
+    "start": "Pisa una mitad de la pista de Vespucci a pie. Pulsa E o abre Tenis en el radial.",
+    "steps": [
+      "Escoge rival, nivel, formato y ritmo. Si juega otra persona, debe entrar desde la otra mitad.",
+      "Empieza, colócate en el anillo de recepción y apunta al campo rival. La devolución sale sola cuando alcanzas la bola.",
+      "En tu saque, carga la fuerza y suelta. Sigue los puntos en el marcador hasta el final del formato elegido."
+    ],
+    "controls": [
+      "Mantén y suelta clic izquierdo para sacar. WASD mueve, el ratón apunta y 1–5 o rueda cambian golpe.",
+      "Pulsa C para cambiar cámara y Retroceso para abandonar. Ambas son reasignables en FiveM."
+    ],
+    "test": {
+      "setup": "Dos personajes a pie en la misma pista libre, uno en cada mitad.",
+      "steps": [
+        "Elegid rival humano y partid a ritmo lento.",
+        "Alternad saque y recepción. Que alguien abandone durante un juego."
+      ],
+      "expect": "Ambos ven el mismo punto y recuperan el control al cerrar el partido.",
+      "cleanup": "Salid con Retroceso y comprobad que se libera la pista."
+    },
+    "issues": "Desde un coche o con la pista ocupada no se ofrece una nueva partida.",
+    "evidence": "24/11/2026, en Vespucci, un jugador sacó contra la máquina, llegó al punto de oro, terminó un juego y abandonó el segundo. Quedan el partido humano y el set completo."
+  },
+  {
+    "id": "bolos",
+    "title": "Bolos",
+    "group": "Deporte y ocio",
+    "resources": [
+      "rp_bowling"
+    ],
+    "intro": "Comparte un carril y anota los bolos que derriba cada tirada.",
+    "who": "De una a cinco plazas entre personas y rivales de la máquina.",
+    "start": "Acércate a pie a la zona de carrera de un carril en Del Perro. Abre Jugar a los bolos con E o desde el radial.",
+    "steps": [
+      "El anfitrión elige cinco o diez marcos y el número y nivel de rivales. Los invitados abren el mismo carril.",
+      "Cuando te toca, ajusta la posición, la diana, el efecto y la fuerza. Lanza antes de que venza el turno.",
+      "Mira la hoja después de cada lanzamiento y juega los marcos restantes, incluidas las bolas extra si corresponden."
+    ],
+    "controls": [
+      "A/D coloca al jugador y el ratón apunta. Q/E o rueda ajustan efecto, W/S cambia fuerza.",
+      "Pulsa Espacio para tirar, R para recuperar los ajustes del tiro anterior y Retroceso para salir. Consulta las asignaciones en FiveM."
+    ],
+    "test": {
+      "setup": "Dos jugadores y un espectador cerca de un carril libre.",
+      "steps": [
+        "Arrancad cinco marcos, completad un turno cada uno y contrastad la hoja con el espectador.",
+        "Comprobad los diez bolos a la vista antes y después de un marco."
+      ],
+      "expect": "Bola, bolos, turno y puntuación corresponden al carril elegido para las tres personas.",
+      "cleanup": "Terminad la partida o salid. Volved al carril para comprobar que admite otra."
+    },
+    "issues": "Si el número de carril no es el deseado, centraos delante del elegido antes de abrir el panel.",
+    "evidence": "24/11/2026, partida completa de cinco marcos en solitario con rival fácil y salida con Retroceso. La ficha final de la bolera registra también la comprobación visual de bola y bolos. Pendiente con dos jugadores."
+  },
+  {
+    "id": "golf",
+    "title": "Golf",
+    "group": "Deporte y ocio",
+    "resources": [
+      "rp_golf"
+    ],
+    "intro": "Completa un hoyo o una vuelta con el menor número de golpes.",
+    "who": "Personaje activo a pie, hasta cuatro plazas entre humanos y máquina.",
+    "start": "Entra en el campo y abre Ctrl → Golf → Empezar partida. Selecciona el hoyo de salida.",
+    "steps": [
+      "El anfitrión elige uno, tres o nueve hoyos y los rivales. Los invitados seleccionan ese mismo hoyo.",
+      "En tu turno revisa viento, palo y arco previsto. Ajusta el golpe y espera a que se pare la bola.",
+      "En el green usa el putter y lee las pendientes. Sigue hasta embocar y compara la tarjeta al final."
+    ],
+    "controls": [
+      "Pulsa Q/E para cambiar de palo, W/S para ajustar fuerza y A/D o ratón para apuntar. Pulsa Espacio para golpear.",
+      "Pulsa C para alternar vista de caída y bola. Retroceso abandona la vuelta. Esc cierra el selector."
+    ],
+    "test": {
+      "setup": "Dos personajes en el mismo campo, con el mismo hoyo elegido.",
+      "steps": [
+        "Jugad un hoyo. Comparad el orden tras los golpes de salida.",
+        "Completadlo y leed el resultado desde ambas pantallas."
+      ],
+      "expect": "Tras las salidas juega la bola más alejada. La tarjeta final cuenta los golpes y las penalizaciones.",
+      "cleanup": "Abandonad con Retroceso si hace falta y cerrad el panel con Esc."
+    },
+    "issues": "El radial aparece en el campo, a pie y fuera de una vuelta. El agua o fuera de límites penalizan el golpe."
+  },
+  {
+    "id": "futbol",
+    "title": "Fútbol",
+    "group": "Deporte y ocio",
+    "resources": [
+      "rp_football"
+    ],
+    "intro": "Organiza fútbol 5 o fútbol 7 con jugadores, máquina o equipos mixtos.",
+    "who": "Un jugador basta contra la máquina. En jugadores contra jugadores se necesita una persona por equipo.",
+    "start": "A pie dentro del campo de Broker Park o Vespucci Beach, abre Ctrl → Fútbol.",
+    "steps": [
+      "Crea el partido y elige formato, minutos, desempate, equipo y puesto. Los demás se unen desde el campo.",
+      "Al empezar, espera el saque. Orienta la cámara, pasa a un compañero y termina la jugada. Como portero puedes blocar y sacar.",
+      "Juega hasta el marcador final. Quien llega tarde puede ocupar una plaza disponible."
+    ],
+    "controls": [
+      "Mantén y suelta clic izquierdo para chutar. Toca clic derecho para pase raso o mantenlo para pase elevado.",
+      "Pulsa Q/E mientras cargas para dar efecto, F para entrada y Espacio como portero para estirarte. Controles reasignables en FiveM."
+    ],
+    "test": {
+      "setup": "Dos jugadores, un campo libre y un observador opcional junto a la línea.",
+      "steps": [
+        "Organizad un partido breve con uno por equipo, alternad pases y remates.",
+        "Comparad el marcador con quien observa y salid desde el radial."
+      ],
+      "expect": "Los tres ven el mismo balón, marcador y decisiones del árbitro. El radial devuelve a cada participante al mundo.",
+      "cleanup": "Salid desde Ctrl → Fútbol → Salir del partido. Esperad a que se retiren balón y NPC."
+    },
+    "issues": "Fuera de los límites desaparece la entrada del radial. Un expulsado no deja una plaza libre para otro jugador."
+  },
+  {
+    "id": "baloncesto",
+    "title": "Baloncesto, HORSE y vuelta al mundo",
+    "group": "Deporte y ocio",
+    "resources": [
+      "rp_basketball"
+    ],
+    "intro": "Entrena el tiro o juega un partido por equipos y retos de canasta por turnos.",
+    "who": "Un jugador puede practicar y varios pueden organizar un partido.",
+    "start": "Acércate a una canasta de una cancha disponible, por ejemplo Vespucci Beach, y abre las opciones de la cancha.",
+    "steps": [
+      "Escoge práctica o crea una sala. En partido, cada persona elige A o B y confirma que está lista. En los retos se inscribe sin equipo.",
+      "El anfitrión inicia. Apunta la marca al aro, ajusta el arco y suelta. En HORSE o vuelta al mundo espera el turno que indica el marcador.",
+      "Termina la ronda y revisa resultado, letras o marcas según el modo."
+    ],
+    "controls": [
+      "Mantén clic izquierdo para apuntar y suelta para tirar. Ratón mueve la marca, rueda cambia arco y X cancela al apuntar.",
+      "Toca Q para pasar al pecho o mantenla para pase picado. Pulsa E para coger el balón suelto, X para parar el bote y R para regatear. Las asignaciones de cancha aparecen en los ajustes de FiveM."
+    ],
+    "test": {
+      "setup": "Dos jugadores en una cancha del mapa. Usad una ya configurada.",
+      "steps": [
+        "Lanzad un tiro, recuperad el balón y pasadlo. Repetid con un reto por turnos.",
+        "Comparad el cambio de turno y resultado en ambas pantallas."
+      ],
+      "expect": "Un solo balón puntúa en el aro. Los turnos alternan en los retos.",
+      "cleanup": "El anfitrión termina el encuentro en el menú de la cancha."
+    },
+    "issues": "Si no aparece el menú, comprobad que estáis junto a la canasta de una cancha habilitada. La edición de canchas corresponde al propietario o Laurodrix."
+  },
+  {
+    "id": "ping-pong",
+    "title": "Ping pong",
+    "group": "Deporte y ocio",
+    "resources": [
+      "rp_pingpong"
+    ],
+    "intro": "Mueve la pala y disputa un partido sobre las mesas de ping pong del mapa.",
+    "who": "Una persona contra la máquina o dos jugadores.",
+    "start": "Apunta a una mesa a menos de tres metros y pulsa E en Jugar · Mesa de ping pong.",
+    "steps": [
+      "Elige rival y modalidad. Si es humano, deja que tome el otro lado de la mesa.",
+      "Saca, desplaza la pala hasta el anillo de recepción y apunta al contrario. La pala golpea sola al alcanzar la pelota.",
+      "Juega hasta el resultado y sal de la mesa."
+    ],
+    "controls": [
+      "Pulsa clic izquierdo para sacar. A/D o flechas mueven la pala, ratón apunta y rueda o 1–4 cambian el golpe.",
+      "Pulsa C para cámara, F7 para menú o Retroceso/Esc para salir. Revisa las asignaciones de FiveM."
+    ],
+    "test": {
+      "setup": "Dos personajes junto a la misma mesa.",
+      "steps": [
+        "Jugad un punto y alternad los lados de saque.",
+        "Comparad la cuenta y abandonad durante el siguiente punto."
+      ],
+      "expect": "El saque y la devolución actualizan el mismo resultado. Ambos salen sin pala ni marcador.",
+      "cleanup": "Abandonad la mesa y comprobad que vuelve a ofrecer Jugar."
+    },
+    "issues": "Cada persona debe tomar su lado. Colocarse en el radio del público solo permite observar.",
+    "evidence": "21/11/2026, se jugó contra la máquina, con saque, devolución, un punto y salida limpia. La interacción posterior por target y la partida entre personas requieren otra comprobación."
+  },
+  {
+    "id": "hockey-aire",
+    "title": "Hockey de aire",
+    "group": "Deporte y ocio",
+    "resources": [
+      "rp_airhockey"
+    ],
+    "intro": "Desliza la maza para marcar con el disco en la portería rival.",
+    "who": "Una persona contra la máquina, dos rivales o espectadores.",
+    "start": "Acércate a un fondo de una mesa de hockey reconocida. En Legion se documentó una mesa.",
+    "steps": [
+      "Pulsa E y elige máquina, jugador o mirar. El segundo jugador se incorpora al lado disponible.",
+      "Mueve la maza, carga el golpe dirigido y suéltalo al apuntar. Consulta el panel para ver la partida.",
+      "Cierra la partida o abandona la mesa para liberar tu plaza."
+    ],
+    "controls": [
+      "Ratón mueve la maza. Mantén y suelta clic izquierdo para golpe dirigido. Clic derecho cancela.",
+      "Pulsa V para cámara, F7 para panel y Esc, Retroceso o P para salir. Controles reasignables."
+    ],
+    "test": {
+      "setup": "Dos jugadores y una mesa libre.",
+      "steps": [
+        "Entrad por extremos opuestos. Marcad un gol y cambiad de cámara.",
+        "Uno sale mientras el otro sigue en la mesa."
+      ],
+      "expect": "El disco y el tanto se ven igual a ambos lados. La salida cierra la sesión o libera la plaza.",
+      "cleanup": "Salid de la mesa. Rechazad cualquier invitación pendiente con Retroceso."
+    },
+    "issues": "Si el otro extremo no ofrece jugar, comprobad si ya hay una partida que solo admite público.",
+    "evidence": "20/11/2026, el cliente reconoció la mesa de Legion. La ficha de ese día deja pendiente el partido."
+  },
+  {
+    "id": "dardos",
+    "title": "Dardos",
+    "group": "Deporte y ocio",
+    "resources": [
+      "rp_darts"
+    ],
+    "intro": "Practica el lanzamiento o disputa una partida por puntuación en una diana física.",
+    "who": "Un jugador para practicar. Otros jugadores o la máquina pueden participar según el modo.",
+    "start": "A pie y de frente a una diana disponible, pulsa E cuando aparezca la acción.",
+    "steps": [
+      "En el panel elige práctica o partida, configura la modalidad y espera a tu turno.",
+      "Coloca el punto de mira, estabiliza y carga el lanzamiento. Comprueba en qué sector queda el dardo.",
+      "Completa la serie y observa la cuenta restante o el resultado antes de salir."
+    ],
+    "controls": [
+      "El ratón apunta. Mantén clic derecho para estabilizar y mantén y suelta clic izquierdo para cargar y tirar.",
+      "Pulsa F7 para el panel, C para cámara y Retroceso para salir."
+    ],
+    "test": {
+      "setup": "Dos jugadores cerca de la diana, con espacio ante la línea.",
+      "steps": [
+        "Cread una partida y tirad en turnos distintos.",
+        "Comparad la suma de un sector simple y un doble con el marcador."
+      ],
+      "expect": "Ambos ven el mismo impacto, el recuento y el cambio de turno.",
+      "cleanup": "Salid con Retroceso y comprobad que se puede abrir una práctica nueva."
+    },
+    "issues": "Una diana llena u ocupada no admite otro lanzador. La línea y el turno determinan cuándo puedes tirar."
+  },
+  {
+    "id": "billar",
+    "title": "Billar",
+    "group": "Deporte y ocio",
+    "resources": [
+      "rp_pool"
+    ],
+    "intro": "Juega práctica, bola 8, bola 9 o un reto con un taco prestado.",
+    "who": "Un jugador en práctica o dos para una partida compartida.",
+    "start": "En el soporte próximo a una mesa, pulsa E → Coger taco. Apunta a la mesa y abre Mesa de billar.",
+    "steps": [
+      "Elige modo e invita al rival. La otra persona acepta en Unirse a la partida.",
+      "En tu turno apunta a la blanca, ajusta el efecto, carga y suelta el golpe. Espera a que se detengan las bolas.",
+      "Consulta el resultado y devuelve el taco al soporte indicado."
+    ],
+    "controls": [
+      "Mantén y suelta clic izquierdo o Espacio para tirar. Ratón o A/D orientan, las flechas ajustan efecto y clic derecho cancela.",
+      "Pulsa E sobre el soporte para coger o devolver el taco."
+    ],
+    "test": {
+      "setup": "Dos personajes cerca de una mesa y de su soporte.",
+      "steps": [
+        "Tomad tacos, abrid una partida y jugad un tiro por persona.",
+        "Probad devolver un taco en el soporte equivocado y luego en el de origen."
+      ],
+      "expect": "Coinciden las posiciones finales de las bolas. El préstamo termina en su propio soporte.",
+      "cleanup": "Abandonad la partida y devolved ambos tacos al soporte marcado."
+    },
+    "issues": "El aviso Este no es tu soporte identifica un préstamo de otro lugar. Buscad la marca de devolución."
+  },
+  {
+    "id": "ajedrez",
+    "title": "Ajedrez",
+    "group": "Deporte y ocio",
+    "resources": [
+      "rp_chess",
+      "bzzz_chess"
+    ],
+    "intro": "Juega en un tablero físico, practica posiciones o mira la partida de otra pareja.",
+    "who": "Uno contra la máquina o en práctica. Dos personas para un duelo.",
+    "start": "Apunta a un tablero de ajedrez habilitado y pulsa E en Jugar al ajedrez.",
+    "steps": [
+      "Escoge máquina, jugador o práctica. Configura color, nivel o reloj y empieza.",
+      "En tu turno selecciona la pieza y después una casilla legal de destino.",
+      "Juega hasta el resultado o abre el menú y confirma Rendirse. Después levántate."
+    ],
+    "controls": [
+      "Pulsa E junto al tablero. Selecciona pieza y casilla con el cursor. Esc abre las opciones de la partida."
+    ],
+    "test": {
+      "setup": "Dos personajes ante una mesa accesible y un observador opcional.",
+      "steps": [
+        "Sentad a ambos jugadores. Haced una jugada legal y probad una casilla imposible.",
+        "Comparad la posición y confirmad una rendición desde el menú."
+      ],
+      "expect": "Las piezas coinciden para todos, el movimiento ilegal no altera el tablero y se anuncia el resultado.",
+      "cleanup": "Tras el resultado, abrid el menú y elegid Levantarse."
+    },
+    "issues": "Si ya se juega, se ofrecen Unirse o Mirar según la plaza. Si veis piezas flotantes, indicad la mesa y grabadla.",
+    "evidence": "20/11/2026, se cargó el modelo de tablero, se inició una partida contra la máquina y se confirmó la rendición. La mesa de comisaría presentaba un problema de colocación."
+  },
+  {
+    "id": "uno",
+    "title": "UNO",
+    "group": "Deporte y ocio",
+    "resources": [
+      "rp_uno"
+    ],
+    "intro": "Saca una baraja, reúne a tus amigos y descártate por color o número.",
+    "who": "Un anfitrión con una baraja de UNO y hasta cuatro plazas por defecto. Se pueden añadir bots.",
+    "start": "Usa la baraja en tu inventario y colócala en un sitio libre. Acércate a la mesa y elige sentarte.",
+    "steps": [
+      "El anfitrión reúne a la mesa, puede añadir bots desde el radial y empieza.",
+      "En tu turno recorre la mano con la rueda, escoge una carta compatible o roba según la situación. Marca varias si lo permite la jugada.",
+      "Di UNO al quedarte con una carta. Gana quien termine su mano."
+    ],
+    "controls": [
+      "Pulsa U para empezar como anfitrión, E para jugar, Q para marcar, H para decir UNO y J para acusar.",
+      "Pulsa G para la cámara, K para ocultar controles y F para levantarte. La lista muestra tus teclas asignadas."
+    ],
+    "test": {
+      "setup": "Una baraja de prueba y dos personajes sentados en la misma mesa.",
+      "steps": [
+        "Iniciad una mano, intentad una carta incompatible y luego una que sí coincida.",
+        "Probad UNO cuando quede una carta y anotad quién termina."
+      ],
+      "expect": "Solo avanza el turno de una jugada válida y todos ven el mismo sentido y ganador.",
+      "cleanup": "Levantaos con F y recoged la baraja colocada."
+    },
+    "issues": "Hay un límite de barajas por zona. Deja espacio respecto a otra mesa o utiliza la existente."
+  },
+  {
+    "id": "hundir-la-flota",
+    "title": "Hundir la flota",
+    "group": "Deporte y ocio",
+    "resources": [
+      "rp_battleship"
+    ],
+    "intro": "Coloca tu flota en una cuadrícula y busca los barcos contrarios por turnos.",
+    "who": "Un jugador contra la máquina o dos que acepten una invitación.",
+    "start": "Escribe /hundirlaflota en el chat para abrir la tablet. También reconoce /battleship.",
+    "steps": [
+      "Escoge rival y reglas. En partida humana, envía la invitación y espera aceptación.",
+      "Distribuye tu flota dentro del tablero y confirma la colocación.",
+      "Durante tu turno elige una casilla enemiga. Sigue los avisos de agua, impacto o hundimiento hasta que termine."
+    ],
+    "controls": [
+      "La tablet se abre por comando, sin tecla asignada por defecto. Pulsa Esc para guardarla y usa el mismo comando para volver."
+    ],
+    "test": {
+      "setup": "Dos jugadores con la tablet abierta. Usad el modo clásico.",
+      "steps": [
+        "Aceptad la invitación, colocad los barcos y jugad una ronda.",
+        "Guardad la tablet durante la partida y volved a abrirla."
+      ],
+      "expect": "La colocación respeta las reglas y cada persona ve sus propios barcos y los resultados de sus disparos.",
+      "cleanup": "Terminad o abandonad la partida desde sus opciones antes de guardar la tablet."
+    },
+    "issues": "Guardar la tablet solo oculta la vista. Una casilla ya jugada no sirve como nuevo disparo."
+  },
+  {
+    "id": "gimnasio",
+    "title": "Gimnasios y entrenamiento",
+    "group": "Deporte y ocio",
+    "resources": [
+      "rp_gym"
+    ],
+    "intro": "Entrena fuerza y cardio o practica yoga y consulta tus estadísticas.",
+    "who": "Cualquier personaje a pie, con una máquina libre.",
+    "start": "Busca el gimnasio en el mapa o acércate a Muscle Beach. Apunta a una máquina y elige su rutina.",
+    "steps": [
+      "Ocupa el aparato y sigue la banda de ritmo. Pulsa la dirección al llegar a la diana.",
+      "Completa una serie, espera el descanso y sigue con la siguiente. Puedes parar en cualquier momento.",
+      "Comprueba en Inventario → Estadísticas los minutos de entrenamiento acumulados."
+    ],
+    "controls": [
+      "Pulsa E para elegir rutina. Pulsa la flecha indicada al ritmo de la serie y X para dejar de entrenar."
+    ],
+    "test": {
+      "setup": "Dos personajes y dos bicicletas o bancos libres.",
+      "steps": [
+        "Uno empieza una serie, el otro comprueba la animación y prueba la misma máquina.",
+        "Acertad varias repeticiones, parad y revisad las estadísticas."
+      ],
+      "expect": "El aparato ocupado queda reservado, el que mira ve el ejercicio y la serie progresa con los aciertos.",
+      "cleanup": "Pulsa X, verifica que vuelve el HUD y que se puede ocupar otra vez."
+    },
+    "issues": "Estar quieto encima del aparato no suma entrenamiento. Hay un límite diario por tipo de ejercicio."
+  },
+  {
+    "id": "mascotas",
+    "title": "Mascotas, cuidados y paseos",
+    "group": "Deporte y ocio",
+    "resources": [
+      "rp_pets"
+    ],
+    "intro": "Adopta un compañero, consulta sus necesidades y llévalo contigo por la ciudad.",
+    "who": "Cualquier persona puede comprar una mascota y acariciar una cercana. Su dueño controla las órdenes, el inventario de accesorios y dónde vive.",
+    "start": "Habla con la dependienta del mostrador de Legion Square. Escoge Ver mascotas o Comida y accesorios.",
+    "steps": [
+      "Compra una mascota y sácala desde el radial. Abre la ficha para consultar vida, comida, agua, energía y estrés.",
+      "Acércate para acariciar, dar agua, pienso o premio. Pon la correa para pasear y recoge los residuos con la interacción del suelo. En perros, Ropa permite poner y recuperar un accesorio.",
+      "Para viajar, usa Subir la mascota sobre un vehículo detenido. Bájala al llegar. En una vivienda con llave puedes elegir Quédate en casa y luego Ven conmigo.",
+      "Elige Seguir, Esperar, Sentarse, Descansar o Ve allí según la situación. Al terminar el paseo, guárdala."
+    ],
+    "controls": [
+      "Pulsa E sobre la dependienta, el animal o el vehículo para sus acciones. Pulsa Ctrl → Mascota para órdenes, ficha y guardar."
+    ],
+    "test": {
+      "setup": "Un dueño, otra persona, comida, agua, correa y un coche detenido. Para el tramo doméstico se necesita una vivienda con llave.",
+      "steps": [
+        "Sacad la mascota, cambiad una necesidad y comparad ficha, indicador y lo que ve el acompañante.",
+        "Entrad y salid de un coche y después de casa. Probad también Esperar fuera."
+      ],
+      "expect": "El dueño conserva las órdenes, el observador ve la correa y el animal sigue o espera según lo pedido.",
+      "cleanup": "Quitad el accesorio de prueba si lo hay, bajadla del vehículo y elegid Guardar o Quédate en casa."
+    },
+    "issues": "La obediencia depende del estado y la lealtad. Si figura Recuperándose, espera el plazo. Motos y bicicletas no admiten esta acción.",
+    "evidence": "23/11/2026, en FiveM se abrió la lista y se sacó la mascota, pero entró enseguida en recuperación. Hay que repetir ese recorrido en la revisión actual antes de darlo por resuelto."
+  },
+  {
+    "id": "fauna",
+    "title": "Modelos de fauna",
+    "group": "Deporte y ocio",
+    "resources": [
+      "rp_fauna"
+    ],
+    "intro": "Este paquete permite representar animales adicionales. El circuito de caza, transporte de presas y carnicería está desactivado en el perfil actual.",
+    "who": "Cualquier jugador puede observar un animal presente en su entorno.",
+    "start": "Si durante el juego aparece una especie adicional, obsérvala con otro jugador en el mismo lugar.",
+    "steps": [
+      "Acércate hasta que el modelo se dibuje.",
+      "Compara silueta, textura y movimiento desde ambos clientes y vuelve a alejarte."
+    ],
+    "controls": [
+      "Este paquete de modelos carece de tecla de uso y de menú propio."
+    ],
+    "test": {
+      "setup": "Dos observadores en la misma ubicación. Si se necesita preparar una escena con un modelo, esa preparación corresponde al propietario o a Laurodrix.",
+      "steps": [
+        "Comprobad la aparición y el movimiento desde ambos clientes.",
+        "Alejaos y regresad para comprobar que la apariencia se recupera."
+      ],
+      "expect": "La especie que esté presente se ve sin modelo invisible ni textura rota.",
+      "cleanup": "Abandonad el lugar. Quien preparó una entidad de ensayo la retira."
+    },
+    "issues": "La falta de un animal espontáneo no prueba un fallo de carga. Anota si el otro observador veía la misma entidad."
+  },
+  {
+    "id": "mesa-dj",
+    "title": "Mesa de DJ y sonido",
+    "group": "Deporte y ocio",
+    "resources": [
+      "rp_dj"
+    ],
+    "intro": "Mezcla la biblioteca de CarPlay en dos platos y controla luces, efectos y volumen desde la mesa.",
+    "who": "Una persona maneja cada mesa. El dueño puede recoger su equipo portátil.",
+    "start": "Acércate a una mesa instalada o usa una mesa de DJ portátil desde el inventario. Pulsa E → Pinchar.",
+    "steps": [
+      "En Biblioteca elige una pista de CarPlay y cárgala en A o B. Inicia la reproducción y ajusta volumen y crossfader.",
+      "Alterna Cue, FX, Luces y Bucle con los pads. Las pistas de YouTube admiten volumen y crossfader.",
+      "Puedes cerrar el panel y seguir escuchando. Pulsa Terminar para detener el sonido y dejar la mesa libre."
+    ],
+    "controls": [
+      "Pulsa Espacio para reproducir o pausar el plato A, R para cambiar modo de pads y Esc para cerrar el panel sin parar el sonido."
+    ],
+    "test": {
+      "setup": "Una mesa, un DJ con pista en su biblioteca y un oyente cercano.",
+      "steps": [
+        "Carga una pista, mueve el crossfader y sal con Esc. Que el oyente compruebe el sonido.",
+        "Vuelve al panel, pulsa Terminar y recoge la mesa portátil."
+      ],
+      "expect": "La música continúa con el panel cerrado, se detiene al terminar y el objeto vuelve a su dueño.",
+      "cleanup": "Termina la sesión y recoge la mesa portátil desde el target."
+    },
+    "issues": "Si otra persona lleva la mesa, espera a que termine. Las pistas de YouTube desactivan efectos, bucles y cues.",
+    "evidence": "24/11/2026, en solitario se recogió la mesa tras Terminar con y sin música, cerrar el panel con música y alejarse. La devolución al inventario quedó observada."
+  },
+  {
+    "id": "casino-caja",
+    "title": "Casino Diamond, caja y barra",
+    "group": "Deporte y ocio",
+    "resources": [
+      "casinosystem"
+    ],
+    "intro": "Convierte dinero del personaje en fichas, cobra premios y compra bebidas en la barra.",
+    "who": "Cualquier personaje con efectivo para comprar fichas. Para cambiar, lleva fichas en el inventario.",
+    "start": "Entra a pie por el vestíbulo del Diamond Casino y acércate a la cajera.",
+    "steps": [
+      "Elige Comprar fichas o Cambiar fichas en la conversación, indica la cantidad y revisa ambos saldos.",
+      "Consulta Bonificación diaria y Recoger premios. La caja indica cuándo ya has cobrado.",
+      "En la barra, habla con la camarera, elige Pedir algo y compra en la carta. La bebida llega como objeto."
+    ],
+    "controls": [
+      "Pulsa E → Hablar ante caja o barra. Selecciona las opciones de la conversación y despídete con Adiós."
+    ],
+    "test": {
+      "setup": "Un personaje con efectivo, hueco en el inventario y saldo inicial anotado.",
+      "steps": [
+        "Compra un lote pequeño de fichas, canjea una parte y pide más de las disponibles.",
+        "Compra una bebida y revisa inventario y cobro."
+      ],
+      "expect": "El saldo cambia una vez por operación. La cantidad excesiva se rechaza y el pedido de barra produce el objeto.",
+      "cleanup": "Cambia las fichas sobrantes y guarda el objeto de prueba. Anota cualquier diferencia de saldo."
+    },
+    "issues": "Revisa efectivo, fichas y espacio. La bonificación tiene un límite diario.",
+    "evidence": "20/11/2026, se comprobó en FiveM el canje de diez fichas por efectivo y el rechazo al solicitar más de las disponibles. La conversación se modificó después."
+  },
+  {
+    "id": "casino-juegos",
+    "title": "Ruleta, cartas, máquinas, carreras y rueda",
+    "group": "Deporte y ocio",
+    "resources": [
+      "casinosystem"
+    ],
+    "intro": "Juega rondas con fichas virtuales en las salas del Diamond.",
+    "who": "Personaje dentro del casino, con fichas para los juegos con apuesta. Cada puesto debe estar libre.",
+    "start": "Acércate a la mesa, máquina o rueda elegida. Pulsa E y abre las reglas y controles del propio puesto.",
+    "steps": [
+      "En la ruleta, señala casillas y confirma tu apuesta antes del cierre. Espera al número y revisa la liquidación.",
+      "En blackjack, apuesta y elige pedir o plantarte según tus cartas. En póquer de tres cartas, coloca el ante y decide si juegas la mano.",
+      "En una tragaperras, fija la apuesta y solicita un giro. En Inside Track selecciona caballo y apuesta para la carrera ofrecida.",
+      "En la rueda, usa la acción de girar cuando esté disponible. Comprueba el premio en pantalla y en caja si quedó pendiente."
+    ],
+    "controls": [
+      "Pulsa E cerca del puesto para entrar. En cada juego consulta la ayuda de controles del panel antes de apostar o salir."
+    ],
+    "test": {
+      "setup": "Un jugador con pocas fichas de ensayo. Para probar una mesa compartida, dos participantes.",
+      "steps": [
+        "Jugad una ronda en cada tipo de puesto, anotando importe antes y después.",
+        "Dejad vuestro asiento y comprobad que otra persona puede usarlo."
+      ],
+      "expect": "La apuesta se descuenta una vez, la ronda muestra resultado y el saldo coincide con el premio anunciado.",
+      "cleanup": "Salid usando la acción indicada por cada juego y canjead las fichas de prueba en caja."
+    },
+    "issues": "Un puesto ocupado, un juego cerrado o un saldo inferior al mínimo impiden apostar. El coche del podio es decorativo."
+  },
+  {
+    "id": "casino-empleo",
+    "title": "Turnos del personal del casino",
+    "group": "Deporte y ocio",
+    "resources": [
+      "casinosystem"
+    ],
+    "intro": "Atiende clientes, limpia mesas y gestiona qué juegos están abiertos al público.",
+    "who": "Empleados del casino fichados. La caja, la barra, la sala y la dirección tienen permisos por rango.",
+    "start": "Usa el punto de fichaje detrás del mostrador de caja.",
+    "steps": [
+      "Con el rango inicial, busca una mesa sucia e interactúa para limpiarla. Con acceso al almacén, consulta el material.",
+      "Para servicio de barra o caja, apunta a un cliente y envía la oferta. El cliente la acepta o rechaza cerca del empleado.",
+      "Con el rango adecuado, abre el radial Casino → Juegos del casino para gestionar los puestos permitidos. Dirección dispone de la oficina."
+    ],
+    "controls": [
+      "Pulsa E en fichaje, mesa o cliente según contexto. Pulsa Ctrl para las funciones del casino en servicio."
+    ],
+    "test": {
+      "setup": "Empleado autorizado y cliente con saldo. Si se necesita una asignación administrativa de ensayo, la prepara el propietario o Laurodrix.",
+      "steps": [
+        "Atended una compra pequeña y repetid rechazando la segunda oferta.",
+        "Limpiad una mesa sucia y verificad la acción fuera de servicio."
+      ],
+      "expect": "La compra requiere aceptación, el rechazo conserva el saldo y el acceso de trabajo depende del turno y rango.",
+      "cleanup": "Termina el turno y devuelve la disponibilidad original de cualquier juego cambiado durante el ensayo."
+    },
+    "issues": "Si falta una opción, comprueba rango y fichaje. Con la tesorería sin fondos puede quedar la mesa limpia sin nómina."
+  },
+  {
+    "id": "sentarse",
+    "title": "Sillas y bancos",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "rp_utilities"
+    ],
+    "intro": "Siéntate en sillas y bancos reconocidos de la ciudad.",
+    "who": "Cualquier personaje libre y a pie.",
+    "start": "Acércate a una silla o un banco compatible y pulsa E → Sentarse.",
+    "steps": [
+      "Elige Sentarse y deja que el personaje tome la postura.",
+      "Para salir, usa Levantarse y comprueba que recuperas el movimiento."
+    ],
+    "controls": [
+      "Pulsa E cerca del asiento para sentarte. Pulsa X o abre Ctrl → Levantarse para volver a ponerte de pie."
+    ],
+    "test": {
+      "setup": "Un personaje y una silla compatible, con paso libre al frente.",
+      "steps": [
+        "Siéntate y levántate con el radial. Repite con X en un banco.",
+        "Deja que un segundo personaje use el mismo asiento después de levantarte."
+      ],
+      "expect": "La postura corresponde al asiento y el personaje se mueve al levantarse.",
+      "cleanup": "Levántate y deja libre el asiento."
+    },
+    "issues": "La opción depende del modelo del mueble y del estado del personaje."
+  },
+  {
+    "id": "cachimba-tabaco",
+    "title": "Cachimba, cigarrillos y vapeadores",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "rp_utilities"
+    ],
+    "intro": "Usa los objetos de fumador del personaje y consulta sus usos restantes.",
+    "who": "Personaje con el objeto. Un cigarrillo requiere mechero, y una cachimba necesita sus consumibles.",
+    "start": "En el inventario usa la cajetilla, el vapeador o la cachimba según lo que quieras probar.",
+    "steps": [
+      "Con un cigarrillo en la mano, selecciona Encenderlo y Dar una calada. Guarda el resto si no quieres terminarlo. El vapeador permite dar una calada directamente.",
+      "Para compartir cachimba, usa el colocador y confirma el sitio. Desde el objeto, elige Cargar cachimba y después Fumar de la cachimba.",
+      "Comprueba el contador. Los consumos cuentan en la salud del personaje. El dueño puede recoger la cachimba al acabar."
+    ],
+    "controls": [
+      "Pulsa E sobre la cachimba para cargar, fumar o recoger. En el panel de mano, Retroceso guarda el objeto. Intro confirma la colocación."
+    ],
+    "test": {
+      "setup": "Una cajetilla, mechero, vapeador y, para el ensayo de colocación, cachimba con consumibles.",
+      "steps": [
+        "Anota los usos, da una calada y guarda el producto. Vuelve a abrirlo.",
+        "Coloca la cachimba, cárgala y recógela tras una interacción."
+      ],
+      "expect": "Los usos restantes se conservan. El cigarrillo guardado requiere encenderse de nuevo.",
+      "cleanup": "Guarda el cigarrillo o el vapeador y recupera la cachimba del suelo."
+    },
+    "issues": "Si Encenderlo queda bloqueado, revisa el mechero del inventario. El uso repetido influye en el estado del personaje.",
+    "evidence": "20/11/2026, se observó en FiveM una calada de cigarrillo y otra de vapeador, su descuento de usos y el recorrido de colocar, cargar, usar y recoger la cachimba."
+  },
+  {
+    "id": "efectos-personaje",
+    "title": "Efectos de consumibles y combate del personaje",
+    "group": "Vida en la ciudad",
+    "resources": [
+      "rp_utilities"
+    ],
+    "intro": "Algunos consumibles cambian la percepción, dependencia y estado del personaje. El combate sin armas usa aguante, cámara y reacciones del juego.",
+    "who": "Un personaje con un objeto que ofrezca Consumir. Para una escena de combate compartida, dos participantes de acuerdo.",
+    "start": "En el inventario, abre el objeto y revisa su acción. Para comprobar el aguante, acuerda una escena de entrenamiento entre personajes.",
+    "steps": [
+      "Selecciona Consumir y espera el final de la animación. Observa los efectos y las estadísticas de salud.",
+      "En una escena pactada, usa los controles normales de combate del juego. Comprueba la respuesta con el aguante gastado y vuelve a descansar.",
+      "Las pruebas de tóxicos son una interacción distinta que requiere el rol y material de servicio correspondientes."
+    ],
+    "controls": [
+      "Usa Consumir en el menú del objeto. Los controles de combate siguen las asignaciones de GTA del jugador."
+    ],
+    "test": {
+      "setup": "Un consumible virtual, un personaje de ensayo y, para contrastar analítica, un profesional en servicio con equipo.",
+      "steps": [
+        "Compara la ficha antes y después de un único uso. Observa el efecto hasta que se retire.",
+        "Ensaya el aguante por separado, con ambos personajes conformes y espacio libre."
+      ],
+      "expect": "El objeto se consume una vez, cambia el estado correspondiente y la recuperación del aguante se aprecia al descansar.",
+      "cleanup": "Termina la escena y deja que pasen los efectos. Si se necesita asistencia, utiliza el circuito sanitario del juego."
+    },
+    "issues": "Efectos, dependencia y tiempo de detección varían con el producto. La dotación usable desde vehículos está restringida por agencia y servicio."
+  },
+  {
+    "id": "mercado-negro",
+    "title": "Mercado negro y confianza",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "rp_blackmarket"
+    ],
+    "intro": "Compra objetos del catálogo clandestino a contactos de la ciudad y armeros de Del Perro.",
+    "who": "Miembros de una organización ilegal. Cada vendedor exige confianza para parte de su catálogo.",
+    "start": "Encuentra a un contacto activo durante el rol y habla con él. Los vendedores de calle cambian de sitio.",
+    "steps": [
+      "Abre el catálogo y lee el nivel de confianza y existencias de cada artículo.",
+      "Elige un objeto desbloqueado, indica cantidad y selecciona la forma de pago que ofrece el contacto.",
+      "Comprueba el objeto en el inventario y si cambió el stock. El catálogo del armero es distinto al del vendedor callejero."
+    ],
+    "controls": [
+      "Pulsa E → Hablar cerca del contacto. Confirma la cantidad y el pago en la conversación."
+    ],
+    "test": {
+      "setup": "Miembro autorizado con dinero de personaje, hueco en el inventario y un acompañante ajeno a la organización.",
+      "steps": [
+        "Revisad qué catálogo ve cada persona. Haced una compra de una unidad con el miembro autorizado.",
+        "Comprobad el stock y el saldo. Intentad seleccionar un artículo aún bloqueado."
+      ],
+      "expect": "Solo se entrega el artículo disponible tras el pago y la confianza restringe el catálogo.",
+      "cleanup": "Guardad el objeto comprado y cerrad la conversación. Registrad el coste utilizado."
+    },
+    "issues": "Un vendedor callejero que se ha movido, un producto agotado o la confianza insuficiente requieren soluciones distintas.",
+    "evidence": "20/11/2026, se compró una ganzúa a un contacto de la ciudad en FiveM. El inventario recibió el objeto y las existencias bajaron una unidad."
+  },
+  {
+    "id": "bandas",
+    "title": "Banda, rangos, tesorería y alijos",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "rp_gangs"
+    ],
+    "intro": "Organiza una banda, sus miembros, su dinero y sus lugares de almacenamiento.",
+    "who": "Integrantes de la organización. Invitar, gestionar rangos, gastar fondos o crear alijos requiere el permiso del rango. Crear una banda desde el Trap Phone exige el progreso y pago indicados.",
+    "start": "Abre F12 → Organizaciones → tu banda, o Gestión en el radial. El apartado Crew del Trap Phone permite crear banda al cumplir sus requisitos.",
+    "steps": [
+      "En F12 consulta miembros y rangos. Una invitación también se hace en persona con E y la acepta el invitado.",
+      "Desde Gestión revisa banco, servicios y operaciones. Un rango autorizado puede colocar un alijo, darle nombre y abrirlo en el lugar elegido.",
+      "Deja un objeto de ensayo, retíralo y consulta el saldo antes y después de una operación autorizada. El alijo solo se retira cuando esté vacío."
+    ],
+    "controls": [
+      "Pulsa F12 para organizaciones, Ctrl para acciones propias y E sobre la persona o el alijo. En el colocador, Intro confirma y Esc cancela."
+    ],
+    "test": {
+      "setup": "Una banda de ensayo, un rango autorizado, otro sin ese permiso y un objeto sin valor. Solo el propietario o Laurodrix preparan altas administrativas si hacen falta.",
+      "steps": [
+        "Comprobad una invitación aceptada y otra rechazada. Abrid el mismo alijo con ambos rangos.",
+        "Guardad y retirad un objeto. Comparad qué acciones de gestión aparecen para cada miembro."
+      ],
+      "expect": "La pertenencia se actualiza al aceptar y los permisos limitan las acciones de cada rango.",
+      "cleanup": "Recoged el objeto, vaciad el alijo temporal y revertid solo los cambios pactados en la banda de ensayo."
+    },
+    "issues": "El rango de jefe de banda pertenece al rol. No concede administración del servidor."
+  },
+  {
+    "id": "territorios",
+    "title": "Territorios, disputas y operaciones de banda",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "rp_gangs"
+    ],
+    "intro": "Consulta los barrios de tu banda, sus operaciones, respeto local, avisos y disputas.",
+    "who": "Los miembros consultan su territorio. Un rango con permisos de gestión puede iniciar una disputa si las dos bandas cumplen las condiciones.",
+    "start": "En Ctrl → Banda → Territorio actual consulta la situación. Abre Gestión → Territorios para ver mapa e historial.",
+    "steps": [
+      "Selecciona una casilla y consulta presencia, ingresos y actividades del centro de operaciones. El color identifica al dueño conocido.",
+      "En un territorio propio, quien tenga permiso puede colocar un NPC, asignarle papel y hablar con él. La actividad nocturna habilitada allí se abre desde su punto durante el horario indicado.",
+      "Para una disputa pactada, elige un territorio rival conocido y pulsa Desafiar. Revisa requisitos de presencia, miembros y horario, completa preparación y observa el resultado y la tregua.",
+      "Consulta F12 para el respeto semanal. Es una clasificación diferente del respeto de un barrio."
+    ],
+    "controls": [
+      "Pulsa Ctrl para territorio, F12 para clasificación y E para interactuar con puntos o NPC de la banda."
+    ],
+    "test": {
+      "setup": "Dos bandas de ensayo, responsables con permiso y participantes acordados. El propietario o Laurodrix preparan cualquier territorio administrativo de prueba.",
+      "steps": [
+        "Comparad la vista de miembro y visitante. Haced una acción que cambie el respeto y anotad qué contador cambia.",
+        "Si está acordada una disputa, comprobad preparación, puntuación, cierre y tregua en ambos bandos."
+      ],
+      "expect": "Cada grupo ve su propia información y la disputa deja el resultado en el centro de operaciones.",
+      "cleanup": "Retirad NPC temporales desde sus opciones y finalizad la actividad del punto. Registrad resultados persistentes."
+    },
+    "issues": "Un territorio sin descubrir, una tregua, falta de presencia o el horario pueden bloquear el desafío."
+  },
+  {
+    "id": "grafitis",
+    "title": "Grafitis y diseños de banda",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "rp_gangs"
+    ],
+    "intro": "Pinta un diseño del personaje en una superficie del juego y permite que otros lo vean, denuncien o limpien.",
+    "who": "Un miembro con aerosol para pintar. Las opciones de limpieza dependen del objeto, la propiedad del coche o el servicio policial.",
+    "start": "Usa el aerosol del inventario y escoge un diseño de banda, uno de tu galería, texto o dibujo libre.",
+    "steps": [
+      "Apunta a una pared de un territorio o a un vehículo con matrícula. Ajusta tamaño y giro y confirma.",
+      "Completa el minijuego de pintura. Otro personaje puede acercarse y abrir las acciones de la marca.",
+      "Prueba la limpieza autorizada con el producto apropiado o, en vehículo propio, desde Pintadas del vehículo."
+    ],
+    "controls": [
+      "En colocación, flechas ajustan alto y ancho, rueda gira, E pinta y Retroceso cancela. Pulsa E junto a una pintada para verla o limpiarla."
+    ],
+    "test": {
+      "setup": "Miembro, aerosol, limpiador y una pared o coche de ensayo con permiso de su dueño.",
+      "steps": [
+        "Pinta un diseño reconocible, aléjate y pide a otra persona que lo localice.",
+        "Retíralo por la vía prevista y comprueba la desaparición en ambos clientes."
+      ],
+      "expect": "La marca conserva orientación y diseño. Su retirada se refleja a quienes la ven.",
+      "cleanup": "Retira la pintada de prueba y guarda los objetos. Una retirada administrativa corresponde al propietario o Laurodrix."
+    },
+    "issues": "Fuera de un territorio válido o en un coche sin matrícula puede faltar la superficie autorizada."
+  },
+  {
+    "id": "laboratorio-banda",
+    "title": "Laboratorios, operarios y alijo de banda",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "rp_gangs"
+    ],
+    "intro": "Gestiona la producción de una instalación virtual, su almacén y sus mejoras con los miembros de tu banda.",
+    "who": "Banda con tipo de laboratorio autorizado y adquirido. Las compras y mejoras requieren rango suficiente.",
+    "start": "Consulta Gestión → Laboratorios. En el punto exterior, elige Entrar al laboratorio.",
+    "steps": [
+      "Dentro, usa el portátil para consultar pedidos, operarios o plantas y mejoras de ese tipo de instalación.",
+      "Interactúa con los puestos del interior para depositar los objetos de inventario que pide la interfaz. Revisa el progreso del pedido.",
+      "Cuando termina, recoge el lote del alijo del laboratorio. El búnker usa su propio circuito de operarios y piezas. Regresa por la salida."
+    ],
+    "controls": [
+      "Pulsa E en acceso, portátil, puesto, alijo o salida. Esc cierra el panel."
+    ],
+    "test": {
+      "setup": "Dos miembros de prueba del mismo grupo, uno con gestión y otro sin ella. Solo el propietario o Laurodrix autorizan instalaciones que necesiten preparación administrativa.",
+      "steps": [
+        "Entrad por la misma puerta, comparad la instancia y comprobad que solo el rango autorizado modifica la producción.",
+        "Observad un pedido y su depósito en el alijo; anotad lote y cantidad recibidos."
+      ],
+      "expect": "Los miembros comparten el interior y el producto acabado queda en el almacén correcto. La vista exterior permite consultar el estado.",
+      "cleanup": "Retirad solo el lote de ensayo y salid por la puerta. Dejad anotados los pedidos que sigan en curso."
+    },
+    "issues": "Un laboratorio sin autorización o sin adquirir queda bloqueado. Si el alijo está lleno, libera espacio antes de recoger."
+  },
+  {
+    "id": "trap-phone",
+    "title": "Trap Phone, contactos y suministros",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "rp_gangs"
+    ],
+    "intro": "Gestiona la reputación de calle, las citas y los servicios que se desbloquean con tu progreso.",
+    "who": "Personaje con uno de los cuatro modelos del teléfono. Cada función requiere tanto el nivel del aparato como el progreso del personaje.",
+    "start": "Usa el Trap Phone desde el inventario. Los botones de la carcasa llevan a mensajes, menú, inicio y atrás.",
+    "steps": [
+      "Empieza en Perfil y Contactos. Un cliente puede ofrecer una cita. Acepta, sigue el GPS y habla con él antes de que venza.",
+      "A medida que progresas, revisa Habilidades, Crew, chat de banda y Territorio. Con el nivel correspondiente aparecen Suministros, Crédito y Zonas. Los avisos de suministros dependen de que haya un evento habilitado por la organización de la partida.",
+      "En Crédito revisa principal y plazo antes de confirmar. En el modelo superior, Contactos permite aceptar, rechazar o contraofertar. Consulta mensajes para el resultado."
+    ],
+    "controls": [
+      "Usa las teclas de la carcasa o toca los controles de la pantalla según modelo. Esc guarda el teléfono."
+    ],
+    "test": {
+      "setup": "Un personaje con teléfono de prueba. Para contrastar bloqueos, usa dos modelos y anota el progreso del mismo personaje.",
+      "steps": [
+        "Compara los apartados disponibles con cada aparato. Guarda y vuelve a abrir para revisar el perfil.",
+        "Con un contacto disponible, acepta o rechaza una oferta y comprueba el historial y el GPS."
+      ],
+      "expect": "El menor de los niveles del aparato y del perfil limita las apps. Una cita activa conserva su producto y cantidad.",
+      "cleanup": "Concluye o cancela la cita desde el teléfono. Cierra el aparato y liquida cualquier crédito acordado para la prueba."
+    },
+    "issues": "Un teléfono nuevo no sustituye los requisitos de reputación. Un contacto puede no tener una oferta activa."
+  },
+  {
+    "id": "venta-npc",
+    "title": "Venta a NPC a pie, en esquina y en vehículo",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "drugsystem",
+      "rp_gangs"
+    ],
+    "intro": "Negocia lotes virtuales con peatones y clientes dentro de la partida.",
+    "who": "Personaje con mercancía envasada y Trap Phone para venta libre. Los modos dependen del progreso y se bloquean durante el servicio gubernamental.",
+    "start": "Abre Ctrl → Venta de droga → A pie, usa la mercancía o entra en Vender desde el Trap Phone.",
+    "steps": [
+      "A pie, acércate a un peatón disponible y selecciona Ofrecer mercancía. Escoge producto, cantidad y revisa el total antes de aceptar o cancelar.",
+      "En esquina, activa Montar una esquina y espera que se acerquen los compradores. En vehículo, espera al volante, parado y con el asiento del copiloto libre.",
+      "Con aparato y progreso suficientes se abre el modo mayorista. Para una cita pactada en Contactos, sigue el GPS hasta la persona con el pedido.",
+      "Comprueba las unidades y el pago en el inventario. Desactiva el modo de venta desde el radial."
+    ],
+    "controls": [
+      "Pulsa E sobre el peatón para abrir la oferta y usa el ratón para elegir producto, cantidad y confirmación. Esc retira la oferta.",
+      "Pulsa Ctrl para empezar o dejar un modo de venta."
+    ],
+    "test": {
+      "setup": "Una persona con teléfono y lote virtual, más un observador. Para comprobar un bloqueo de servicio se necesita el personaje con ese empleo.",
+      "steps": [
+        "Anota cantidad y saldo. Retira una oferta y luego acepta otra.",
+        "Repite el inicio en el contexto de coche y cancela el modo antes de moverte."
+      ],
+      "expect": "El rechazo conserva los objetos. Una venta completada actualiza mercancía, pago y reputación una sola vez.",
+      "cleanup": "Deja de vender, guarda el móvil y sal del vehículo. Registra los cambios de lote usados."
+    },
+    "issues": "Producto sin envasar, servicio activo, zona restringida, espera del comprador o asiento ocupado pueden impedir empezar.",
+    "evidence": "20/11/2026, se cerró en FiveM una venta a pie a un peatón y se observó el pago. El mismo recorrido quedó bloqueado con servicio policial activo."
+  },
+  {
+    "id": "produccion-independiente",
+    "title": "Estación callejera y producción independiente",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "drugsystem",
+      "rp_gangs"
+    ],
+    "intro": "Produce lotes virtuales mediante objetos colocables sin pertenecer a un laboratorio de banda.",
+    "who": "Personaje con un kit de estación o los objetos de cultivo y aparatos del catálogo del juego.",
+    "start": "Usa el kit o el objeto desde el inventario, a pie y en una zona exterior donde el colocador lo acepte.",
+    "steps": [
+      "Para la estación, colócala, abre su menú, carga el pedido que reconoce el juego y espera al aviso de recogida.",
+      "Para el circuito de cultivo, coloca una planta, atiende las necesidades de su panel y cosecha cuando termine. Las estaciones y aparatos tienen su propio selector de lote y reto interactivo.",
+      "Recoge el resultado virtual y consulta lote y pureza en el inventario. Lleva el lote acabado al puesto de envasado para convertirlo en mercancía de venta."
+    ],
+    "controls": [
+      "Usa el objeto del inventario para colocar. Pulsa E sobre la planta o aparato para sus opciones. Intro confirma y Esc cancela el colocador."
+    ],
+    "test": {
+      "setup": "Un jugador con kit y objetos de ensayo, espacio de inventario y un lugar admitido. Pueden participar dos para probar la propiedad.",
+      "steps": [
+        "Cancela una colocación y revisa el objeto. Coloca de nuevo y completa una tanda desde el panel.",
+        "Compara el inventario al recoger el resultado y qué persona puede retirar el aparato vacío."
+      ],
+      "expect": "Cancelar devuelve el control. La tanda completada da un lote identificable y el propietario puede desmontar.",
+      "cleanup": "Recoge el producto y desmonta los aparatos vacíos. Utiliza únicamente material de ensayo."
+    },
+    "issues": "El colocador puede rechazar interiores, agua o zonas restringidas. Los puestos no admiten cualquier objeto del inventario."
+  },
+  {
+    "id": "puesto-envasado",
+    "title": "Puesto de báscula y envasado",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "drugsystem",
+      "rp_gangs"
+    ],
+    "intro": "Convierte un lote virtual acabado en paquetes de venta mediante un minijuego sobre una mesa.",
+    "who": "Dueño de una báscula con lote apto, bolsitas y los consumibles virtuales que le indique el menú.",
+    "start": "Usa la báscula de precisión y sitúala sobre una mesa. Abre sus acciones desde el mundo.",
+    "steps": [
+      "Coloca junto a ella los objetos de la interfaz. Revisa el número de paquetes previsto y la pureza resultante.",
+      "Elige una opción del puesto y completa el reto que aparece sobre la báscula.",
+      "Comprueba lote, unidades y hueco de inventario. Retira la báscula y los objetos que hayan quedado."
+    ],
+    "controls": [
+      "Pulsa E junto a tu báscula para abrir las acciones. Usa Intro y Esc en el colocador y sigue la ayuda del minijuego."
+    ],
+    "test": {
+      "setup": "Dos personajes, una báscula, un lote virtual y consumibles de ensayo.",
+      "steps": [
+        "Probad con un componente ausente y anotad el aviso. Añadidlo desde el menú y completad una tanda.",
+        "Que el segundo jugador intente usar la báscula que colocó el primero."
+      ],
+      "expect": "El puesto indica qué falta, respeta al dueño y entrega los paquetes una vez al finalizar.",
+      "cleanup": "El dueño recoge la báscula y lo que quede en la mesa."
+    },
+    "issues": "Cada puesto corresponde a su propietario. El juego rechaza el inicio si faltan consumibles o están fuera del alcance de la mesa."
+  },
+  {
+    "id": "darknet",
+    "title": "Tablet de encargos, equipo, mercado y cartera",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem",
+      "rp_gangs"
+    ],
+    "intro": "Consulta trabajos de rol, forma equipo y compra objetos del catálogo de la tablet con saldo SNC.",
+    "who": "Personaje con tablet de la darknet y módulo VPN del juego. Un trabajo concreto puede exigir objetos, miembros disponibles o policía de servicio.",
+    "start": "Habla con el jefe de encargos de Mirror Park para las compras disponibles. Usa la tablet del inventario y activa su VPN virtual.",
+    "steps": [
+      "En Inicio abre Encargos, Misiones, Atracos o Boosting. Lee requisitos y recorrido antes de aceptar. La cartera muestra saldo y el mercado ofrece pedidos con punto de recogida.",
+      "En equipo, invita a otra persona. Si la actividad está en curso, apunta al compañero y elige Invitar al trabajo; acepta la invitación desde su radial.",
+      "Tras aceptar, la tarjeta lateral muestra fase y destino. En el móvil, Encargos permite revisar seguimiento e historial. En un atraco el invitado debe además incorporarse en el lugar.",
+      "Al completar, comprueba el resultado de cada miembro. Para dejar un trabajo usa Trabajo en curso y confirma dos veces."
+    ],
+    "controls": [
+      "Pulsa E en contactos o sobre un compañero. Pulsa Ctrl para invitaciones y Trabajo en curso. En la tablet usa la barra inferior para regresar a Inicio."
+    ],
+    "test": {
+      "setup": "Dos personajes, una tablet con módulo VPN y, para el ensayo de mercado, saldo SNC disponible.",
+      "steps": [
+        "Comprobad el rechazo sin módulo. Reunid el equipo y aceptad un encargo sencillo.",
+        "Contrastad el título y el seguimiento en ambos clientes; completad o abandonad antes de aceptar otro."
+      ],
+      "expect": "El objetivo aparece a los participantes efectivos, los pasos se sincronizan y el trabajo deja de figurar al cerrar.",
+      "cleanup": "Completad o cancelad los pedidos y salid del equipo de ensayo. Registrad si la cancelación implica perder un pago previo."
+    },
+    "issues": "Un objeto previo, la policía mínima, una espera o un trabajo ya activo pueden bloquear Iniciar. Consultad el motivo en la ficha.",
+    "evidence": "20/11/2026, se abrieron las apps de la tablet y se entró en la cola de Entregas a toda velocidad en solitario. La prueba no completó la misión."
+  },
+  {
+    "id": "boosting",
+    "title": "Boosting por contrato",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem",
+      "rp_minigames"
+    ],
+    "intro": "Acepta una misión de vehículo y elige entre entregarlo por recompensa o conservarlo con un contrato VIN.",
+    "who": "Líder con VPN activa, contrato comprado en su cuenta y saldo SNC. La clase y los agentes en servicio condicionan las ofertas.",
+    "start": "En la tablet, abre Boosting, entra en cola y revisa el vehículo, la clase, el plazo y la recompensa cuando aparezca una oferta.",
+    "steps": [
+      "Compra la oferta y selecciona inicio normal o con VIN. Puedes transferir una oferta apta a otro alias mediante aceptación en la tablet.",
+      "Ve al área marcada y localiza el vehículo de la misión. Usa las acciones y minijuegos que habilita ese contrato. Sigue la tarjeta hasta que permita la entrega.",
+      "Llévalo al punto marcado y entrega desde el radial. Comprueba el pago compartido o, en modalidad VIN, el vehículo en los garajes públicos del titular."
+    ],
+    "controls": [
+      "Pulsa E sobre el vehículo para las acciones exteriores. Pulsa Ctrl desde el asiento para las opciones activas del encargo."
+    ],
+    "test": {
+      "setup": "Un contrato de clase accesible, SNC y vehículo de misión. Para ensayar reparto, forma un equipo de dos antes de iniciar.",
+      "steps": [
+        "Comprueba precio y modalidad antes de comprar. Sigue una entrega normal y compara el resultado en el equipo.",
+        "En otra prueba expresamente acordada, revisa si el VIN pasa al titular en el garaje."
+      ],
+      "expect": "El contrato pasa por comprado, en marcha y terminado. El tipo de entrega determina si hay recompensa o propiedad del vehículo.",
+      "cleanup": "Finaliza el encargo y registra los gastos. Si probaste VIN, déjalo guardado en un garaje y documenta el cambio persistente."
+    },
+    "issues": "Un localizador simulado que la misión aún muestra activo puede impedir entregar. Cancelar un contrato comprado puede perder su precio."
+  },
+  {
+    "id": "minijuegos-mundo",
+    "title": "Portátil y minijuegos en el mundo",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "rp_minigames",
+      "crimesystem"
+    ],
+    "intro": "Resuelve rompecabezas del juego sobre un portátil colocado o interactuando con un objeto de la escena.",
+    "who": "Un participante con una misión o interacción que ya ofrezca el reto y los objetos de juego que pida. Otra persona puede observar.",
+    "start": "Usa un portátil del inventario, colócalo cerca del objetivo de misión y acércate hasta ver la opción correspondiente.",
+    "steps": [
+      "Coloca el portátil en el suelo o sobre una superficie donde el editor lo acepte. En la misión, elige el reto a cinco metros o menos cuando se exija portátil.",
+      "Mira la pantalla del objeto y sigue las instrucciones de su juego, como seleccionar las piezas de una huella. Otros retos se juegan sobre la pieza física o en un panel lateral del taller.",
+      "Al terminar o cancelar, comprueba que vuelves a mover al personaje. Observa si avanzó la fase y recupera el portátil cuando ya no se use."
+    ],
+    "controls": [
+      "Pulsa E junto al portátil colocado o sobre el objeto de misión. En el reto, usa los controles que aparecen en su superficie y la opción de salida indicada."
+    ],
+    "test": {
+      "setup": "Un personaje con el portátil, una fase compatible y otro observador cercano.",
+      "steps": [
+        "Coloca el portátil y prueba primero desde lejos y después cerca. Abre el reto y cancela.",
+        "Repite, complétalo y contrasta el estado del objetivo con el observador."
+      ],
+      "expect": "El portátil solo habilita las acciones aplicables. La misión avanza al completar el reto y se libera la cámara al salir.",
+      "cleanup": "Cierra el reto, recoge tu portátil y termina o cancela la misión de ensayo."
+    },
+    "issues": "Una fase equivocada o un portátil demasiado lejos puede dejar la opción sin efecto. Si falla la imagen, graba posición, distancia y pantalla.",
+    "evidence": "01/12/2026, se observó en FiveM el rompecabezas de huella abierto en la pantalla de un portátil exterior durante Lanzamiento de suministros. La cuenta atrás completa seguía pendiente."
+  },
+  {
+    "id": "delitos-menores",
+    "title": "Delitos menores y objetos encontrados",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Son interacciones de ficción con objetos del mapa o peatones que dejan un resultado en el historial del móvil.",
+    "who": "Cualquier personaje con el objeto que pida la acción. El coche de búsqueda debe ser un vehículo admisible del mundo.",
+    "start": "Acércate a un buzón, parquímetro, paquete de porche, peatón o coche vacío y consulta el menú de E.",
+    "steps": [
+      "Selecciona la acción sobre el objetivo. Un buzón ofrece registrar, un parquímetro puede dar monedas y el peatón inicia un minijuego. Cada objetivo tiene su propia espera.",
+      "Abre en inventario los sobres o paquetes obtenidos. Las cartas se pueden vender hablando con el perista itinerante.",
+      "Revisa Delitos menores recientes en Encargos del móvil. Si la acción anuncia un incidente, el personal policial puede observar su parte durante una prueba coordinada."
+    ],
+    "controls": [
+      "Pulsa E sobre el objetivo. En el inventario, usa el objeto obtenido. E sobre un buzón puede ofrecer Sacar la mano."
+    ],
+    "test": {
+      "setup": "Un personaje y un objetivo del mundo libre. Usad una escena de prueba sin vehículos ni pertenencias de terceros.",
+      "steps": [
+        "Escoge una interacción, anota inventario antes y después y revisa el resultado reciente.",
+        "Volved al mismo objetivo para comprobar su espera. Un segundo jugador observa la escena."
+      ],
+      "expect": "El resultado coincide con el objeto y el historial. El mismo objetivo no entrega botín repetidamente durante la espera.",
+      "cleanup": "Abandona la interacción, guarda el material de prueba y deja libre el objetivo."
+    },
+    "issues": "Un objetivo que ya se vació, un vehículo de servicio o un peatón no válido no ofrecen la misma acción.",
+    "evidence": "20/11/2026, se observó en FiveM el resultado de un parquímetro y el aumento correspondiente de efectivo. La entrega del aviso policial quedó pendiente en esa prueba."
+  },
+  {
+    "id": "actividad-nocturna",
+    "title": "Encuentros de rol y actividad nocturna",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem",
+      "rp_gangs"
+    ],
+    "intro": "Conversaciones opcionales de rol adulto con personajes del mundo y actividades gestionadas por bandas.",
+    "who": "Personajes en el contexto permitido. El punto territorial requiere una banda que lo controle y el horario de actividad.",
+    "start": "En el punto territorial habilitado, un miembro de la banda abre la actividad. Para el encuentro independiente, el contacto del mundo requiere un coche admisible y el asiento de acompañante libre.",
+    "steps": [
+      "Habla con el contacto mediante la opción ofrecida. Lee las condiciones y el coste antes de confirmar o rechazar.",
+      "Si aceptas, sigue los avisos de la escena y espera a recuperar el control. En la actividad nocturna el encuentro se representa mediante un fundido.",
+      "Para observar la gestión del local, comprueba la parte que ingresa en la tesorería de la banda."
+    ],
+    "controls": [
+      "Pulsa E para abrir la conversación y selecciona la respuesta del menú. Utiliza las acciones del vehículo solo cuando el encuentro lo indique."
+    ],
+    "test": {
+      "setup": "Para probar basta empezar con una cancelación. Para el punto territorial hacen falta un miembro de la banda dueña y un visitante en el horario previsto.",
+      "steps": [
+        "En un entorno de rol acordado, abrid el diálogo y rechazad primero. Repetid con aceptación si procede.",
+        "Comprobad el coste mostrado y el retorno del control al personaje."
+      ],
+      "expect": "La cancelación abandona el diálogo. Una transacción aceptada deja un solo cobro y cierra la escena.",
+      "cleanup": "Cerrad la conversación, dejad libre el coche y devolved la actividad del punto a su estado previo."
+    },
+    "issues": "Moto, asiento ocupado, punto cerrado o condiciones del diálogo pueden impedir continuar."
+  },
+  {
+    "id": "atraco-fleeca",
+    "title": "Atraco · Fleeca",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Una sucursal, su cámara de misión y la entrega al comprador del muelle.",
+    "who": "Participantes de la misión con los objetos requeridos. Bolsa de lona equipada y taladro del juego.",
+    "start": "Tablet con VPN → Atracos → Fleeca. También se puede empezar en el mundo. Cajero de una sucursal Fleeca.",
+    "steps": [
+      "Selecciona la sucursal en Atracos o habla con su cajero.",
+      "Reúne al equipo dentro de esa sucursal. Completa los objetivos interactivos de la cámara y recoge el botín virtual.",
+      "Entrega lo recogido al comprador marcado en el muelle."
+    ],
+    "controls": [
+      "Pulsa E cerca del contacto, lector u objeto que indique el HUD. En Ctrl → Trabajo en curso puedes revisar la guía, el GPS y la salida."
+    ],
+    "test": {
+      "setup": "Un iniciador con el material, un invitado para comprobar el equipo y los agentes de servicio que solicite la tablet. Usad una sesión pactada de rol.",
+      "steps": [
+        "Comprueba los requisitos, inicia el golpe y añade al compañero mediante invitación. El invitado acepta y entra en el lugar indicado.",
+        "Que el invitado llegue después del iniciador y compruebe cuándo se incorpora su personaje.",
+        "Terminad el recorrido y comparad el resultado en ambos personajes."
+      ],
+      "expect": "La cámara de misión se activa al llegar a la sucursal seleccionada y el comprador cierra esa entrega.",
+      "cleanup": "Cerrad la entrega o abandonad desde Trabajo en curso con confirmación. Recuperad los objetos reutilizables y anotad los consumidos."
+    },
+    "issues": "Un sitio en espera, objetos sin equipar, falta de agentes o una invitación aún sin incorporación impiden avanzar. Consultad los requisitos vigentes antes de empezar."
+  },
+  {
+    "id": "atraco-vangelico",
+    "title": "Atraco · Joyería Vangelico",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Un golpe de la tablet con objetivos de escena en una joyería y entrega en el puerto.",
+    "who": "Participantes de la misión con los objetos requeridos. Bolsa de lona equipada y los objetos de misión que marca la ficha de Vangelico, incluidos gas BZ, rifle admitido y cortafríos.",
+    "start": "Tablet con VPN → Atracos → Joyería Vangelico. También se puede empezar en el mundo. Contacto de La Puerta.",
+    "steps": [
+      "Revisa las marcas de requisitos antes de aceptar. Ve al primer punto señalado en la tarjeta.",
+      "Resuelve los objetivos de la escena, recoge las piezas de botín habilitadas y espera el cambio de fase en el HUD.",
+      "Encuentra al comprador del puerto y entrega el botín de la misión."
+    ],
+    "controls": [
+      "Pulsa E cerca del contacto, lector u objeto que indique el HUD. En Ctrl → Trabajo en curso puedes revisar la guía, el GPS y la salida."
+    ],
+    "test": {
+      "setup": "Un iniciador con el material, un invitado para comprobar el equipo y los agentes de servicio que solicite la tablet. Usad una sesión pactada de rol.",
+      "steps": [
+        "Comprueba los requisitos, inicia el golpe y añade al compañero mediante invitación. El invitado acepta y entra en el lugar indicado.",
+        "Compara una vitrina que aún cuenta como objetivo con otra ya registrada.",
+        "Terminad el recorrido y comparad el resultado en ambos personajes."
+      ],
+      "expect": "La lista se actualiza al recibir cada objetivo y el comprador reconoce el inventario de misión.",
+      "cleanup": "Cerrad la entrega o abandonad desde Trabajo en curso con confirmación. Recuperad los objetos reutilizables y anotad los consumidos."
+    },
+    "issues": "Un sitio en espera, objetos sin equipar, falta de agentes o una invitación aún sin incorporación impiden avanzar. Consultad los requisitos vigentes antes de empezar."
+  },
+  {
+    "id": "atraco-mansion",
+    "title": "Atraco · Cuadros de la mansión",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Recupera las obras marcadas por el contrato de la mansión Madrazo.",
+    "who": "Participantes de la misión con los objetos requeridos. Navaja del catálogo de juego que admite la misión.",
+    "start": "Tablet con VPN → Atracos → Cuadros de la mansión Madrazo. También se puede empezar en el mundo. Contacto de Vinewood.",
+    "steps": [
+      "Habla con el contacto o acepta desde Atracos y visita la mansión marcada.",
+      "Selecciona las obras interactivas y completa las animaciones de recolección. Revisa las piezas que llevas.",
+      "Habla con el comprador del puerto y entrega los cuadros."
+    ],
+    "controls": [
+      "Pulsa E cerca del contacto, lector u objeto que indique el HUD. En Ctrl → Trabajo en curso puedes revisar la guía, el GPS y la salida."
+    ],
+    "test": {
+      "setup": "Un iniciador con el material, un invitado para comprobar el equipo y los agentes de servicio que solicite la tablet. Usad una sesión pactada de rol.",
+      "steps": [
+        "Comprueba los requisitos, inicia el golpe y añade al compañero mediante invitación. El invitado acepta y entra en el lugar indicado.",
+        "Comprobad que dos personas no pueden reclamar el mismo cuadro ya recogido.",
+        "Terminad el recorrido y comparad el resultado en ambos personajes."
+      ],
+      "expect": "Solo las obras de esa escena cuentan y el comprador reconoce las entregadas.",
+      "cleanup": "Cerrad la entrega o abandonad desde Trabajo en curso con confirmación. Recuperad los objetos reutilizables y anotad los consumidos."
+    },
+    "issues": "Un sitio en espera, objetos sin equipar, falta de agentes o una invitación aún sin incorporación impiden avanzar. Consultad los requisitos vigentes antes de empezar."
+  },
+  {
+    "id": "atraco-pacific",
+    "title": "Atraco · Pacific Standard",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Una misión por fases dentro del banco y posterior entrega en Vespucci.",
+    "who": "Participantes de la misión con los objetos requeridos. Bolsa de lona equipada, portátil, USB y demás objetos de la lista Qué necesitas antes del golpe.",
+    "start": "Tablet con VPN → Atracos → Pacific Standard. También se puede empezar en el mundo. Contacto de Vinewood para Pacific Standard.",
+    "steps": [
+      "Acepta el golpe y sigue las marcas del banco hasta cada interacción de la escena.",
+      "Completa los retos de acceso de la misión, recoge los objetivos de la cámara y verifica la transición en el HUD.",
+      "Acude al comprador de Vespucci con los objetos obtenidos."
+    ],
+    "controls": [
+      "Pulsa E cerca del contacto, lector u objeto que indique el HUD. En Ctrl → Trabajo en curso puedes revisar la guía, el GPS y la salida."
+    ],
+    "test": {
+      "setup": "Un iniciador con el material, un invitado para comprobar el equipo y los agentes de servicio que solicite la tablet. Usad una sesión pactada de rol.",
+      "steps": [
+        "Comprueba los requisitos, inicia el golpe y añade al compañero mediante invitación. El invitado acepta y entra en el lugar indicado.",
+        "Revisa que la tarjeta no dé por resuelto un reto cancelado y que se pueda volver al objetivo.",
+        "Terminad el recorrido y comparad el resultado en ambos personajes."
+      ],
+      "expect": "El progreso, la recogida y la aceptación del comprador coinciden para el equipo.",
+      "cleanup": "Cerrad la entrega o abandonad desde Trabajo en curso con confirmación. Recuperad los objetos reutilizables y anotad los consumidos."
+    },
+    "issues": "Un sitio en espera, objetos sin equipar, falta de agentes o una invitación aún sin incorporación impiden avanzar. Consultad los requisitos vigentes antes de empezar."
+  },
+  {
+    "id": "atraco-merryweather",
+    "title": "Atraco · Tren de Merryweather",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Recupera el cargamento del tren marcado y véndelo en Del Perro.",
+    "who": "Participantes de la misión con los objetos requeridos. Bolsa de lona equipada y cortafríos de misión.",
+    "start": "Tablet con VPN → Atracos → Tren de Merryweather. También se puede empezar en el mundo. Contacto del aeropuerto para el golpe del tren.",
+    "steps": [
+      "Con el golpe iniciado, llega al punto de encuentro que te marca la tarjeta.",
+      "Acércate a los contenedores del tren de la misión y resuelve las interacciones para recoger el oro.",
+      "Sigue la marca del comprador en Del Perro y entrega el cargamento."
+    ],
+    "controls": [
+      "Pulsa E cerca del contacto, lector u objeto que indique el HUD. En Ctrl → Trabajo en curso puedes revisar la guía, el GPS y la salida."
+    ],
+    "test": {
+      "setup": "Un iniciador con el material, un invitado para comprobar el equipo y los agentes de servicio que solicite la tablet. Usad una sesión pactada de rol.",
+      "steps": [
+        "Comprueba los requisitos, inicia el golpe y añade al compañero mediante invitación. El invitado acepta y entra en el lugar indicado.",
+        "Comprobad que el objetivo pertenece al tren del golpe y que el oro entregado deja de estar disponible.",
+        "Terminad el recorrido y comparad el resultado en ambos personajes."
+      ],
+      "expect": "El equipo ve el cambio de fase tras la recogida y la entrega registra el resultado.",
+      "cleanup": "Cerrad la entrega o abandonad desde Trabajo en curso con confirmación. Recuperad los objetos reutilizables y anotad los consumidos."
+    },
+    "issues": "Un sitio en espera, objetos sin equipar, falta de agentes o una invitación aún sin incorporación impiden avanzar. Consultad los requisitos vigentes antes de empezar."
+  },
+  {
+    "id": "atraco-humane",
+    "title": "Atraco · Humane Labs",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Una misión submarina con entrega de una muestra virtual y cobro en origen.",
+    "who": "Participantes de la misión con los objetos requeridos. Equipo de buceo del personaje.",
+    "start": "Tablet con VPN → Atracos → Humane Labs. También se puede empezar en el mundo. Contacto del hangar del aeropuerto.",
+    "steps": [
+      "Acepta desde el contacto o la tablet y equipa el material de buceo.",
+      "Sigue la ruta submarina y los puntos interactivos del laboratorio. Recoge la muestra que indica la tarjeta y deposítala en su contenedor.",
+      "Vuelve al hangar y habla con el contacto para cobrar."
+    ],
+    "controls": [
+      "Pulsa E cerca del contacto, lector u objeto que indique el HUD. En Ctrl → Trabajo en curso puedes revisar la guía, el GPS y la salida."
+    ],
+    "test": {
+      "setup": "Un iniciador con el material, un invitado para comprobar el equipo y los agentes de servicio que solicite la tablet. Usad una sesión pactada de rol.",
+      "steps": [
+        "Comprueba los requisitos, inicia el golpe y añade al compañero mediante invitación. El invitado acepta y entra en el lugar indicado.",
+        "Comparad el marcador de la muestra antes de depositarla y la opción de cobro posterior.",
+        "Terminad el recorrido y comparad el resultado en ambos personajes."
+      ],
+      "expect": "La entrega en el contenedor desbloquea el cobro en el hangar una vez.",
+      "cleanup": "Cerrad la entrega o abandonad desde Trabajo en curso con confirmación. Recuperad los objetos reutilizables y anotad los consumidos."
+    },
+    "issues": "Un sitio en espera, objetos sin equipar, falta de agentes o una invitación aún sin incorporación impiden avanzar. Consultad los requisitos vigentes antes de empezar."
+  },
+  {
+    "id": "atraco-diamond",
+    "title": "Atraco · Golpe al Casino Diamond",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Recorre las zonas de misión del casino y lleva el botín al comprador de Paleto.",
+    "who": "Participantes de la misión con los objetos requeridos. Tarjetas de nivel 1 y 2 y taladro del juego.",
+    "start": "Tablet con VPN → Atracos → Golpe al Casino Diamond. También se puede empezar en el mundo. Lector de la azotea del casino o entrada Casino Diamond en la tablet.",
+    "steps": [
+      "Al iniciar, llega al lector marcado y elige Entrar por la azotea.",
+      "Sigue las etapas que abren las tarjetas dentro de la misión. Completa la cámara y vuelve al exterior con el botín.",
+      "Entrega al comprador en Paleto y consulta el cierre del golpe."
+    ],
+    "controls": [
+      "Pulsa E cerca del contacto, lector u objeto que indique el HUD. En Ctrl → Trabajo en curso puedes revisar la guía, el GPS y la salida."
+    ],
+    "test": {
+      "setup": "Un iniciador con el material, un invitado para comprobar el equipo y los agentes de servicio que solicite la tablet. Usad una sesión pactada de rol.",
+      "steps": [
+        "Comprueba los requisitos, inicia el golpe y añade al compañero mediante invitación. El invitado acepta y entra en el lugar indicado.",
+        "Probad llegar al lector con y sin requisito antes de aceptar. Comparad el cambio de zona entre compañeros.",
+        "Terminad el recorrido y comparad el resultado en ambos personajes."
+      ],
+      "expect": "El lector permite entrar a los participantes habilitados y el resultado corresponde al golpe, separado de las fichas del casino.",
+      "cleanup": "Cerrad la entrega o abandonad desde Trabajo en curso con confirmación. Recuperad los objetos reutilizables y anotad los consumidos."
+    },
+    "issues": "Un sitio en espera, objetos sin equipar, falta de agentes o una invitación aún sin incorporación impiden avanzar. Consultad los requisitos vigentes antes de empezar."
+  },
+  {
+    "id": "atraco-secuestro",
+    "title": "Atraco · Secuestro",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Una escena narrativa con un NPC de misión, un coche y la grabación que pide el contacto.",
+    "who": "Participantes de la misión con los objetos requeridos. Coche disponible y objeto equipado que admite el contrato.",
+    "start": "Tablet con VPN → Atracos → Secuestro. También se puede empezar en el mundo. Contacto de Del Perro.",
+    "steps": [
+      "Acepta y localiza al personaje generado por la misión. Sigue las acciones de rol que aparezcan sobre él y el vehículo marcado.",
+      "Conduce al destino del muelle y completa la escena hasta obtener el objeto de grabación.",
+      "Regresa al contacto y entrégalo para cerrar la misión."
+    ],
+    "controls": [
+      "Pulsa E cerca del contacto, lector u objeto que indique el HUD. En Ctrl → Trabajo en curso puedes revisar la guía, el GPS y la salida."
+    ],
+    "test": {
+      "setup": "Un iniciador con el material, un invitado para comprobar el equipo y los agentes de servicio que solicite la tablet. Usad una sesión pactada de rol.",
+      "steps": [
+        "Comprueba los requisitos, inicia el golpe y añade al compañero mediante invitación. El invitado acepta y entra en el lugar indicado.",
+        "Compara el estado de la ficha antes y después de recibir la grabación.",
+        "Terminad el recorrido y comparad el resultado en ambos personajes."
+      ],
+      "expect": "El contacto acepta el objeto de la escena una sola vez y el reparto coincide con los miembros presentes.",
+      "cleanup": "Cerrad la entrega o abandonad desde Trabajo en curso con confirmación. Recuperad los objetos reutilizables y anotad los consumidos."
+    },
+    "issues": "Un sitio en espera, objetos sin equipar, falta de agentes o una invitación aún sin incorporación impiden avanzar. Consultad los requisitos vigentes antes de empezar."
+  },
+  {
+    "id": "mision-aerial",
+    "title": "Lanzamiento de suministros",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Un avión y tres cajas de misión en una zona de lanzamiento.",
+    "who": "Pendrive inicial, portátil colocado y pase de la actividad.",
+    "start": "Tablet con VPN → Misiones → Lanzamiento de suministros. Consulta el contacto, el mínimo de grupo y la disponibilidad que muestra el juego.",
+    "steps": [
+      "Usa E sobre el portátil para abrir Descifrar el pendrive, resuelve el puzle y espera a que termine el proceso. Canjea el resultado en el contacto para obtener el pase.",
+      "Únete a la cola y sigue la señal de salida al avión y a la zona marcada.",
+      "Activa la fase de entrega del avión y recupera las cajas cuando lo indique la misión."
+    ],
+    "controls": [
+      "Pulsa E en el contacto o punto marcado. Usa la tablet para consultar la misión y el mapa para seguir la ruta. Si recibes una invitación de banda, Y acepta y N rechaza."
+    ],
+    "test": {
+      "setup": "Pendrive inicial, portátil colocado y pase de la actividad. Acordad los participantes y evitad compartir objetos de otro grupo.",
+      "steps": [
+        "Comprobad que cada participante reúne los requisitos de la ficha. Iniciad por la vía normal.",
+        "Compara el objeto recibido antes y después del canje. Intenta abrir la misma caja después de su primera recogida.",
+        "Al cierre, comparad la situación de cada personaje y el resultado mostrado."
+      ],
+      "expect": "El pase permite la entrada y una caja completada no entrega dos veces.",
+      "cleanup": "Abandonad la cola si aún no habéis empezado o terminad la actividad en curso. Recoged el equipo temporal y anotad las existencias que queden."
+    },
+    "issues": "El pase debe corresponder al puesto o misión. En ciertas actividades la lista de espera y el equipo que finalmente juega son distintos.",
+    "evidence": "01/12/2026, se observó en FiveM el puzle de huella abierto en el portátil exterior. El ciclo completo del avión y sus cajas seguía pendiente."
+  },
+  {
+    "id": "mision-drug-drops",
+    "title": "Entregas a toda velocidad",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Una ruta contrarreloj de reparto con vehículo y cajas del grupo.",
+    "who": "Grupo de misión habilitado por la cola, sin objeto de entrada.",
+    "start": "Tablet con VPN → Misiones → Entregas a toda velocidad. Consulta el contacto, el mínimo de grupo y la disponibilidad que muestra el juego.",
+    "steps": [
+      "Únete a la cola de reparto, habla con el contacto y espera el vehículo del encargo.",
+      "Recoge la carga y visita las entregas que va fijando la ruta dentro del plazo.",
+      "Un miembro del grupo abre la caja de la misión cuando corresponde. Consultad el resultado al completar la ruta."
+    ],
+    "controls": [
+      "Pulsa E en el contacto o punto marcado. Usa la tablet para consultar la misión y el mapa para seguir la ruta. Si recibes una invitación de banda, Y acepta y N rechaza."
+    ],
+    "test": {
+      "setup": "Grupo de misión habilitado por la cola, sin objeto de entrada. Acordad los participantes y evitad compartir objetos de otro grupo.",
+      "steps": [
+        "Comprobad que cada participante reúne los requisitos de la ficha. Iniciad por la vía normal.",
+        "Que un integrante que no sea líder use la caja y ambos comprueben qué se entregó.",
+        "Al cierre, comparad la situación de cada personaje y el resultado mostrado."
+      ],
+      "expect": "El grupo comparte el seguimiento y cada caja entrega su propio contenido una vez.",
+      "cleanup": "Abandonad la cola si aún no habéis empezado o terminad la actividad en curso. Recoged el equipo temporal y anotad las existencias que queden."
+    },
+    "issues": "El pase debe corresponder al puesto o misión. En ciertas actividades la lista de espera y el equipo que finalmente juega son distintos.",
+    "evidence": "20/11/2026, se observó en FiveM la entrada en la cola desde la tablet. El reparto completo no quedó comprobado en esa sesión."
+  },
+  {
+    "id": "mision-gun-smuggling",
+    "title": "Contrabando de armas en Cayo Perico",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Coordina encargos de carga que pasan por Cayo Perico, un taller, un aeródromo y un transporte.",
+    "who": "Uno de los contratos de la actividad. El mínimo de grupo varía con la etapa.",
+    "start": "Tablet con VPN → Misiones → Contrabando de armas. Consulta el contacto, el mínimo de grupo y la disponibilidad que muestra el juego.",
+    "steps": [
+      "Entrega el contrato al contacto de la cola y sigue el encargo hasta el NPC de Cayo.",
+      "Consulta el encargo en sus puestos, espera el aviso de operación lista y recoge cada caja de misión.",
+      "Forma el grupo que pida Transporte y lleva el cargamento hasta la entrega final."
+    ],
+    "controls": [
+      "Pulsa E en el contacto o punto marcado. Usa la tablet para consultar la misión y el mapa para seguir la ruta. Si recibes una invitación de banda, Y acepta y N rechaza."
+    ],
+    "test": {
+      "setup": "Uno de los contratos de la actividad. El mínimo de grupo varía con la etapa. Acordad los participantes y evitad compartir objetos de otro grupo.",
+      "steps": [
+        "Comprobad que cada participante reúne los requisitos de la ficha. Iniciad por la vía normal.",
+        "Comprueba con otra persona que una caja aún en espera o ajena no se entrega anticipadamente.",
+        "Al cierre, comparad la situación de cada personaje y el resultado mostrado."
+      ],
+      "expect": "Las cajas y el derecho a retirar corresponden al titular autorizado en cada etapa.",
+      "cleanup": "Abandonad la cola si aún no habéis empezado o terminad la actividad en curso. Recoged el equipo temporal y anotad las existencias que queden."
+    },
+    "issues": "El pase debe corresponder al puesto o misión. En ciertas actividades la lista de espera y el equipo que finalmente juega son distintos."
+  },
+  {
+    "id": "mision-almacen",
+    "title": "Robo al almacén",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Accede al escenario del almacén con una entrada virtual y busca su botín.",
+    "who": "Pase de almacén y grupo con los requisitos mostrados.",
+    "start": "Tablet con VPN → Misiones → Robo al almacén. Consulta el contacto, el mínimo de grupo y la disponibilidad que muestra el juego.",
+    "steps": [
+      "Habla con el contacto o entra en Misiones con la entrada en el inventario.",
+      "Tras la cola, acude con el grupo al almacén y usa los puntos de contenedores y caja fuerte de la escena.",
+      "Antes de que venza el plazo, sal del interior y comprueba el cierre."
+    ],
+    "controls": [
+      "Pulsa E en el contacto o punto marcado. Usa la tablet para consultar la misión y el mapa para seguir la ruta. Si recibes una invitación de banda, Y acepta y N rechaza."
+    ],
+    "test": {
+      "setup": "Pase de almacén y grupo con los requisitos mostrados. Acordad los participantes y evitad compartir objetos de otro grupo.",
+      "steps": [
+        "Comprobad que cada participante reúne los requisitos de la ficha. Iniciad por la vía normal.",
+        "Permaneced juntos durante la transición de interior y comparad la ubicación al salir.",
+        "Al cierre, comparad la situación de cada personaje y el resultado mostrado."
+      ],
+      "expect": "El grupo entra al mismo escenario y sus miembros recuperan el mundo normal al cierre.",
+      "cleanup": "Abandonad la cola si aún no habéis empezado o terminad la actividad en curso. Recoged el equipo temporal y anotad las existencias que queden."
+    },
+    "issues": "El pase debe corresponder al puesto o misión. En ciertas actividades la lista de espera y el equipo que finalmente juega son distintos."
+  },
+  {
+    "id": "mision-ocean-run",
+    "title": "Inyección en la red",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Transporta discos virtuales y completa la entrega del equipo en el barco de la misión.",
+    "who": "Pase de Inyección en la red, cuatro discos de misión y el NAS que pide la ficha.",
+    "start": "Tablet con VPN → Misiones → Inyección en la red. Consulta el contacto, el mínimo de grupo y la disponibilidad que muestra el juego.",
+    "steps": [
+      "Entra en la cola del contacto con tu grupo y acude al barco que marca la partida.",
+      "Usa en la escena los cuatro discos con el dispositivo de la misión y completa los retos en pantalla.",
+      "Comprueba el consumo del lote y sal del escenario cuando termine o expire el tiempo."
+    ],
+    "controls": [
+      "Pulsa E en el contacto o punto marcado. Usa la tablet para consultar la misión y el mapa para seguir la ruta. Si recibes una invitación de banda, Y acepta y N rechaza."
+    ],
+    "test": {
+      "setup": "Pase de Inyección en la red, cuatro discos de misión y el NAS que pide la ficha. Acordad los participantes y evitad compartir objetos de otro grupo.",
+      "steps": [
+        "Comprobad que cada participante reúne los requisitos de la ficha. Iniciad por la vía normal.",
+        "Contad los cuatro discos antes y después. Probad que otro grupo no pueda utilizar el mismo dispositivo.",
+        "Al cierre, comparad la situación de cada personaje y el resultado mostrado."
+      ],
+      "expect": "La entrega consume un solo lote en el dispositivo asignado y el grupo sale del escenario al terminar.",
+      "cleanup": "Abandonad la cola si aún no habéis empezado o terminad la actividad en curso. Recoged el equipo temporal y anotad las existencias que queden."
+    },
+    "issues": "El pase debe corresponder al puesto o misión. En ciertas actividades la lista de espera y el equipo que finalmente juega son distintos."
+  },
+  {
+    "id": "mision-control-puntos",
+    "title": "Control de puntos",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Compite por zonas de un mapa con dos bandos y un marcador compartido.",
+    "who": "Pase de Control de puntos y suficientes inscritos para formar ambos bandos.",
+    "start": "Tablet con VPN → Misiones → Control de puntos. Consulta el contacto, el mínimo de grupo y la disponibilidad que muestra el juego. En este modo los bandos se forman con los inscritos, independientemente de tu grupo del radial.",
+    "steps": [
+      "Consigue el pase por canje, acude al NPC o abre la ficha de Misiones e inscríbete.",
+      "Cuando se formen los dos equipos, abre la caja de tu bando y ocupa los objetivos que señala la interfaz.",
+      "Sigue los puntos activos y el tiempo de ventaja hasta la resolución del marcador."
+    ],
+    "controls": [
+      "Pulsa E en el contacto o punto marcado. Usa la tablet para consultar la misión y el mapa para seguir la ruta. Si recibes una invitación de banda, Y acepta y N rechaza."
+    ],
+    "test": {
+      "setup": "Pase de Control de puntos y suficientes inscritos para formar ambos bandos. Acordad los participantes y evitad compartir objetos de otro grupo.",
+      "steps": [
+        "Comprobad que cada participante reúne los requisitos de la ficha. Iniciad por la vía normal.",
+        "Desde bandos distintos, comparad el marcador y observad si el contador cambia al perder el control.",
+        "Al cierre, comparad la situación de cada personaje y el resultado mostrado."
+      ],
+      "expect": "Ambos ven la misma ventaja y cada bando puede abrir su propia caja inicial.",
+      "cleanup": "Abandonad la cola si aún no habéis empezado o terminad la actividad en curso. Recoged el equipo temporal y anotad las existencias que queden."
+    },
+    "issues": "El pase debe corresponder al puesto o misión. En ciertas actividades la lista de espera y el equipo que finalmente juega son distintos."
+  },
+  {
+    "id": "mision-outposts",
+    "title": "Outposts y puestos de distribución",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Gestiona un puesto de misión con tarjeta propia, personal y almacén.",
+    "who": "Titular del puesto y personas autorizadas. Para abrir la puerta se necesita la tarjeta de ese puesto.",
+    "start": "Tablet con VPN → Misiones → Outposts. Consulta el contacto, el mínimo de grupo y la disponibilidad que muestra el juego.",
+    "steps": [
+      "En la tablet de Misiones marca el puesto y ve al punto señalado. Obtén la tarjeta correspondiente mediante su recorrido de juego.",
+      "Acércate a la puerta exterior, usa la tarjeta y abre el panel del puesto para contratar o retirar personal de ensayo.",
+      "Revisa existencias, operaciones e ingresos del puesto y recoge solo lo que esté autorizado para tu personaje."
+    ],
+    "controls": [
+      "Pulsa E sobre la puerta y los puntos del puesto. Accede a la tablet para consultar la ruta y el panel de gestión."
+    ],
+    "test": {
+      "setup": "Titular del puesto y personas autorizadas. Para abrir la puerta se necesita la tarjeta de ese puesto. Acordad los participantes y evitad compartir objetos de otro grupo.",
+      "steps": [
+        "Comprobad que cada participante reúne los requisitos de la ficha. Iniciad por la vía normal.",
+        "Con dos jugadores, compara el acceso del titular con una tarjeta distinta. Comprueba el cierre automático de la puerta.",
+        "Al cierre, comparad la situación de cada personaje y el resultado mostrado."
+      ],
+      "expect": "La puerta distingue tarjetas y el contenido del puesto queda asociado a sus autorizados.",
+      "cleanup": "Abandonad la cola si aún no habéis empezado o terminad la actividad en curso. Recoged el equipo temporal y anotad las existencias que queden."
+    },
+    "issues": "El pase debe corresponder al puesto o misión. En ciertas actividades la lista de espera y el equipo que finalmente juega son distintos.",
+    "evidence": "23/11/2026, se observó en dos escondites el interior cargado, el suelo, la puerta y la opción de pasar la tarjeta. Falta comprobar la gestión completa."
+  },
+  {
+    "id": "encargo-esquina",
+    "title": "Ventas por encargo en Sandy Shores",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Habla con el contacto de la ruta y ve a la esquina que te asigna.",
+    "who": "Un vendedor con la mercancía envasada de la variante seleccionada. La ficha solicita agentes de servicio.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Esquina» y elige el producto de tu variante. Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Habla con el contacto de la ruta y ve a la esquina que te asigna.",
+      "Elige la variante de marihuana, metanfetamina, cocaína o analgésicos según lo que lleves. Espera al comprador de la misión y abre Vender.",
+      "Cierra los tratos de la ronda y revisa lo vendido y la liquidación."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Comparad las unidades antes y después de dos ventas y la reacción si se acaba el producto.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-ventanilla",
+    "title": "Robo de ventanilla",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Habla con el contacto y llega al área con vehículos de misión.",
+    "who": "De uno a cuatro participantes.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Robo de ventanilla». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Habla con el contacto y llega al área con vehículos de misión.",
+      "Selecciona el objetivo marcado y completa la interacción de ventanilla que ofrece el juego.",
+      "Cuando terminen los objetivos, sal del área que indica la tarjeta."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Comprobad el cambio de contador en dos objetivos distintos y la salida de la zona.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-callejero",
+    "title": "Robo callejero",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Ve al contacto y acepta la ubicación de los peatones generados para esta escena.",
+    "who": "Un participante.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Robo callejero». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Ve al contacto y acepta la ubicación de los peatones generados para esta escena.",
+      "Abre la acción de la misión sobre el NPC marcado y sigue las indicaciones del HUD.",
+      "Cuando se complete el objetivo, abandona el área de la escena."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Verificad que la acción corresponde al NPC marcado y que salir del área completa el seguimiento.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-desguace",
+    "title": "Desguace de un vehículo de misión",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Localiza el vehículo dentro de la zona de búsqueda y completa el acceso interactivo que ofrece la misión.",
+    "who": "De uno a cuatro participantes.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Desguace». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Localiza el vehículo dentro de la zona de búsqueda y completa el acceso interactivo que ofrece la misión.",
+      "Conduce al desguace señalado. Selecciona las piezas del vehículo de encargo y supera sus retos físicos.",
+      "Entrega al encargado las piezas que se hayan registrado en la tarjeta."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Que uno complete una pieza y otro compruebe que ya consta retirada.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-repartos",
+    "title": "Repartos de mercancía por encargo",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Habla con el contacto y acude al punto de recogida de la furgoneta de misión.",
+    "who": "De uno a cuatro participantes. Escoged uno de los tres contratos de reparto.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Reparto» y elige el producto de tu variante. Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Habla con el contacto y acude al punto de recogida de la furgoneta de misión.",
+      "Completa su interacción, carga las cajas y sigue las paradas del GPS. Cada comprador acepta el paquete de su ruta de marihuana, metanfetamina o cocaína.",
+      "Tras la última parada, aparca la furgoneta en el punto final."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Contrastad entregas y paradas pendientes; volver al mismo cliente no debe duplicar el paquete.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-contenedor",
+    "title": "Asalto a contenedor",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Obtén la ubicación que da el contacto y encuentra el contenedor señalado.",
+    "who": "Uno o dos participantes con la ganzúa virtual de misión.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Asalto a contenedor». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Obtén la ubicación que da el contacto y encuentra el contenedor señalado.",
+      "Activa la acción del portón y completa el minijuego de la pantalla. Recoge el contenido virtual con la opción Saquear.",
+      "Abandona el recinto siguiendo la tarjeta. El lugar puede variar según la partida."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Distinguid el contenedor asignado de un objeto cercano y comprobad la recogida.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-tarjetas",
+    "title": "Fraude con tarjetas",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Habla con el contacto y visita los puntos que aparecen en la tarjeta de misión.",
+    "who": "Un participante con lector y tarjeta en blanco del catálogo del juego.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Fraude con tarjetas». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Habla con el contacto y visita los puntos que aparecen en la tarjeta de misión.",
+      "Completa los puzles ficticios del cajero y la oficina siguiendo sus pantallas. Observa los cambios de fase en la tablet.",
+      "Activa la entrega final en el banco marcado y revisa el resultado."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Cancela uno de los puzles y vuelve a entrar. Comprueba en qué fase se quedó la tarea.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-documentos",
+    "title": "Falsificación de documentos",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Recoge el encargo y ve al punto de materiales. Usa Coger los materiales para registrar las láminas virtuales.",
+    "who": "Uno o dos participantes.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Falsificación de documentos». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Recoge el encargo y ve al punto de materiales. Usa Coger los materiales para registrar las láminas virtuales.",
+      "Entrégalas al NPC, completa el reto de pantalla y espera su aviso. Recoge el lote finalizado.",
+      "Visita los tres compradores en el orden de la misión y aléjate del último para cerrar la ronda."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Contad las entregas reconocidas al pasar por cada comprador.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-cajeros",
+    "title": "Ruta de cajeros",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Habla con el contacto y sigue el GPS al cajero de la misión.",
+    "who": "Uno o dos participantes con los objetos virtuales que pida el plan asignado.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Ruta de cajeros». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Habla con el contacto y sigue el GPS al cajero de la misión.",
+      "La variante puede pedir un reto de taladro, cuerda o tarjeta. Elige la acción contextual que muestra la fase y completa su minijuego.",
+      "Recoge el resultado virtual con la interacción indicada y comprueba el cierre."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Guarda el nombre de la variante en el registro y contrasta el estado antes y después del minijuego.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-conductor",
+    "title": "Conductor de fuga",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Tras hablar con el contacto, recoge el coche de misión y resuelve el reto interactivo de acceso.",
+    "who": "Uno o dos participantes.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Conductor de fuga». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Tras hablar con el contacto, recoge el coche de misión y resuelve el reto interactivo de acceso.",
+      "Conduce al punto de recogida y espera a que el pasajero ocupe su asiento. Sigue las instrucciones de la persecución simulada.",
+      "Llévalo al punto seguro y selecciona Dejar al pasajero."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Comprobad que la entrega solo está disponible con el pasajero de la misión a bordo.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-cripto",
+    "title": "Distribución de cripto",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Localiza la furgoneta de distribución y completa su interacción de acceso.",
+    "who": "Uno o dos participantes, con la ganzúa virtual que pide la ficha.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Distribución de cripto». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Localiza la furgoneta de distribución y completa su interacción de acceso.",
+      "Recorre los cuatro nodos que marca el juego. Desde el vehículo, abre en el radial el rompecabezas de cada parada. En pareja, el pasajero mantiene la señal.",
+      "Devuelve la furgoneta y revisa el bono de la ruta."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Comparad el contador de nodos antes y después de cada rompecabezas, también como pasajero.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-carga-puerto",
+    "title": "Contrabando de armas por carretera",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Habla con tu contacto y el del muelle. Recoge el camión y conduce la plataforma a la zona marcada.",
+    "who": "Uno o dos participantes con la ganzúa virtual del contrato de transporte.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Contrabando de armas». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Habla con tu contacto y el del muelle. Recoge el camión y conduce la plataforma a la zona marcada.",
+      "Usa las interacciones de contenedores y de la carretilla. Carga las cajas virtuales en la plataforma según el contador.",
+      "Entrega y descarga el envío. Devuelve el camión al contacto."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Comprobad que descargar una caja actualiza el contador y que devolver el camión cierra el trabajo.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-lancha",
+    "title": "Contrabando en el puerto",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Reúnete con el contacto en el puerto deportivo y activa la lancha de misión.",
+    "who": "Uno o dos participantes con el objeto requerido por la ficha.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Contrabando en el puerto». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Reúnete con el contacto en el puerto deportivo y activa la lancha de misión.",
+      "Llega al buque de suministro y completa los objetivos de esa escena. Activa la caja que marca el seguimiento y recoge el envío.",
+      "Vuelve al punto de entrega de la costa y ofrece la carga."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Comprobad la transición al barco y el reconocimiento del envío en el punto de costa.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-buceo",
+    "title": "Buceo de botín",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Habla con el contacto del muelle y lleva la lancha al punto de inmersión de la misión.",
+    "who": "De uno a cuatro participantes con equipo de buceo.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Buceo de botín». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Habla con el contacto del muelle y lleva la lancha al punto de inmersión de la misión.",
+      "Busca las piezas de restos que ofrece el juego y usa Recoger hasta alcanzar el mínimo que marca la tarjeta.",
+      "Vuelve al contacto y elige Cerrar el trato."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Comprueba el contador tras recoger varias piezas y qué pasa al intentar cerrar antes del mínimo.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-helicoptero",
+    "title": "Helicóptero de carga",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Localiza el Cargobob asignado y supera su interacción de acceso.",
+    "who": "Uno o dos participantes con el objeto virtual de acceso a la aeronave.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Helicóptero de carga». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Localiza el Cargobob asignado y supera su interacción de acceso.",
+      "Busca el coche de misión y úsalo como carga en el gancho del helicóptero del juego.",
+      "Transporta y deposita el coche en la zona señalada hasta que cambie el objetivo."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Que el acompañante observe cómo queda el coche al aterrizar y contraste el cierre.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-caja-aerea",
+    "title": "Lanzamiento de armas",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Recoge la ubicación del contacto y espera en el área a que aparezca la caja de la misión.",
+    "who": "De uno a cuatro participantes.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Lanzamiento de armas». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Recoge la ubicación del contacto y espera en el área a que aparezca la caja de la misión.",
+      "Ve al lugar de caída. Abre el reto del objeto y asegura el envío según la tarjeta.",
+      "Abandona el área y entrega el paquete en la casa segura."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Comprueba que la entrega se habilita después de la caída y la recogida registrada.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-gruppe",
+    "title": "Atraco a Gruppe Sechs",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Habla con el informante de misión. El GPS indica la fase del furgón generado.",
+    "who": "De uno a cuatro participantes con el objeto de misión indicado por la tablet.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Atraco a Gruppe Sechs». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Habla con el informante de misión. El GPS indica la fase del furgón generado.",
+      "Resuelve los objetivos de escena y el minijuego del vehículo. Usa Coger las sacas cuando lo habilite el seguimiento.",
+      "Sal de la zona con el objeto de encargo y comprueba el cierre."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Compara la aparición de Coger las sacas antes y después de finalizar el reto previo.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-tren",
+    "title": "Atraco al tren de mercancías",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Llega al punto del tren que te indica el contacto y completa la escena de misión.",
+    "who": "De uno a cuatro participantes con la amoladora del catálogo del juego.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Atraco al tren». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Llega al punto del tren que te indica el contacto y completa la escena de misión.",
+      "Selecciona los contenedores marcados y recoge el oro que reconozca el contador del encargo.",
+      "Entrega el oro al comprador señalado en el recorrido."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Comprueba que los contenedores de este contrato y su comprador corresponden al mismo encargo.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-presa",
+    "title": "Sabotaje a la presa",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Recoge el encargo y llega al escenario de la presa que ha marcado tu partida.",
+    "who": "De uno a cuatro participantes con los objetos virtuales de la lista del encargo.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Sabotaje a la presa». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Recoge el encargo y llega al escenario de la presa que ha marcado tu partida.",
+      "Completa los objetivos del HUD y los tres rompecabezas de interacción. Espera el cambio de fase anunciado por el juego.",
+      "Sigue la marca de extracción para finalizar el recorrido."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Compara el contador de los tres objetivos y el momento en que aparece la salida.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-secuestro",
+    "title": "Contrato de secuestro en furgoneta",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Tras hablar con el contacto, localiza al NPC generado en el área de misión.",
+    "who": "Uno o dos participantes.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Contrato de secuestro». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Tras hablar con el contacto, localiza al NPC generado en el área de misión.",
+      "Sigue sus acciones contextuales hasta que quede registrada la entrada en la furgoneta del encargo.",
+      "Conduce a la entrega señalada y usa Entregar para completar la escena."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Compara el estado de la ficha antes y después de la entrada del personaje en el vehículo.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-casa-segura",
+    "title": "Defensa de la casa segura",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Reúnete con el contacto y llega a la casa segura antes de terminar el aviso inicial.",
+    "who": "De uno a cuatro participantes.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Defensa de la casa segura». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Reúnete con el contacto y llega a la casa segura antes de terminar el aviso inicial.",
+      "Sigue el contador de oleadas de la escena y permanece en el objetivo hasta la última.",
+      "Al habilitarse, usa Asegurar el alijo y revisa el resultado."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Comprueba que la opción del alijo solo aparece en la etapa final.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-laboratorio",
+    "title": "Redada a un laboratorio",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Ve al acceso marcado. Completa la fase de PNJ de la misión dentro del escenario.",
+    "who": "De uno a cuatro participantes.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Redada a un laboratorio». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Ve al acceso marcado. Completa la fase de PNJ de la misión dentro del escenario.",
+      "Usa los cuatro puestos de interacción que se habilitan por turno. El panel registra cada fase del lote virtual.",
+      "Recoge el objeto de producción, sal del área y entrégalo al comprador de la tarjeta."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Que otro jugador observe si el contador de fases coincide al recoger el lote.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-licor",
+    "title": "Contrabando de licor",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Habla con el contacto, recoge la camioneta y llévala a la zona que marca la misión.",
+    "who": "De uno a cuatro participantes con el alambique y lote de misión del mercado.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Contrabando de licor». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Habla con el contacto, recoge la camioneta y llévala a la zona que marca la misión.",
+      "Coloca el aparato en el punto de juego y completa las interacciones de los puestos hasta que acabe el temporizador.",
+      "Registra las cajas, súbelas a la camioneta y usa Entregar el licor en el destino."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Compara el número de cajas antes y después de la entrega.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-imprenta",
+    "title": "Dinero falsificado",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Sigue al contacto hasta la ubicación del taller y entra en su escenario.",
+    "who": "De uno a cuatro participantes.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Dinero falsificado». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Sigue al contacto hasta la ubicación del taller y entra en su escenario.",
+      "Recorre las estaciones de impresión, corte y empaquetado con las acciones del objetivo de juego.",
+      "Recoge el lote virtual, sal del taller y revisa el cierre de la variante entregada."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Comprueba que la interfaz recorre cada estación por orden y que se puede salir del taller.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-boxeo",
+    "title": "Boxeo clandestino",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Habla con el contacto y entra en el ring que indique tu encargo.",
+    "who": "Un jugador contra oponentes de la máquina.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Boxeo clandestino». Lee los requisitos e inicia el contrato.",
+    "steps": [
+      "Habla con el contacto y entra en el ring que indique tu encargo.",
+      "Disputa las cinco rondas de juego en orden y observa qué rival y contador se muestran tras cada resultado.",
+      "Completa la última ronda o abandona la actividad. Consulta el estado final en el seguimiento."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Contrasta los avisos de cambio de ronda con el rival presente en el ring.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-telefono",
+    "title": "Contrato del teléfono de Vinewood",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Acércate al teléfono público junto al Vinewood Bowl, pulsa E y contesta, o elige este contrato desde la tablet.",
+    "who": "De uno a cuatro participantes. Un agente de policía de servicio no puede aceptarlo.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Contrato del teléfono». Lee los requisitos e inicia el contrato. También puedes contestar en el teléfono público junto al Vinewood Bowl.",
+    "steps": [
+      "Acércate al teléfono público junto al Vinewood Bowl, pulsa E y contesta, o elige este contrato desde la tablet.",
+      "Sigue la marca del NPC de la variante que te asigne la partida y completa la escena de ficción que guía el HUD.",
+      "Revisa el estado final y el resultado del encargo en el seguimiento."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Comprueba primero la entrada por teléfono y, en otra sesión, la alternativa de la tablet.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "encargo-jefe",
+    "title": "Encargos del jefe de Mirror Park",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "crimesystem"
+    ],
+    "intro": "Encargo de la tablet con seguimiento de objetivos y resultado en el móvil. Habla con el jefe de Mirror Park y selecciona Pedir un encargo al jefe. También se ofrece en la tablet.",
+    "who": "De uno a cuatro participantes.",
+    "start": "En la tablet de la darknet, activa la VPN y abre Encargos. Busca «Encargos del jefe». Lee los requisitos e inicia el contrato. También puedes pedirlo en persona en Mirror Park.",
+    "steps": [
+      "Habla con el jefe de Mirror Park y selecciona Pedir un encargo al jefe. También se ofrece en la tablet.",
+      "Consulta la variante asignada. Puede ser una recuperación de vehículo, mercancía, camión, caja, incendio, papeles o un objetivo de NPC. Recorre los puntos que cambian en el HUD.",
+      "Vuelve al destino o contacto final de esa variante y revisa el resultado."
+    ],
+    "controls": [
+      "Pulsa E sobre el NPC u objeto que anuncie la fase. Ctrl → Trabajo en curso abre la guía, el GPS y la opción de abandonar."
+    ],
+    "test": {
+      "setup": "Tablet con VPN y una sesión de prueba con los participantes y objetos indicados arriba. Comprueba en la ficha los requisitos activos antes de aceptar.",
+      "steps": [
+        "Anota la variante exacta y contrasta la última entrega con el texto de la tarjeta.",
+        "Verifica el resultado desde Encargos en el móvil y si ha desaparecido la tarea activa al terminar."
+      ],
+      "expect": "Cada fase completada cambia el seguimiento una vez. Al cerrar, el resultado coincide con el objetivo final y el reparto previsto por la ficha.",
+      "cleanup": "Completa la entrega o confirma Dejar el trabajo en el radial si se cancela la prueba. Retira el equipo de ensayo y anota los consumos."
+    },
+    "issues": "Las variantes pueden cambiar lugar y secuencia. Sigue la tarjeta de esa sesión; si se acaba el tiempo o se pierde un objeto imprescindible, el encargo puede fallar."
+  },
+  {
+    "id": "banda-calle",
+    "title": "Interacciones de banda con otros personajes",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "rp_gangs"
+    ],
+    "intro": "Invita miembros, propone un registro o interpreta una escena pactada con bridas virtuales.",
+    "who": "Dos personajes presentes. El miembro que propone necesita el permiso de su rango y el objeto para la acción elegida.",
+    "start": "Acércate al otro personaje, pulsa E y revisa las acciones que habilita tu rango.",
+    "steps": [
+      "Para un registro de personaje, envía la solicitud. El otro jugador puede aceptar, rechazar o cerrar el cuadro.",
+      "Invitar a la banda y proponer ser vendedor del grupo requieren permiso de gestión. El invitado recibe su propia decisión.",
+      "En una escena pactada con brida virtual, las acciones sobre el personaje cambian a Llevar, Soltar y Cortar la brida según el estado."
+    ],
+    "controls": [
+      "Pulsa E sobre el personaje correcto. El destinatario selecciona su respuesta en el diálogo."
+    ],
+    "test": {
+      "setup": "Dos participantes de acuerdo, miembro con permiso y, para esa parte de la prueba, una brida del juego.",
+      "steps": [
+        "Probad primero el rechazo y luego una solicitud aceptada. Verificad qué acciones ve cada persona.",
+        "En la escena pactada, comprobad que al liberarse vuelve el control al personaje."
+      ],
+      "expect": "La solicitud cerrada cuenta como rechazada. Las opciones de acompañamiento aparecen únicamente en el estado adecuado.",
+      "cleanup": "Libera al participante y cerrad las solicitudes de ensayo. Revierte cualquier alta de prueba desde la gestión de la banda."
+    },
+    "issues": "El rol de banda o su rango pueden ocultar acciones. Un cacheo cerrado o caducado requiere una solicitud nueva."
+  },
+  {
+    "id": "trap-mejora",
+    "title": "Mejoras del Trap Phone y comercio de banda",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "rp_gangs"
+    ],
+    "intro": "Cambia de terminal sin perder su número y administra vendedores vinculados a la banda.",
+    "who": "Titular del aparato con los requisitos de Aparato o un chip de mejora aceptado. Para gestionar vendedores hace falta permiso de la banda.",
+    "start": "Abre Aparato en el Trap Phone y mira el siguiente modelo, precio y requisitos.",
+    "steps": [
+      "Pulsa Pedir la mejora y espera la llamada. Acepta para marcar el encuentro con el proveedor.",
+      "Habla con él en el lugar indicado y selecciona Intercambiar terminal. Comprueba el número y tus mensajes al usar el aparato nuevo.",
+      "La gestión de Camellos permite consultar las ventas de los vendedores asociados y la parte de tesorería. La propuesta a otro personaje se hace en persona."
+    ],
+    "controls": [
+      "Pulsa E sobre el proveedor o la persona. Las acciones del teléfono se eligen en su propia pantalla."
+    ],
+    "test": {
+      "setup": "Un dueño con progreso o chip suficiente, dinero de prueba y un compañero para el circuito de banda si está habilitado.",
+      "steps": [
+        "Cancela una petición y comprueba el saldo. Acepta otra y compara número, inventario y precio antes y después.",
+        "En una escena de banda pactada, compara el reparto de una sola venta con la cuota mostrada."
+      ],
+      "expect": "Se cobra al canjear y el terminal conserva su número. El reparto de banda corresponde al vendedor vinculado y a la tesorería.",
+      "cleanup": "Cancela las citas pendientes y retira la asociación temporal si la creaste. La mejora confirmada permanece en el aparato."
+    },
+    "issues": "Solo se mejora al siguiente modelo. Sin dinero o sin hueco se puede resolver el problema antes de que caduque la cita."
+  },
+  {
+    "id": "trap-incautado",
+    "title": "Teléfono incautado y operación de rol",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "rp_gangs"
+    ],
+    "intro": "Comprueba el estado de un Trap Phone confiscado usando las interacciones policiales previstas en la ficción.",
+    "who": "Agente de servicio con modelo compatible y objeto autorizado para la prueba. Para una operación compartida, otro personaje elegible y de acuerdo.",
+    "start": "Con un aparato de ensayo en el inventario, intenta usarlo como agente de servicio.",
+    "steps": [
+      "Comprueba el estado bloqueado. Con el accesorio virtual y un Dark Phone o superior, completa los retos de pantalla del juego.",
+      "Revisa los mensajes de prueba que habilita temporalmente el aparato. Usa solo un teléfono preparado con mensajes ficticios.",
+      "Cuando se haya acordado una operación de rol, la oferta de Contactos permite a un vendedor elegible aceptarla, rechazarla o contraofertar. Comprueba el resultado en ambos lados."
+    ],
+    "controls": [
+      "Usa el teléfono en el inventario y responde a las pantallas del aparato. Las citas de entrega usan E en el contexto indicado."
+    ],
+    "test": {
+      "setup": "Un agente de servicio, un terminal de ensayo con mensajes ficticios y, para la segunda parte, vendedor elegible. El propietario o Laurodrix preparan cualquier objeto reservado.",
+      "steps": [
+        "Compara la respuesta de un Burner con la de un modelo admisible. Comprueba que otra persona no toma una sesión ya ocupada.",
+        "Para el tramo compartido, contrasta oferta rechazada, cierre de cita y pantallas de cada rol."
+      ],
+      "expect": "Un terminal compatible solo muestra la vista temporal autorizada. El estado final coincide con la opción elegida en la oferta.",
+      "cleanup": "Cierra la sesión, devuelve el aparato de ensayo y termina o cancela la cita pactada."
+    },
+    "issues": "Un Burner, estar fuera de servicio o una sesión ya ocupada impiden usar este circuito."
+  },
+  {
+    "id": "suministros-banda",
+    "title": "Avisos de suministro del Trap Phone",
+    "group": "Actividades clandestinas",
+    "resources": [
+      "rp_gangs"
+    ],
+    "intro": "Permite a una banda seguir un evento de suministro cuando la organización de la partida lo habilita. La configuración de partida lo trae desactivado.",
+    "who": "Miembros de banda con un Trap Phone de nivel suficiente. Un evento debe estar activo para que haya algo que seguir.",
+    "start": "En una prueba coordinada, abre Suministros cuando aparezca el aviso en el teléfono.",
+    "steps": [
+      "Comprueba el área inicial en el mapa o el punto según el modelo del terminal.",
+      "Cuando el evento anuncie la llegada, ve al punto y consulta Recoger el suministro.",
+      "Comprueba el resultado en el inventario de ensayo y la puntuación que corresponda a la banda."
+    ],
+    "controls": [
+      "Pulsa E junto al suministro tras su llegada. Consulta el mapa y las notificaciones del Trap Phone."
+    ],
+    "test": {
+      "setup": "Solo el propietario o Laurodrix coordinan la habilitación administrativa si procede. Dos miembros con aparatos de la categoría requerida verifican la parte jugable.",
+      "steps": [
+        "Comparad qué muestra cada nivel antes de la llegada y después. Probad una recogida válida y una repetida.",
+        "Registrad la recompensa individual y el respeto de la banda por ese mismo evento."
+      ],
+      "expect": "El aviso, el alcance del mapa y la recogida corresponden al evento activo. La repetición no duplica el mismo premio individual.",
+      "cleanup": "Recoge el material de prueba y deja anotada la recompensa. Quien preparó el evento restaura su estado previo."
+    },
+    "issues": "Con suministros desactivados no habrá avisos espontáneos. Alcanzar el nivel del teléfono por sí solo no inicia un evento."
+  }
+]

@@ -1,0 +1,1378 @@
+[
+  {
+    "id": "turno-agencia",
+    "title": "Fichar, vestirse y recoger dotación",
+    "group": "Servicios públicos",
+    "resources": [
+      "rp_jobs",
+      "policesystem",
+      "rp_weapons_lapd",
+      "rp_weapons_pack"
+    ],
+    "intro": "El turno habilita las herramientas del cuerpo y limita el material que puedes sacar.",
+    "who": "Personal con un empleo de gobierno asignado. Los rangos y las divisiones determinan qué servicios aparecen.",
+    "start": "Entra en la sede de tu organismo. En Mission Row busca el punto «Fichar».",
+    "steps": [
+      "Si perteneces a varios organismos, consulta Organizaciones en el menú del jugador y termina cualquier turno anterior.",
+      "Ficha en tu sede. En el vestuario elige un uniforme de tu agencia y de tu modelo de personaje.",
+      "Ve a la armería o al material sanitario y recoge lo necesario. En LSPD, la estación de personalización muestra la dotación y los accesorios compatibles con el ejemplar seleccionado.",
+      "Revisa los objetos en el inventario, devuelve el material que corresponda y termina el turno para recuperar la apariencia civil."
+    ],
+    "controls": [
+      "Pulsa E al ver el aviso de cada estación.",
+      "Pulsa F12 para consultar la organización y F2 para revisar el inventario."
+    ],
+    "test": {
+      "setup": "Un miembro del cuerpo y un civil. Si falta el rol de prueba, el propietario o Laurodrix preparan dos personajes adecuados.",
+      "steps": [
+        "Compara la estación antes y después de fichar.",
+        "Recoge una radio y solicita más material hasta recibir el aviso del límite.",
+        "Termina turno y comprueba la ropa civil y la pérdida de acceso."
+      ],
+      "expect": "El civil no obtiene dotación. El agente ve su rango, la opción de acabar el turno y el límite de material.",
+      "cleanup": "Deja la taquilla y las existencias como estaban, devuelve los préstamos y termina el turno."
+    },
+    "issues": "Si la acción no aparece, comprueba la sede, el organismo del turno y tu rango. Tener el empleo asignado y fichar son pasos distintos.",
+    "evidence": "En la revisión de juego del 20/11/2026 se verificaron el fichaje en Mission Row, la armería, el límite de dotación, el vestuario y las taquillas. La prueba no acredita cada modelo de arma."
+  },
+  {
+    "id": "flota-organismos",
+    "title": "Recoger llaves y sacar la flota de servicio",
+    "group": "Servicios públicos",
+    "resources": [
+      "rp_garage",
+      "rp_jobs",
+      "vehiclesystem",
+      "carpack",
+      "rp_vehicles_lsfd",
+      "rp_vehicles_safr"
+    ],
+    "intro": "Las patrullas, las ambulancias, las autobombas y las embarcaciones se recogen desde la sede con su llave de turno.",
+    "who": "Miembros de servicio. Los mandos con rango habilitado pueden gestionar la flota de su organización.",
+    "start": "Busca «Llaves y flota» en tu sede y el garaje de la clase del vehículo.",
+    "steps": [
+      "En el armario selecciona el vehículo por modelo y matrícula. Recoge la llave y comprueba que la llevas.",
+      "Ve al garaje de coches, muelle o helipuerto correspondiente y solicita la salida del vehículo.",
+      "Aparca al terminar y guárdalo. Los mandos pueden comprar desde el catálogo del armario con la caja de la organización o cambiar la matrícula de un vehículo guardado."
+    ],
+    "controls": [
+      "Pulsa E ante el armario o la entrada del garaje. Usa el radial Ctrl izquierdo para las acciones propias de vehículo."
+    ],
+    "test": {
+      "setup": "Un agente en turno, un compañero y una unidad de prueba ya guardada. Para probar compras, acordar presupuesto con la dirección antes de empezar.",
+      "steps": [
+        "Intenta sacar el coche sin llevar su llave. Recógela, sácalo y compara modelo y matrícula entre dos personas.",
+        "Guárdalo y comprueba que reaparece una vez en la lista."
+      ],
+      "expect": "El vehículo pertenece al organismo, sale con la llave correcta y conserva la matrícula. Los botones de gestión corresponden al rango.",
+      "cleanup": "Guarda la unidad en su base y concluye el turno. Registra cualquier gasto acordado."
+    },
+    "issues": "Si el armario está vacío, revisa la organización del turno, el tipo de plaza y la disponibilidad de su flota.",
+    "evidence": "El 24/11/2026 quedaron probados en FiveM el armario «Llaves y flota» y los garajes de gobierno. Falta repetir con cada clase de vehículo."
+  },
+  {
+    "id": "comunicaciones-servicio",
+    "title": "Radio RX-9 y megafonía",
+    "group": "Servicios públicos",
+    "resources": [
+      "govsystem"
+    ],
+    "intro": "Comunica por voz con tu canal, con la facción o con central. La megafonía permite hablar a los personajes cercanos.",
+    "who": "Personal de servicio con la radio en el inventario. La transmisión de central y la llamada de facción necesitan los permisos respectivos.",
+    "start": "Recoge una radio, ficha y abre el aparato.",
+    "steps": [
+      "Enciende la RX-9, elige zona y canal y comprueba el volumen.",
+      "Usa el pulsador de tu canal, suéltalo al terminar y espera la contestación. Los canales rápidos y las asignaciones se ajustan en la radio.",
+      "Con permiso, usa Facción o Central. La megafonía depende del vehículo de emergencias o del equipo admitido.",
+      "Guarda el aparato para recuperar el control del personaje."
+    ],
+    "controls": [
+      "Pulsa F9 para abrir o guardar la radio. Mantén Bloq Mayús para tu canal, M para central, K para facción y Y para megafonía. Son asignaciones de FiveM.",
+      "También se pueden mantener los pulsadores de la pantalla."
+    ],
+    "test": {
+      "setup": "Dos jugadores del mismo organismo de servicio con radio y micrófono. Añade un civil de escucha para megafonía.",
+      "steps": [
+        "Hablad en el mismo canal. Cambiad uno de canal y repetid.",
+        "Probad Facción con un rango autorizado y otro sin permiso. Apagad la radio y repetid la escucha."
+      ],
+      "expect": "La voz llega al destino elegido mientras se mantiene el pulsador. La interfaz indica si una función está bloqueada.",
+      "cleanup": "Soltad los pulsadores, restituid canal y volumen, apagad la radio y terminad turno."
+    },
+    "issues": "Si F9 se abre sin canales, revisa el turno. Sin la radio en la mochila aparecerá el aviso de que te falta el objeto.",
+    "evidence": "En la revisión del 20/11/2026 se verificaron la apertura con objeto, el rechazo sin radio y el estado encendido al reconectar. Falta audio de extremo a extremo con dos jugadores."
+  },
+  {
+    "id": "centralita",
+    "title": "Centralita, avisos y unidades",
+    "group": "Servicios públicos",
+    "resources": [
+      "govsystem",
+      "rp_mdt",
+      "policesystem"
+    ],
+    "intro": "El parte de central reúne la llamada, la posición y las unidades que la atienden. Las llamadas de civiles, las emergencias y los avisos de testigos pueden alimentar la cola.",
+    "who": "Agentes o sanitarios de servicio, según el destino del aviso. Un jugador civil puede participar llamando desde Servicios del móvil.",
+    "start": "Desde el turno abre el mini-dispatch. Para una prueba civil, acuerda de antemano a qué servicio llamarás.",
+    "steps": [
+      "Lee la tarjeta y marca «Asignarme». Consulta el mapa y la referencia GPS.",
+      "Al llegar indica «En escena». Si otra unidad se ocupa, usa «Soltar». En el MDT puedes consultar las unidades y su estado.",
+      "Al finalizar marca «Cerrar» y confirma con quien originó la llamada que la atención terminó."
+    ],
+    "controls": [
+      "Pulsa U para mostrar u ocultar el mini-dispatch. Pulsa O para usar el ratón y sus botones, y O o Esc para salir del cursor. U y O son reasignables."
+    ],
+    "test": {
+      "setup": "Un civil y un agente o sanitario fichado en la agencia destinataria. Usad una llamada identificada como simulacro.",
+      "steps": [
+        "El civil realiza la llamada desde el móvil.",
+        "La unidad se asigna el aviso, cambia de estado y lo cierra.",
+        "Una segunda unidad comprueba el estado antes y después del cierre."
+      ],
+      "expect": "El aviso presenta el destino correcto. Los estados y el cierre coinciden en ambas pantallas.",
+      "cleanup": "Cierra el aviso, quita el punto GPS de prueba y da de baja la unidad creada para el simulacro."
+    },
+    "issues": "Una llamada dirigida a LSFD no se atiende desde una patrulla policial. Comprueba el tipo de aviso y la organización de servicio."
+  },
+  {
+    "id": "calle-policia",
+    "title": "Interacción policial en la calle",
+    "group": "Servicios públicos",
+    "resources": [
+      "policesystem"
+    ],
+    "intro": "Gestiona una actuación de rol sobre otra persona, desde identificarla hasta finalizar una custodia o ayudarla a entrar en un vehículo.",
+    "who": "Agente de servicio y un segundo personaje. Ciertas opciones requieren material, una capacidad o que la otra persona ya esté esposada.",
+    "start": "Con los dos personajes cerca, orienta la vista hacia la persona que participa.",
+    "steps": [
+      "Abre las acciones sobre la persona, elige la intervención acordada y comprueba su identidad dentro del rol.",
+      "Para probar custodia, usa los grilletes del inventario y comprueba las opciones nuevas de escoltar o situar al detenido en el vehículo.",
+      "Al acabar, saca al participante del vehículo, finaliza la escolta y retira la sujeción antes de cerrar la escena."
+    ],
+    "controls": [
+      "Pulsa E al aparecer el aviso de la persona. Pulsa Ctrl izquierdo para las acciones propias de policía."
+    ],
+    "test": {
+      "setup": "Un agente con grilletes, una patrulla y un voluntario. Usa personajes de prueba para cualquier consecuencia persistente.",
+      "steps": [
+        "Compara las opciones fuera y dentro de servicio.",
+        "Con el voluntario inmóvil, inicia y termina la secuencia de custodia y confirma desde las dos pantallas."
+      ],
+      "expect": "Solo se actúa sobre el personaje apuntado. Las opciones siguen su estado y el voluntario recupera el control al finalizar.",
+      "cleanup": "Retira los grilletes, termina la escolta, guarda la patrulla y comprueba que el civil puede caminar."
+    },
+    "issues": "Si no aparece la acción, revisa la distancia, las manos ocupadas, el material y el permiso del agente."
+  },
+  {
+    "id": "trafico-patrulla",
+    "title": "Patrulla, radar, ALPR y cámaras",
+    "group": "Servicios públicos",
+    "resources": [
+      "policesystem",
+      "govsystem",
+      "rp_mdt"
+    ],
+    "intro": "El coche patrulla identifica matrículas del juego y enlaza las lecturas con vehículos o avisos del MDT. Las cámaras de servicio se consultan según la agencia.",
+    "who": "Personal autorizado de servicio, con un vehículo compatible y el equipo que corresponda.",
+    "start": "Desde la base saca una patrulla y sitúa un segundo coche de prueba delante o detrás.",
+    "steps": [
+      "Activa el ALPR y observa cómo se actualizan las dos lecturas. Fija una de ellas antes de buscar la matrícula en el MDT.",
+      "Prueba los avisos de luces y los tonos con el coche detenido. En el MDT consulta las cámaras habilitadas de tu organismo, incluidas las corporales o de vehículo si están disponibles.",
+      "En un helicóptero admitido la cámara se maneja desde un asiento delantero. Cierra el visor antes de abandonar el asiento."
+    ],
+    "controls": [
+      "Pulsa 8 del teclado numérico para ALPR y 4 o 5 para fijar delante o detrás. Pulsa Q para luces y coma para tono. Son reasignables.",
+      "En el helicóptero, pulsa E delante para la cámara. Usa la rueda para acercar la imagen."
+    ],
+    "test": {
+      "setup": "Un agente con vehículo de servicio, MDT y un voluntario con coche de prueba. Para cámara aérea añade aeronave habilitada.",
+      "steps": [
+        "Lee y fija la matrícula del voluntario, cambia su posición y consulta el registro del vehículo en el MDT.",
+        "Alterna las luces y compara la vista de ambos. Abre y cierra una cámara con el permiso adecuado."
+      ],
+      "expect": "La lectura fijada se mantiene, el registro corresponde al coche y al cerrar cámaras vuelve la vista normal.",
+      "cleanup": "Libera la lectura, apaga los avisos, cierra las cámaras y devuelve los vehículos."
+    },
+    "issues": "El teclado numérico es distinto de la fila de números. Revisa la asignación de FiveM si tu teclado carece de bloque numérico."
+  },
+  {
+    "id": "criminalistica",
+    "title": "Bolsas de pruebas y laboratorio forense",
+    "group": "Servicios públicos",
+    "resources": [
+      "policesystem",
+      "rp_mdt"
+    ],
+    "intro": "Vincula indicios virtuales de una escena con un expediente que pueda consultar otro agente.",
+    "who": "Personal de servicio con bolsas vacías, material de recogida y acceso al almacén y al laboratorio.",
+    "start": "En una escena ficticia de prueba ya preparada, localiza una muestra con la linterna o la cámara de dotación.",
+    "steps": [
+      "Cuando aparezca la opción del indicio, recógelo. Revisa en el inventario el tipo de bolsa y su procedencia.",
+      "En el almacén de pruebas de la sede elige «Registrar bolsas». Lleva una muestra registrada al laboratorio y selecciona las bolsas que quieres analizar juntas.",
+      "Lee el informe forense generado. Vincula su código al informe de prueba del MDT y comprueba que el resultado corresponde a la muestra."
+    ],
+    "controls": [
+      "Pulsa E sobre el indicio, el almacén o el laboratorio. Pulsa F2 para consultar la bolsa. Pulsa F6 para el MDT."
+    ],
+    "test": {
+      "setup": "Un agente, bolsas vacías y una muestra ya existente en la escena del simulacro. Si debe crearse una escena especial, la prepara el propietario o Laurodrix.",
+      "steps": [
+        "Intenta analizar la bolsa antes de registrarla. Regístrala y repite.",
+        "Relaciona el informe con un expediente de prueba y pídele a otro agente autorizado que lo consulte."
+      ],
+      "expect": "Cada muestra conserva su procedencia. El informe enlaza con la bolsa registrada y con el expediente indicado.",
+      "cleanup": "Devuelve el equipo, deposita las muestras y cierra el expediente con una nota de simulacro."
+    },
+    "issues": "Comprueba que llevas una bolsa libre, el útil indicado para esa muestra y que está registrada antes de ir al laboratorio."
+  },
+  {
+    "id": "alcohol-y-test",
+    "title": "Alcoholímetro y test de drogas",
+    "group": "Servicios públicos",
+    "resources": [
+      "policesystem"
+    ],
+    "intro": "Representa en la escena el resultado de un control del estado del personaje y permite conservar una lectura válida.",
+    "who": "Un agente en turno con el aparato o el kit y otro personaje que acepte participar en la escena.",
+    "start": "Acércate al voluntario y elige «Prueba de alcoholemia» o «Test de drogas» en sus acciones.",
+    "steps": [
+      "En la alcoholemia, espera a que el aparato muestre «SOPLE». El participante responde al aviso hasta completar la medición.",
+      "Lee la pantalla. Si la medición termina bien, conserva el resultado si forma parte del caso. En el test de drogas se muestra una tira y se consume un kit.",
+      "Cancela el control si uno de los dos necesita abandonar la escena."
+    ],
+    "controls": [
+      "Pulsa E para abrir la interacción. El participante mantiene E durante «Sople». El agente puede pulsar X para cancelar la espera."
+    ],
+    "test": {
+      "setup": "Dos jugadores, un agente en turno, el alcoholímetro y un kit de prueba. Un personaje sin consumos sirve de referencia.",
+      "steps": [
+        "Haz una medición completa. Repite con el voluntario alejándose durante la espera.",
+        "Realiza el test de drogas y compara el inventario del agente antes y después."
+      ],
+      "expect": "El aparato distingue el resultado de una medición fallida. No se conserva como lectura válida un intento interrumpido.",
+      "cleanup": "Guarda el aparato, cierra la interfaz y anota el material de prueba consumido."
+    },
+    "issues": "Si el participante pulsa E brevemente, la prueba de soplado puede quedar incompleta. Espera al aviso específico."
+  },
+  {
+    "id": "mdt-agencias",
+    "title": "MDT de policía, emergencias y justicia",
+    "group": "Servicios públicos",
+    "resources": [
+      "rp_mdt",
+      "rp_jobs"
+    ],
+    "intro": "Es el escritorio profesional para consultar fichas, crear informes y coordinar unidades. Cada organismo tiene sus propios programas.",
+    "who": "Personal fichado con acceso al MDT. A pie hace falta la tablet correspondiente. En vehículos habilitados se usa el equipo de a bordo.",
+    "start": "Ficha en el organismo y abre el MDT. Comprueba el emblema o las siglas de tu organización.",
+    "steps": [
+      "Desbloquea la sesión. En policía busca una ficha ficticia en Ciudadanos o Vehículos, abre su detalle y revisa licencias, vehículos y antecedentes según tu permiso.",
+      "En LSFD entra en Pacientes para la historia clínica. El escritorio sanitario incluye camas, farmacia, seguros, facturación, cobertura y Fire Marshal.",
+      "En justicia consulta los programas de órdenes, citaciones y prisión. Para comunicarse dentro de la organización usa mensajes, mapa y unidades.",
+      "Cierra la sesión al cambiar de puesto o salir de servicio."
+    ],
+    "controls": [
+      "Pulsa F6 para abrir el MDT, asignación de FiveM. Usa el ratón en las aplicaciones."
+    ],
+    "test": {
+      "setup": "Un agente y un sanitario de servicio con equipo, cada uno en su agencia. Prepara una ficha ficticia y, si participa, un personaje de justicia.",
+      "steps": [
+        "Abre las dos sesiones. Busca el mismo personaje y compara qué información se muestra.",
+        "Quita la tablet al probador a pie y vuelve a intentar. Termina el turno y repite."
+      ],
+      "expect": "El agente ve las fichas policiales y el sanitario la información clínica correspondiente. Sin turno o aparato aparece el aviso adecuado.",
+      "cleanup": "Cierra los dos escritorios y devuelve las tablets. Conserva solo expedientes ficticios identificados como simulacro."
+    },
+    "issues": "Si F6 ejecuta otra acción, revisa las asignaciones de FiveM. El punto de acceso y la agencia del turno determinan el escritorio.",
+    "evidence": "El 23/11/2026 se comprobaron en FiveM los escritorios de LSPD, LSFD, USMS y SASPS. Esa prueba cubre la selección por agencia."
+  },
+  {
+    "id": "expediente-ingreso",
+    "title": "Del expediente de arresto al ingreso",
+    "group": "Servicios públicos",
+    "resources": [
+      "rp_mdt",
+      "policesystem",
+      "rp_prision"
+    ],
+    "intro": "Una ficha pendiente reúne delitos, pruebas y condena propuesta. El ingreso ejecutado en el mundo aplica las consecuencias al personaje de la ficha.",
+    "who": "Policía de servicio con capacidad de arresto e ingreso y un segundo personaje de prueba.",
+    "start": "Abre la ficha del ciudadano en el MDT e inicia «Nuevo arresto».",
+    "steps": [
+      "Añade los cargos que correspondan a la escena, una nota y las pruebas disponibles. Revisa meses y multa antes de guardar.",
+      "Comprueba que queda pendiente de ingreso. Vuelve al mundo y abre las acciones sobre ese detenido, esposado, junto al punto de ingreso.",
+      "Selecciona «Encarcelar · expediente», revisa tiempo, centro y peligrosidad y confirma. Comprueba el movimiento bancario y el marcador de condena con el detenido."
+    ],
+    "controls": [
+      "Pulsa F6 para el MDT. Pulsa E sobre el detenido para la confirmación en el mundo."
+    ],
+    "test": {
+      "setup": "Un agente autorizado y un voluntario con personaje de pruebas, saldo y pertenencias anotados. Acordad con el propietario o Laurodrix la restitución de multa y custodia antes de confirmar.",
+      "steps": [
+        "Guardad primero la ficha y comprobad que aún no ha habido ingreso ni cargo.",
+        "Completad una sola vez la confirmación con el participante correcto y verificad el resumen en ambas pantallas."
+      ],
+      "expect": "Se cobra una vez al ejecutar el ingreso. Si la operación no se completa, el expediente y el saldo deben permitir identificar qué ha ocurrido.",
+      "cleanup": "Finaliza por el cauce autorizado la custodia ficticia, recupera pertenencias y comprueba el saldo acordado."
+    },
+    "issues": "Es imprescindible seleccionar el detenido vinculado al expediente. Una multa puede dejar saldo negativo, por eso la prueba requiere un personaje preparado.",
+    "evidence": "El 23/11/2026 se verificó en solitario la ficha y su estado pendiente. El ingreso físico sobre otro jugador y las pruebas enlazadas quedaron pendientes."
+  },
+  {
+    "id": "prision-vida",
+    "title": "Cumplir condena, trabajar y recibir visitas",
+    "group": "Servicios públicos",
+    "resources": [
+      "rp_prision"
+    ],
+    "intro": "County Jail y Bolingbroke tienen comedor, economato, trabajos y actividades de patio. La guía de prisión marca sus puntos en el mapa.",
+    "who": "Personajes ingresados en su centro. Los visitantes hablan en recepción y los agentes gestionan el acceso.",
+    "start": "Tras el ingreso mira el tiempo de condena en el HUD. En el radial abre «Prisión» y consulta la guía.",
+    "steps": [
+      "Recoge una bandeja en el comedor. En el quiosco pide trabajo y ve al puesto asignado de limpieza, cocina, lavandería, taller o aula.",
+      "Completa la tarea, mira el peculio y la redención y acude al economato. El examen del aula y las actividades de patio afectan al comportamiento o al respeto.",
+      "En recepción, un visitante puede solicitar ver a un recluso conectado. Un agente organiza la visita.",
+      "Al salir, recoge los efectos requisados. Si faltaba espacio para devolverlos, libera hueco y pasa por ventanilla."
+    ],
+    "controls": [
+      "Pulsa Ctrl izquierdo para la guía de prisión. Pulsa E en el quiosco, puesto, economato o ventanilla."
+    ],
+    "test": {
+      "setup": "Un recluso con personaje de prueba y una visita. Para disponer de un ingreso acordado, coordina previamente con el propietario o Laurodrix.",
+      "steps": [
+        "Compara tiempo y peculio antes y después de una tarea. Intenta comprar antes de ganar créditos y repite después.",
+        "Solicita la visita y comprueba la devolución de efectos al salir."
+      ],
+      "expect": "La tarea se paga en créditos del centro, la redención aparece en el marcador y el visitante no puede abrir las celdas.",
+      "cleanup": "Cierra la visita, termina la custodia de prueba y coteja inventarios con el estado inicial."
+    },
+    "issues": "El trabajo solo cuenta en el puesto asignado. El aislamiento restringe actividades y el peculio se usa dentro del centro.",
+    "evidence": "En la revisión de juego del 20/11/2026 se comprobaron ingreso en County, comedor, economato, una limpieza pagada y devolución de efectos al salir."
+  },
+  {
+    "id": "prision-control",
+    "title": "Guardia penitenciaria, traslados y condicional",
+    "group": "Servicios públicos",
+    "resources": [
+      "rp_prision",
+      "rp_mdt",
+      "policesystem"
+    ],
+    "intro": "Permite controlar módulos, escoltar traslados y tramitar la libertad condicional dentro del rol.",
+    "who": "Agentes fichados con las capacidades correspondientes, recluso y, para condicional, un juez del DOJ con permiso.",
+    "start": "En la sala de control del centro consulta la ocupación. En el quiosco de internos se presentan solicitudes.",
+    "steps": [
+      "Abre la ficha del interno para revisar centro, conducta, partes y condena. El panel del centro permite controlar los módulos autorizados.",
+      "Para trasladar a un interno, abre la escolta con el detenido en el estado requerido y reingrésalo en la recepción del destino. La brigada exterior tiene su propia opción.",
+      "Si cumple las condiciones, el interno solicita la condicional. El juez resuelve desde MDT → Prisión, establece condiciones y comunica las presentaciones.",
+      "En libertad, el personaje acude a ventanilla cuando corresponda y conserva la tobillera si fue impuesta."
+    ],
+    "controls": [
+      "Pulsa E sobre la persona, el panel o el quiosco. Pulsa F6 para la resolución del MDT."
+    ],
+    "test": {
+      "setup": "Un agente, un recluso elegible y un juez, con expedientes ficticios. El propietario o Laurodrix pueden preparar roles si faltan.",
+      "steps": [
+        "Prueba primero la consulta de una solicitud no elegible.",
+        "Con el preso preparado, envía solicitud, tramita una condición y presenta al personaje en ventanilla.",
+        "Comprueba el estado desde el MDT de justicia."
+      ],
+      "expect": "La solicitud refleja el expediente y la conducta. La presentación queda asociada al personaje correcto y el cambio de centro solo se produce al reingresar.",
+      "cleanup": "Deja las puertas como estaban, cierra escolta y termina la condicional de prueba con el responsable autorizado."
+    },
+    "issues": "Un parte pendiente, el aislamiento o una condena insuficiente pueden impedir la solicitud. Una visita no otorga acceso a zonas restringidas.",
+    "evidence": "En la revisión del 20/11/2026 se verificaron el recuento y la apertura y cierre de un módulo de Bolingbroke. Traslado y condicional requieren su propia prueba."
+  },
+  {
+    "id": "fuga-bolingbroke",
+    "title": "Escena de fuga de Bolingbroke",
+    "group": "Servicios públicos",
+    "resources": [
+      "rp_prison_escape",
+      "rp_prision",
+      "policesystem"
+    ],
+    "intro": "El minijuego de la celda abre una ruta de fuga ficticia y genera un aviso para los agentes del juego.",
+    "who": "Un recluso en el bloque habilitado de Bolingbroke y un agente de servicio observando los avisos.",
+    "start": "En la celda, busca el aviso «Sentarse en el inodoro».",
+    "steps": [
+      "Selecciona la acción. En el selector del minijuego, completa una pieza y cancela para comprobar que la escena devuelve el control.",
+      "Reanuda la partida. Al completar las piezas, usa la indicación de entrada y recorre el túnel de la instancia hasta la salida.",
+      "El agente comprueba el aviso 10-98 y el recluso su nuevo estado en pantalla."
+    ],
+    "controls": [
+      "Pulsa E para abrir la interacción. En el minijuego mantén clic izquierdo sobre la pieza seleccionada, pulsa X para cancelar y E cuando aparezca la indicación de continuar."
+    ],
+    "test": {
+      "setup": "Un recluso de prueba en Bolingbroke y un agente. Usa una sesión acordada para dejar después resuelta la custodia.",
+      "steps": [
+        "Comprueba que el agente no recibe la opción del recluso.",
+        "Cancela y reanuda una vez. Termina la ruta y compara el aviso con el resultado del preso."
+      ],
+      "expect": "La opción pertenece al recluso, el progreso del minijuego se conserva al volver y central recibe el aviso al consumarse la fuga.",
+      "cleanup": "El agente cierra el aviso. El propietario o Laurodrix coordinan la normalización del expediente ficticio y las pertenencias pendientes."
+    },
+    "issues": "La celda habilitada corresponde a Bolingbroke. Otra ubicación penitenciaria tiene sus propias actividades."
+  },
+  {
+    "id": "urgencias-paciente",
+    "title": "Heridas, llamada a EMS y mostrador",
+    "group": "Servicios públicos",
+    "resources": [
+      "rp_ambulancejob",
+      "govsystem",
+      "rp_ambulance_voice"
+    ],
+    "intro": "El personaje herido puede consultar sus lesiones, pedir asistencia y llegar a una cama del hospital. La asistencia automática cubre las llamadas cuando no hay sanitarios disponibles.",
+    "who": "Cualquier jugador. Para comprobar la asistencia humana hace falta otro jugador de LSFD en turno.",
+    "start": "Consulta las heridas en tu inventario. Si ya puedes caminar, acude al mostrador de Kivo o Sandy Shores.",
+    "steps": [
+      "Usa una venda o botiquín si tu personaje los lleva y el juego permite autocuidado.",
+      "En la pantalla de herido o caído mantén la tecla de llamada. Espera al sanitario o a la ambulancia NPC y observa el traslado hasta el hospital.",
+      "En el mostrador puedes recibir atención o número de cola según el personal disponible. Con el control recuperado, levántate de la cama cuando aparezca el aviso.",
+      "La reaparición de emergencia tiene un coste y puede vaciar el inventario salvo las llaves protegidas. Comprueba sus consecuencias antes de elegirla."
+    ],
+    "controls": [
+      "Pulsa F2 para lesiones y objetos. En la pantalla de caída, mantén G para llamar a EMS o E para la reaparición cuando esté habilitada. Pulsa E en los puntos de atención."
+    ],
+    "test": {
+      "setup": "Un personaje de prueba con inventario prescindible. Para la primera ronda confirma que no hay sanitarios de servicio. Para la segunda, ficha a un voluntario de LSFD.",
+      "steps": [
+        "Desde un estado de herida preparado, llama una sola vez y registra quién responde.",
+        "Comprueba la cama, el alta y el cargo. Repite con sanitario y compara el destino del aviso."
+      ],
+      "expect": "La asistencia elegida aparece en el estado del paciente, la llamada no se duplica y se recupera el control después de levantarse.",
+      "cleanup": "Cierra el aviso, deja la cama libre y confirma con el paciente su estado e inventario."
+    },
+    "issues": "Una pulsación breve puede no registrar la llamada. Con personal de servicio en el hospital, la recepción puede entregar un turno de cola.",
+    "evidence": "En la revisión del 20/11/2026 se comprobaron la pantalla de herido, G mantenida, la respuesta de ambulancia NPC y la llegada a una cama de Kivo. La intervención de otro jugador quedó pendiente."
+  },
+  {
+    "id": "urgencias-sanitario",
+    "title": "Atención, camilla y traslado en ambulancia",
+    "group": "Servicios públicos",
+    "resources": [
+      "rp_ambulancejob",
+      "rp_ambulance_voice",
+      "govsystem",
+      "rp_vehicles_lsfd",
+      "rp_vehicles_safr"
+    ],
+    "intro": "El sanitario atiende al personaje o NPC, registra la exploración del juego y lo traslada si su caso necesita hospital.",
+    "who": "LSFD fichado, con material sanitario, camilla y ambulancia compatible. Puede participar un paciente voluntario o un NPC de misión.",
+    "start": "Recoge material en el hospital y la unidad en «Llaves y flota». Para pacientes NPC, activa «Llamadas NPC» en el radial EMS.",
+    "steps": [
+      "Asigna la llamada desde central y localiza al paciente. Usa las acciones «Explorar», «Tomar el pulso» y «Comprobar la respiración». El paciente jugador puede responder las preguntas en pantalla.",
+      "Sigue las indicaciones del sistema de lesiones y usa el material solicitado. Abre Camilla en el radial y sácala de la ambulancia.",
+      "Sobre el paciente, elige «Subir a la camilla». Empuja la camilla hasta la ambulancia y guárdala. Si el caso lo requiere, usa «Cargar y entrar al box».",
+      "Lleva al paciente al hospital, completa la atención y comprueba su alta y el cierre de la llamada."
+    ],
+    "controls": [
+      "Pulsa Ctrl izquierdo → EMS para camilla y llamadas NPC. Pulsa E sobre el paciente o la ambulancia. Retroceso sale del box. Las teclas 1, 2 y 3 responden las preguntas que muestra el juego."
+    ],
+    "test": {
+      "setup": "Un sanitario y un voluntario con personaje de prueba, o una llamada NPC activada. Asegura que la camilla está disponible y el hospital tiene cama.",
+      "steps": [
+        "Atiende primero un NPC y verifica las opciones de la escena. Repite con un voluntario y compara sus mensajes con los tuyos.",
+        "Comprueba que el material se consume al completar la acción y que ambos ven el traslado."
+      ],
+      "expect": "El estado del paciente cambia, la camilla se replica y al terminar quedan libres el paciente, el vehículo y el puesto.",
+      "cleanup": "Guarda la camilla y la ambulancia, cierra el aviso, desactiva llamadas NPC y devuelve material de servicio."
+    },
+    "issues": "Si no se permite levantar al paciente, revisa las heridas pendientes y el puesto que exige el juego. La asistencia de dos jugadores necesita comprobarse con ambas pantallas."
+  },
+  {
+    "id": "hospital-equipos",
+    "title": "Equipos del hospital e historia clínica",
+    "group": "Servicios públicos",
+    "resources": [
+      "rp_ambulancejob",
+      "rp_mdt"
+    ],
+    "intro": "El hospital reúne rayos X, ecografía FLOW, quirófanos, farmacia, donación y transfusión. Los informes del paciente se consultan desde el escritorio sanitario.",
+    "who": "Un paciente y un sanitario autorizado. Algunas estaciones especializadas necesitan rango 4 o superior.",
+    "start": "En Kivo o Sandy Shores localiza la estación necesaria para la lesión propuesta por el juego.",
+    "steps": [
+      "Comprueba la cola y la cama desde el mostrador. Mueve al paciente al puesto habilitado, por ejemplo «Poner en la mesa de rayos X».",
+      "Selecciona la exploración o procedimiento en su interfaz. Sigue sus indicaciones, registra el resultado y revisa la historia del personaje en Pacientes.",
+      "Usa farmacia o material sanitario para reponer los objetos solicitados. Al cerrar el episodio comprueba también cobertura, ocupación de cama y documento médico cuando proceda."
+    ],
+    "controls": [
+      "Pulsa E sobre el paciente o el puesto. Pulsa F6 para el escritorio clínico y Ctrl izquierdo → EMS para la cola."
+    ],
+    "test": {
+      "setup": "Dos jugadores, un sanitario con el rango necesario, camilla, material y un paciente preparado. Para una prueba de donación, utiliza al voluntario y el puesto de donación.",
+      "steps": [
+        "Intenta abrir la estación fuera de turno y después de fichar.",
+        "Lleva al paciente al equipo, termina el minijuego indicado y consulta el historial en el MDT.",
+        "Comprueba que la ficha policial del otro rol no expone historia clínica."
+      ],
+      "expect": "El puesto responde al paciente que ocupa su mesa y el resultado aparece ante el personal sanitario autorizado.",
+      "cleanup": "Libera la mesa, la camilla y la cama, cierra el episodio ficticio y devuelve la dotación."
+    },
+    "issues": "Un puesto ocupado, una lesión incompatible o un rango insuficiente pueden bloquear la opción. Los procedimientos y consumos son mecánicas del videojuego."
+  },
+  {
+    "id": "bomberos-agua",
+    "title": "Autobomba, hidrantes y extinción",
+    "group": "Servicios públicos",
+    "resources": [
+      "govsystem",
+      "fireutility",
+      "rp_vehicles_safr"
+    ],
+    "intro": "Las autobombas del juego tienen depósito, mangueras y panel de bomba. En un ejercicio puedes observar cómo disminuye el foco y cuánto suministro queda.",
+    "who": "Personal LSFD fichado, con autobomba equipada.",
+    "start": "Acude al punto de entrenamiento de bomberos con tu unidad. Identifica el camión y un hidrante del escenario.",
+    "steps": [
+      "Retira la manguera o la lanza de espuma y consulta el panel de bomba del camión.",
+      "En el menú del camión toma la línea de suministro y, con el objeto seleccionado, usa la opción del hidrante. El panel del juego refleja el suministro.",
+      "Apunta al foco del ejercicio y mantén el gatillo del juego. Comprueba el nivel del depósito y el estado del foco al terminar.",
+      "Recoge la manguera, desconecta el suministro desde el camión y devuelve el material."
+    ],
+    "controls": [
+      "Pulsa E en camión o hidrante. Mantén clic izquierdo para aplicar el chorro en el juego. Pulsa U para dejar la lanza y X para cancelar una línea en curso."
+    ],
+    "test": {
+      "setup": "Un bombero fichado, autobomba y foco de entrenamiento disponible. Un segundo jugador observa la escena desde fuera.",
+      "steps": [
+        "En el entrenamiento comprueba los niveles en el panel antes de conectar y durante el uso.",
+        "Pide al segundo jugador que observe el chorro y la extinción. Devuelve cada pieza desde el mismo vehículo."
+      ],
+      "expect": "El foco reacciona al chorro, el panel refleja el suministro y los jugadores ven el material desplegado y después recogido.",
+      "cleanup": "Termina el ejercicio, retira todas las líneas y objetos de entrenamiento, guarda la autobomba y cierra únicamente el aviso del simulacro."
+    },
+    "issues": "Si no hay opción de manguera, comprueba que la unidad dispone de módulo, que estás fichado y que hay una toma disponible."
+  },
+  {
+    "id": "bomberos-rescate",
+    "title": "Rescate de vehículo, escalera y derrames",
+    "group": "Servicios públicos",
+    "resources": [
+      "govsystem",
+      "rp_ambulancejob",
+      "rp_vehicles_safr"
+    ],
+    "intro": "El equipo de bomberos ofrece acciones de rescate en una escena de accidente del juego y enlaza con la camilla de EMS.",
+    "who": "Personal LSFD de servicio, con material retirado del camión. Para extricación hace falta un vehículo virtual accidentado o con ocupante caído.",
+    "start": "En la autobomba abre el material de bomberos. Utiliza un escenario de entrenamiento y un vehículo destinado a esa prueba.",
+    "steps": [
+      "Equipa la herramienta desde el inventario. Sobre el vehículo accidentado, elige la acción contextual que corresponda a la escena.",
+      "Con el coche accesible usa «Sacar al herido» y continúa el traslado con el equipo de EMS.",
+      "Para probar la escalera, usa el objeto, coloca la vista previa y elige subir, bajar y recoger. El kit para derrames también se usa desde inventario sobre el escenario del juego."
+    ],
+    "controls": [
+      "Pulsa E sobre el vehículo o escalera. En el colocador de escalera, Intro confirma y Esc cancela."
+    ],
+    "test": {
+      "setup": "Un bombero, un paciente voluntario o NPC de misión, vehículo de prueba, camilla y herramientas del camión.",
+      "steps": [
+        "Compara la disponibilidad de opciones en un coche intacto y en la escena preparada.",
+        "Completa el traslado y verifica la escalera primero cancelando la vista previa y luego colocándola."
+      ],
+      "expect": "La acción se aplica al vehículo apuntado y el paciente pasa a la camilla. La escalera se puede subir y volver a recoger.",
+      "cleanup": "Recoge la escalera, guarda los útiles, libera al paciente y retira el vehículo del simulacro por el flujo de garaje."
+    },
+    "issues": "Para que aparezca la acción específica, el personaje debe tener equipada la herramienta que pide el menú."
+  },
+  {
+    "id": "rescate-cuerdas",
+    "title": "Rescate con cuerdas y cámara de escena",
+    "group": "Servicios públicos",
+    "resources": [
+      "bk_mdx_linerescue",
+      "bk_mdx_linecam",
+      "govsystem"
+    ],
+    "intro": "Un equipo de LSFD monta una escena de rescate virtual con objetos compartidos. LineCam muestra planos del ejercicio en la pantalla de quien filma.",
+    "who": "Personal LSFD de servicio. Un participante opera el equipo, otro puede observar con el ítem de cámara.",
+    "start": "En una autobomba compatible abre «Material de bomberos» → «Rescate con cuerdas».",
+    "steps": [
+      "Retira piezas, cuerda, camilla y cámara para el ejercicio. En el inventario usa el objeto deseado y coloca su representación en el punto de entrenamiento.",
+      "Maneja la escena mediante sus opciones contextuales. En el radial EMS se encuentran la bolsa y las voces o silbatos.",
+      "El cámara usa LineCam desde el inventario cerca de la escena. El encuadre oculta su propio HUD mientras observa el rescate. Usa la cámara otra vez para salir.",
+      "Desmonta los objetos desde sus menús y devuélvelos al camión. Para guardar un vídeo hay que grabar la pantalla con el capturador del jugador."
+    ],
+    "controls": [
+      "En modo de colocación pulsa E para colocar. En la maniobra de juego mantén E si aparece bajar o izar. X detiene o desengancha. Pulsa F cuando aparezca el aviso para el herido.",
+      "Pulsa Ctrl izquierdo → EMS → Rescate con cuerdas para bolsa, voces y silbato."
+    ],
+    "test": {
+      "setup": "Dos miembros LSFD, autobomba habilitada y equipo en stock. El propietario o Laurodrix preparan una demostración especial si se necesita.",
+      "steps": [
+        "Un jugador coloca una pieza y el segundo comprueba posición y visibilidad.",
+        "Enciende la cámara cerca del ejercicio, detén la toma y verifica que el operador continúa viendo su propio HUD.",
+        "Desmonta y cuenta los objetos recuperados."
+      ],
+      "expect": "La pieza sale del inventario al montarla. El HUD y el control vuelven al cerrar la cámara. Ambos ven cómo desaparece el montaje al recogerlo.",
+      "cleanup": "Detén LineCam, desengancha a todos, recoge las piezas y devuelve el material a la misma unidad."
+    },
+    "issues": "Si la bolsa está llena, un objeto recuperado puede acabar en el suelo. La cámara necesita una escena próxima."
+  },
+  {
+    "id": "reportes-staff",
+    "title": "Pedir ayuda y seguir un reporte",
+    "group": "Servicios públicos",
+    "resources": [
+      "adminsystem"
+    ],
+    "intro": "El reporte del juego abre una conversación con las únicas dos personas con permisos de staff, el propietario y Laurodrix. La plantilla de Discord también está disponible para cualquier jugador.",
+    "who": "Cualquier jugador puede abrir su propio reporte. El propietario y Laurodrix atienden la cola de staff cuando están de servicio.",
+    "start": "Pulsa J durante la partida para llegar a «Mis reportes». Para un fallo técnico, copia la plantilla de errores de esta guía.",
+    "steps": [
+      "Elige categoría y describe el incidente con pasos concretos. Para un bug incluye el enlace al vídeo oculto, su minuto y segundo y la hora con zona horaria.",
+      "Consulta «Mis reportes» para leer respuestas y continuar el mismo caso. Aporta información nueva en la conversación.",
+      "El propietario o Laurodrix atienden el caso desde el panel, responden y añaden una resolución al cerrarlo. El jugador comprueba el cierre desde su conversación."
+    ],
+    "controls": [
+      "Pulsa J para reportes. El propietario y Laurodrix pueden pulsar F10 para el panel. Son asignaciones de FiveM."
+    ],
+    "test": {
+      "setup": "Un jugador y el propietario o Laurodrix en servicio. Usad una incidencia ficticia, con un vídeo preparado sin datos privados.",
+      "steps": [
+        "El jugador abre un solo caso y añade el enlace y la marca de tiempo.",
+        "El responsable responde, registra una nota interna y cierra con una resolución.",
+        "El jugador vuelve a «Mis reportes» y comprueba la respuesta y la resolución."
+      ],
+      "expect": "El jugador ve su conversación y la respuesta pública del caso. Las notas internas quedan reservadas al staff y abrir un segundo caso simultáneo recibe un aviso.",
+      "cleanup": "Identifica el caso como simulacro, ciérralo con resolución y comprueba que ya no aparece en la cola pendiente."
+    },
+    "issues": "Si nadie está de servicio, el caso queda en cola. Para un fallo, comprueba en incógnito que cualquier persona con el enlace al vídeo puede verlo sin iniciar sesión."
+  },
+  {
+    "id": "staff-servicio",
+    "title": "Turno y herramientas de staff",
+    "group": "Servicios públicos",
+    "resources": [
+      "adminsystem"
+    ],
+    "intro": "El panel permite al propietario y a Laurodrix atender reportes, consultar herramientas autorizadas y coordinar un simulacro.",
+    "who": "Solo el propietario y Laurodrix tienen permisos de staff. Cualquier jugador puede participar como voluntario o informar de un error.",
+    "start": "El responsable abre el panel y entra de servicio. El voluntario mantiene su rol ordinario de juego.",
+    "steps": [
+      "Revisa la cola, asigna el incidente y acuerda con el participante qué se va a probar.",
+      "Abre la pestaña necesaria, por ejemplo Reportes, Vehículos, Custodia o Anuncios. Para una comprobación visual, consulta el panel y cierra sin modificar datos.",
+      "Registra el resultado observable, comprueba el estado del jugador voluntario y termina el turno de staff."
+    ],
+    "controls": [
+      "El responsable pulsa F10 para el panel de staff. Un participante usa J para seguir su reporte."
+    ],
+    "test": {
+      "setup": "El propietario o Laurodrix y, si hace falta, un segundo jugador que participa voluntariamente con personaje de pruebas.",
+      "steps": [
+        "Primero intenta abrir una herramienta que exige servicio fuera de turno.",
+        "Entra de servicio, consulta Reportes y revisa que el participante no tenga acceso a las herramientas de staff.",
+        "Sal del turno y comprueba el aviso al jugador."
+      ],
+      "expect": "Los controles dependen del servicio y del permiso. El voluntario conserva sus acciones normales de jugador.",
+      "cleanup": "Cierra los avisos y expedientes de la prueba, revierte cualquier estado temporal del voluntario y termina el turno de staff."
+    },
+    "issues": "Las funciones del cuerpo policial y de LSFD son permisos de rol de juego. Por sí solas no dan acceso al panel de staff.",
+    "evidence": "El 23/11/2026 se comprobaron el panel, la entrada y salida de servicio y la apertura de varias pestañas sin intervenir sobre jugadores."
+  },
+  {
+    "id": "vehiculo-inicial",
+    "title": "Elegir el primer vehículo",
+    "group": "Vehículos y talleres",
+    "resources": [
+      "vehiclesystem",
+      "rp_garage"
+    ],
+    "intro": "El personaje nuevo recibe una oferta individual de vehículo para empezar a moverse por Los Santos.",
+    "who": "Personajes nuevos que tengan disponible la elección inicial.",
+    "start": "Termina tu apariencia y la primera aparición. Espera al selector de vehículo.",
+    "steps": [
+      "Examina los modelos que muestra la vista previa y elige uno cuando estés seguro.",
+      "Confirma y sigue la ruta al aparcamiento Pillbox. En el garaje comprueba que la lista contiene el vehículo elegido.",
+      "Recoge la llave entregada o pendiente y saca el vehículo. Guárdalo al terminar."
+    ],
+    "controls": [
+      "Usa el ratón en el selector. Pulsa E en el garaje o abre Ctrl izquierdo → Garaje cuando el contexto lo permita."
+    ],
+    "test": {
+      "setup": "Un personaje nuevo de prueba. Acuerda el modelo antes de confirmar porque la elección se concede una vez.",
+      "steps": [
+        "Cambia de modelo en la vista previa. Si interrumpes la sesión antes de confirmar, vuelve a entrar con ese personaje y comprueba la oferta.",
+        "Confirma una única elección y consulta garaje y llave."
+      ],
+      "expect": "Solo se presenta un vehículo en la vista previa y solo un vehículo se incorpora al patrimonio tras confirmar.",
+      "cleanup": "Guarda el coche en Pillbox. La elección queda en ese personaje de pruebas."
+    },
+    "issues": "Si el personaje ya eligió, la oferta no vuelve a salir. Con la mochila llena comprueba la recogida de llaves pendientes."
+  },
+  {
+    "id": "concesionarios-alquiler",
+    "title": "Comprar o alquilar coches y barcos",
+    "group": "Vehículos y talleres",
+    "resources": [
+      "vehiclesystem",
+      "rp_garage"
+    ],
+    "intro": "Permite comparar modelos del catálogo, elegir un vehículo permanente o disponer de un alquiler con fecha de vencimiento.",
+    "who": "Cualquier personaje con saldo suficiente para la modalidad elegida.",
+    "start": "Habla con el vendedor de PDM o con el empleado de alquiler de Vespucci para coches y del puerto para barcos. Los puntos sin vendedor se abren en su zona.",
+    "steps": [
+      "En el concesionario elige «Ver el catálogo», cambia color y modelo y prueba la conducción cuando aparezca la opción.",
+      "Revisa importe, medio de pago y destino del coche antes de confirmar. Comprueba el vehículo y la llave después del pago.",
+      "Para alquiler elige «Alquilar», selecciona modelo y duración entre uno y siete días y comprueba la vigencia. El derecho a usar el vehículo termina al vencer."
+    ],
+    "controls": [
+      "Pulsa E al ver «Hablar» o la zona del catálogo. Selecciona con ratón; Esc cierra la vista previa."
+    ],
+    "test": {
+      "setup": "Un personaje de pruebas con fondos acordados, espacio en el inventario y plaza libre. Un segundo jugador puede observar la entrega.",
+      "steps": [
+        "Compara dos modelos y cierra sin pagar. Entra de nuevo y completa una sola operación autorizada.",
+        "Compara saldo, vehículo, modelo y llave. Para alquiler revisa también la duración."
+      ],
+      "expect": "La cancelación de la vista no cobra. El pago confirmado da un único vehículo y el alquiler conserva el plazo elegido.",
+      "cleanup": "Guarda la unidad en el garaje y registra el gasto. Deja los vehículos alquilados sin pertenencias personales antes del vencimiento."
+    },
+    "issues": "Si rechaza el pago comprueba el bolsillo elegido. Si solo falta la llave, usa «Recoger llaves pendientes» en el concesionario."
+  },
+  {
+    "id": "mandos-coche",
+    "title": "Llaves, mando, maletero y cinturón",
+    "group": "Vehículos y talleres",
+    "resources": [
+      "vehiclesystem",
+      "mst_seatbelt",
+      "rp_garage"
+    ],
+    "intro": "Controla el cierre y el motor de tu vehículo. El mando físico permite localizarlo cerca y el cinturón cambia las opciones de salida y el indicador del HUD.",
+    "who": "Portador de la llave válida para el cierre y el arranque. El cinturón está disponible en los asientos de modelos compatibles.",
+    "start": "Acércate al coche con la llave en la mochila. También puedes usar la llave desde inventario para abrir su mando.",
+    "steps": [
+      "Desde fuera usa la acción de cierre sobre ese vehículo o abre su mando y pulsa abrir, cerrar o localizar. Comprueba que coinciden matrícula y modelo.",
+      "Al volante abre Vehículo en el radial y acciona el motor. En ese menú también aparecen puertas, asientos, luces y ventanillas según el modelo.",
+      "Elige «Abrochar cinturón», comprueba el icono y usa «Desabrochar cinturón» antes de bajar. Para abrir el almacén del maletero necesitas la llave válida y estar junto al coche."
+    ],
+    "controls": [
+      "Pulsa E sobre el coche cuando aparezca su acción. Pulsa Ctrl izquierdo → Vehículo para motor y cinturón. Pulsa F2 y usa la llave para el mando; Esc lo cierra."
+    ],
+    "test": {
+      "setup": "Un coche propio con llave y un voluntario sin copia. Coloca un objeto de prueba pequeño en el maletero.",
+      "steps": [
+        "Abre y cierra con el titular. Comprueba con el voluntario que no puede arrancar ni abrir el almacén.",
+        "El titular se abrocha y vuelve a desabrocharse. Prueba localizar y aléjate con el mando abierto."
+      ],
+      "expect": "La cerradura responde a la copia portada, el mando muestra la distancia y el HUD sigue el estado del cinturón.",
+      "cleanup": "Saca el objeto, guarda el coche y lleva la llave contigo. Si la dejas dentro, el titular o delegado necesita otra copia válida."
+    },
+    "issues": "En bicicletas y otros modelos pueden faltar acciones. Un botón de mando atenuado indica distancia, vehículo guardado o llave que ha perdido su validez."
+  },
+  {
+    "id": "garajes-depositos",
+    "title": "Garajes, aparcamiento y depósitos",
+    "group": "Vehículos y talleres",
+    "resources": [
+      "rp_garage",
+      "vehiclesystem"
+    ],
+    "intro": "Guarda y recupera vehículos personales. Hay garajes públicos, de viviendas y de organizaciones, además de depósitos civiles y por incautación.",
+    "who": "Titular del vehículo o usuario con acceso válido al garaje y las llaves que correspondan.",
+    "start": "Busca el aparcamiento indicado en tu menú de vehículos y acude a su zona o punto de entrada.",
+    "steps": [
+      "Abre el garaje, selecciona el vehículo por matrícula y revisa dónde está y cuánto cuesta recuperarlo. Confirma la salida solo cuando haya sitio.",
+      "Conduce de vuelta a un garaje compatible y elige guardar. En plazas admitidas el aparcamiento automático también puede guardar un vehículo cerrado, quieto y vacío.",
+      "Si fue retirado, consulta el depósito indicado. Revisa plazo, causa y coste, y confirma solo cuando se permita recuperarlo."
+    ],
+    "controls": [
+      "Pulsa E en el punto o Ctrl izquierdo → Garaje para las opciones disponibles en la zona."
+    ],
+    "test": {
+      "setup": "Un titular con vehículo guardado y plaza de salida libre. Para incautación, coordina un agente y un coche dedicado al simulacro.",
+      "steps": [
+        "Saca, guarda y vuelve a consultar el mismo coche. Compara matrícula, combustible y daños.",
+        "Comprueba el aviso al abrir un garaje vacío y que el radial siga funcionando."
+      ],
+      "expect": "Solo sale un ejemplar. Al guardarlo deja de estar en la calle. Una lista vacía se cierra sin bloquear al personaje.",
+      "cleanup": "Devuelve el coche al garaje original y resuelve cualquier incautación ficticia con el responsable."
+    },
+    "issues": "Revisa clase de vehículo, plazas y permiso del garaje. Una incautación con plazo puede impedir recuperar el coche aunque lleves sus llaves.",
+    "evidence": "El 20/11/2026 se verificaron la salida de un Blista desde el radial y el aviso de garaje vacío sin pérdida del foco. El 25/11 se comprobó la conservación del color de fábrica entre salidas."
+  },
+  {
+    "id": "vehiculos-mercado",
+    "title": "Consultar Segunda mano",
+    "group": "Vehículos y talleres",
+    "resources": [
+      "vehiclesystem"
+    ],
+    "intro": "La app muestra anuncios de vehículos usados con precio y estado. Con llaves físicas activas, la publicación de nuevos anuncios está restringida.",
+    "who": "Cualquier jugador con móvil puede consultar el mercado. Para un anuncio se exige titularidad personal y un vehículo elegible.",
+    "start": "Abre «Segunda mano» desde el móvil.",
+    "steps": [
+      "Consulta los anuncios y abre un detalle para comparar precio, kilometraje y estado del motor y la carrocería.",
+      "Si intentas vender, elige un coche propio guardado. Comprueba la respuesta sobre elegibilidad. El perfil de llaves físicas impide publicar si la transferencia no gestiona el cambio de cerradura.",
+      "Si ya figurase un anuncio, revisa las condiciones que admite el servidor antes de confirmar cualquier cobro. Un coche anunciado queda retenido mientras siga publicado."
+    ],
+    "controls": [
+      "Usa los controles táctiles del móvil y el botón de retroceso de la app."
+    ],
+    "test": {
+      "setup": "Un titular con coche guardado, con llave física y un segundo jugador que pueda consultar la lista desde su móvil.",
+      "steps": [
+        "Abre el mercado desde ambos teléfonos. Intenta publicar el coche físico de prueba.",
+        "Tras el rechazo, comprueba el garaje y el saldo. No repitas una operación de compra con resultado incierto."
+      ],
+      "expect": "Un rechazo conserva la propiedad, el saldo y la disponibilidad del coche. Una lista vacía se muestra sin exigir anuncios de prueba.",
+      "cleanup": "Cierra los teléfonos. Si ya había un anuncio de ensayo, retíralo desde la cuenta titular y comprueba el garaje."
+    },
+    "issues": "Alquileres, flota, vehículos fuera del garaje y el modo de llaves físicas limitan la publicación."
+  },
+  {
+    "id": "combustible",
+    "title": "Gasolinera, bidón y carga eléctrica",
+    "group": "Vehículos y talleres",
+    "resources": [
+      "vehiclesystem"
+    ],
+    "intro": "Repón combustible o carga en vehículos compatibles. La estación muestra el precio y el importe según la cantidad dispensada.",
+    "who": "Cualquier conductor con saldo disponible y un vehículo que admita ese tipo de energía.",
+    "start": "Aparca al lado del surtidor compatible, por ejemplo en LTD de Grove Street, y baja del vehículo.",
+    "steps": [
+      "En el surtidor selecciona la manguera, el grado de combustible y la cantidad o «Llenar el depósito». Si hay gasolinero puedes hablar con él.",
+      "Sobre el coche elige conectar la manguera. Sigue el indicador, retírala y confirma el importe que muestra la estación.",
+      "Comprueba el nivel del depósito y el movimiento en el bolsillo usado. Las estaciones sin empleado pueden cobrar solo con tarjeta.",
+      "Para un eléctrico usa un cargador compatible. El bidón se compra en el surtidor y se usa cerca del vehículo con carga disponible."
+    ],
+    "controls": [
+      "Pulsa E mirando al surtidor, al gasolinero o a la zona de conexión del vehículo cuando aparezca su acción."
+    ],
+    "test": {
+      "setup": "Un conductor con un depósito parcialmente vacío, saldo de prueba y acceso a dos tipos de estación. Si se prueba el cargador, añade un eléctrico.",
+      "steps": [
+        "Anota nivel y saldo iniciales. Dispensa una cantidad pequeña y compara precio mostrado, cargo y nivel final.",
+        "En otra ronda usa el cargador o bidón compatible. Verifica que el cajero o la tarjeta elegida corresponden a esa estación."
+      ],
+      "expect": "La energía aumenta solo en el vehículo atendido. El importe confirmado coincide con el movimiento y no se repite.",
+      "cleanup": "Devuelve la manguera, deja libre la plaza y registra el consumo en el personaje de pruebas."
+    },
+    "issues": "Si no aparece la acción, comprueba la distancia al surtidor y al tapón. Revisa saldo bancario si la estación solo acepta tarjeta.",
+    "evidence": "El 20/11/2026 se comprobó en FiveM el repostaje en LTD Grove, incluidos manguera, carga y cargo bancario coincidente. La carga eléctrica, bidón y reparto son pruebas distintas."
+  },
+  {
+    "id": "reparto-cisterna",
+    "title": "Turno de reparto de combustible",
+    "group": "Vehículos y talleres",
+    "resources": [
+      "vehiclesystem"
+    ],
+    "intro": "El repartidor lleva combustible desde la refinería a las estaciones que necesitan suministro.",
+    "who": "Personaje con el trabajo de reparto o con turno activo, fondos para la fianza indicada y espacio de salida libre.",
+    "start": "En el depósito de reparto habla con el despachador y consulta el tablero de rutas.",
+    "steps": [
+      "Lee fianza, capacidad, destinos y combustible solicitado. Inicia el turno y localiza tu camión con la cisterna.",
+      "Ve al punto de carga marcado en la refinería y usa la interfaz de la misión para cargar el grado pedido. Sigue el itinerario y entrega en los puntos indicados.",
+      "Consulta el resumen de litros y cobro, vuelve con el vehículo y finaliza el turno desde el depósito."
+    ],
+    "controls": [
+      "Pulsa E ante el despachador y los puntos del encargo. Sigue las indicaciones específicas de carga y descarga de la misión."
+    ],
+    "test": {
+      "setup": "Un repartidor habilitado, saldo para la fianza y una estación de destino que admita carga. Anota saldo y litros antes de empezar.",
+      "steps": [
+        "Elige una entrega, recoge el vehículo y completa carga y descarga.",
+        "Comprueba los litros y la liquidación de la ruta. Termina el turno y revisa el saldo final."
+      ],
+      "expect": "El pedido identifica el combustible y el destino. Solo la cantidad aceptada figura en la entrega y en el resumen.",
+      "cleanup": "Devuelve la cisterna y el camión, cierra el turno y deja libre el área de reparto."
+    },
+    "issues": "Una cisterna demasiado lejos o con otro grado de combustible puede impedir completar el pedido."
+  },
+  {
+    "id": "audio-lowrider",
+    "title": "CarPlay, altavoz y baile lowrider",
+    "group": "Vehículos y talleres",
+    "resources": [
+      "vehiclesystem"
+    ],
+    "intro": "Comparte música de un vehículo o altavoz y organiza una competición de ritmo entre dos lowriders.",
+    "who": "Los ocupantes oyen el audio. Para bailar hacen falta dos conductores con modelos compatibles e hidráulica instalada y una pista o emisora.",
+    "start": "Desde el coche abre Vehículo → Radio. Para el baile sitúa los dos lowriders próximos y estacionados.",
+    "steps": [
+      "Elige una emisora o pista en CarPlay y ajusta el volumen. Las ventanillas afectan a cómo se oye desde fuera. También puedes usar tu altavoz portátil y recogerlo después.",
+      "Desde el radial Vehículo elige «Bailar». Si la pista todavía no tiene ritmo, márcalo como indica la pantalla. Invita al otro conductor y espera su respuesta.",
+      "Sigue las flechas de la banda rítmica hasta el final. El podio muestra aciertos y puntuación. Un jugador cercano puede observar la clasificación."
+    ],
+    "controls": [
+      "Pulsa Ctrl izquierdo → Vehículo para radio y baile. Ante la invitación, pulsa Y para aceptar o N para rechazar. Pulsa las flechas al ritmo y X para abandonar el baile."
+    ],
+    "test": {
+      "setup": "Dos personas al volante de lowriders con hidráulica. Usad una emisora y una ronda sin apuesta para empezar.",
+      "steps": [
+        "Haz una invitación rechazada y otra aceptada. Compara el inicio de la música y las puntuaciones.",
+        "Prueba un abandono parcial y una canción completa. Un tercero comprueba la vista de espectador."
+      ],
+      "expect": "Los coches quedan en modo de baile hasta que termina la sesión. Las dos pantallas coinciden en el resultado y recuperan los controles al salir.",
+      "cleanup": "Cierra la sesión, apaga la música y recoge el altavoz. Verifica que ambos coches se pueden mover."
+    },
+    "issues": "Comprueba el modelo, hidráulica y música si «Bailar» no está disponible. Con una pista sin ritmo debes terminar primero el marcado."
+  },
+  {
+    "id": "aviacion",
+    "title": "Aviónica, aeropuerto y billetes",
+    "group": "Vehículos y talleres",
+    "resources": [
+      "vehiclesystem",
+      "rp_jobs"
+    ],
+    "intro": "El aeropuerto vende vuelos y encarga rutas con pasajeros o carga. Las aeronaves muestran instrumentos y radar en los asientos delanteros.",
+    "who": "Cualquier viajero puede ir al mostrador. El personal del aeropuerto necesita el rango de piloto para el hangar y de controlador para la torre.",
+    "start": "Los mostradores, hangares y salidas se encuentran en LSIA, Sandy Shores y Grapeseed.",
+    "steps": [
+      "Como viajero, habla en el mostrador, compara destino y precio y reserva el vuelo regular con NPC o una plaza del vuelo abierto por un piloto. Comprueba el destino al llegar.",
+      "Como piloto, retira la aeronave del hangar o acepta un encargo. En un encargo de pasaje lleva el avión al punto, abre el embarque y desembarca al llegar. Para carga, usa los puntos de carga y descarga.",
+      "Consulta el horizonte, rumbo, combustible y radar en vuelo. Desde Aviónica puedes usar las ayudas que admita ese modelo. La torre muestra los contactos desde el puesto de controlador.",
+      "Cierra el embarque y guarda la aeronave de empresa desde el radial cerca del hangar."
+    ],
+    "controls": [
+      "Pulsa E en mostrador, hangar o punto de carga. Pulsa Ctrl izquierdo para Aviónica o Servicio de aeropuerto según el asiento y empleo."
+    ],
+    "test": {
+      "setup": "Un piloto habilitado, un viajero con saldo y una aeronave de sesión. Añade un controlador si se prueba la torre.",
+      "steps": [
+        "Compara la oferta del mostrador con un vuelo abierto. Embarca a un pasajero, llega al destino y comprueba su billete y el pago del piloto.",
+        "Desde la torre comprueba el contacto de la aeronave y verifica que el HUD terrestre vuelve al bajar."
+      ],
+      "expect": "El viajero llega al destino ofertado, el billete cobra una plaza válida y los instrumentos desaparecen al abandonar la aeronave.",
+      "cleanup": "Cierra los vuelos abiertos, guarda el avión, apaga la torre y revisa que no quede un pasajero pendiente."
+    },
+    "issues": "Una plaza ocupada, el rango del piloto o haberse alejado del punto pueden cerrar el embarque."
+  },
+  {
+    "id": "coche-npc-localizador",
+    "title": "Coches de NPC y aviso de localizador",
+    "group": "Vehículos y talleres",
+    "resources": [
+      "vehiclesystem",
+      "govsystem"
+    ],
+    "intro": "Un coche aparcado de NPC puede iniciar una escena de robo dentro del juego y enviar un aviso a los agentes ficticios.",
+    "who": "Un personaje con el objeto que pide la interfaz y un vehículo NPC elegible. Para ver la otra parte participa un agente en turno.",
+    "start": "Busca un coche de NPC aparcado y cerrado. Usa la ganzúa de juego o elige la acción contextual junto a la puerta indicada.",
+    "steps": [
+      "Completa el minijuego de la cerradura que aparece sobre el vehículo. Si tiene éxito, comprueba el acceso al asiento y el mensaje sobre el localizador.",
+      "Al volante abre Vehículo → «Hacer el puente» y sigue los pasos gráficos del juego. En los asientos delanteros de un coche equipado aparece «Buscar el localizador».",
+      "El agente recibe el aviso cuando corresponde y puede usar «Recuperar vehículo» a pie sobre la unidad del ejercicio. Al terminar comprueba que cesa el seguimiento."
+    ],
+    "controls": [
+      "Pulsa E ante la interacción del coche y Ctrl izquierdo para las opciones propias al ocuparlo. En cada minijuego usa los controles que aparecen sobre el prop."
+    ],
+    "test": {
+      "setup": "Un personaje con la ganzúa, un agente en servicio y un coche de NPC de prueba. Acordad un punto de cierre para la escena.",
+      "steps": [
+        "Cancela una vez el minijuego y comprueba el cierre. En el siguiente intento complétalo y compara el estado del coche con el aviso del agente.",
+        "Si no lleva localizador, registra ese resultado y usa otro vehículo elegible para la segunda variante."
+      ],
+      "expect": "El minijuego decide el avance de la escena. El aviso de localizador y su final corresponden al mismo vehículo.",
+      "cleanup": "Recupera el vehículo de prueba por la acción del agente si procede, cierra el aviso y retira el material del ejercicio."
+    },
+    "issues": "Un vehículo propio, del tráfico en marcha o de otro jugador puede carecer de la interacción de los NPC aparcados.",
+    "evidence": "El 25/11/2026 se probaron en FiveM los coches aparcados, los minijuegos de acceso y el localizador. Una prueba con jugador policial debe registrar su propia evidencia."
+  },
+  {
+    "id": "carreras",
+    "title": "Inscripción, parrilla y resultados",
+    "group": "Vehículos y talleres",
+    "resources": [
+      "rp_racing",
+      "vehiclesystem"
+    ],
+    "intro": "Corre sprints o circuitos en el mundo compartido. La clasificación, los premios y el historial se consultan desde el móvil.",
+    "who": "Cualquier piloto puede inscribirse con saldo para la cuota. Organizar una carrera legal requiere el permiso del rol. La carrera ordinaria necesita dos conductores.",
+    "start": "Abre Carreras en el móvil o en el radial. En Circuitos se puede consultar el recorrido antes de inscribirse.",
+    "steps": [
+      "El organizador selecciona circuito, modalidad, vueltas, plazas, hora y cuota. Desde el panel puede fijar opciones como clase permitida. Decide si la prueba será legal según el rol.",
+      "Los pilotos se inscriben y siguen el GPS al punto de salida, al volante de su vehículo. Se pueden retirar antes de la salida para recuperar la inscripción.",
+      "Espera la cuenta atrás, atraviesa las puertas en orden y termina todas las vueltas. Consulta clasificación y resultado en Historial.",
+      "El propietario o Laurodrix pueden editar un circuito de pruebas a pie, fuera de carrera, y realizar una salida de ensayo individual con el permiso correspondiente."
+    ],
+    "controls": [
+      "Pulsa Ctrl izquierdo → Carreras para el panel. El móvil admite los botones de inscripción, salida y GPS. En el editor autorizado, clic coloca o selecciona una puerta, Q/E la giran y Ctrl+Z deshace."
+    ],
+    "test": {
+      "setup": "Dos conductores con vehículos y permiso del organizador si el evento es legal. Empezad con un circuito existente y cuota cero.",
+      "steps": [
+        "Inscribe a ambos, retira a uno y vuelve a inscribirlo. Compara los contadores.",
+        "Colóquense al volante en salida, crucen los puntos y comparen resultados. Comprueba luego el historial.",
+        "Para probar el editor, el responsable abre un circuito de ensayo, ajusta una puerta y sale sin guardar."
+      ],
+      "expect": "Solo cuentan los pasos en orden. Tras la meta cada pantalla refleja su puesto y se libera el HUD. Salir del editor devuelve la vista del mundo.",
+      "cleanup": "Cancela cualquier carrera de ensayo sin empezar, revisa cuotas si se usaron y guarda los vehículos."
+    },
+    "issues": "Llegar tarde, estar fuera del punto o sentarse como pasajero impide tomar la salida. Los jugadores de una carrera comparten mundo con policía y tráfico.",
+    "evidence": "El 23/11/2026 se comprobaron apertura y salida del editor, la inscripción y una salida individual hasta resultados con un coche de prueba movido por una sonda. Queda el recorrido conducido por dos jugadores."
+  },
+  {
+    "id": "taller-turno",
+    "title": "Abrir turno, taquilla y dirección de taller",
+    "group": "Vehículos y talleres",
+    "resources": [
+      "mechanicsystem",
+      "rp_jobs",
+      "rp_garage"
+    ],
+    "intro": "El taller presta las herramientas del turno, organiza el trabajo y mantiene caja, plantilla y suministros.",
+    "who": "Personal del taller según rango. El catálogo y la revisión básica admiten clientes. El propietario y Laurodrix se encargan de la preparación que requiera staff.",
+    "start": "En un taller ya configurado localiza Fichar, Taquilla y Portátil.",
+    "steps": [
+      "Ficha en el punto y revisa en el inventario la dotación prestada. Desde el portátil comprueba si figuras de servicio y qué órdenes hay.",
+      "Un gerente consulta plantilla, precios, caja, suministros, historial y puntos del taller. Para reponer, encarga material, espera el aviso y recógelo en el almacén.",
+      "El depósito recibe las piezas destinadas al negocio. Usa el garaje de empresa para la flota del taller y distingue el garaje temporal de vehículos de clientes.",
+      "Al terminar devuelve material y finaliza el turno. Los préstamos salen de la mochila al desfichar."
+    ],
+    "controls": [
+      "Pulsa E en las estaciones y F2 para la dotación. Ctrl izquierdo abre las acciones propias de taller."
+    ],
+    "test": {
+      "setup": "Un miembro del taller, un civil y, para dirección, un gerente con fondos de ensayo. Si no existe un taller utilizable, el propietario o Laurodrix preparan uno de pruebas.",
+      "steps": [
+        "Comprueba el punto como civil, ficha con el mecánico y cuenta los préstamos. Intenta guardar un préstamo en la taquilla.",
+        "Abre el portátil, pide un suministro autorizado y recógelo al llegar. Cierra y vuelve a abrir el turno."
+      ],
+      "expect": "La dotación sale y vuelve una vez, los préstamos quedan vinculados a su usuario y cada compra del negocio se refleja en caja.",
+      "cleanup": "Devuelve existencias de ensayo al depósito, guarda la flota y termina el turno. Registra el consumo que efectivamente se produjo."
+    },
+    "issues": "El acceso cambia con el modo público o de plantilla. El autoservicio de un taller público puede cambiar al fichar un empleado.",
+    "evidence": "El 24/11/2026 se comprobaron en LSC fichaje, retirada de préstamos al salir, taquilla y operaciones puntuales de gerente. La logística completa requiere su propia prueba."
+  },
+  {
+    "id": "taller-reparacion",
+    "title": "Inspección de daños y reparación por piezas",
+    "group": "Vehículos y talleres",
+    "resources": [
+      "mechanicsystem",
+      "vehiclesystem"
+    ],
+    "intro": "Selecciona una avería visible y repara esa pieza con el juego de montaje correspondiente. El proceso consume su repuesto al completar la reparación.",
+    "who": "Mecánico de servicio con útiles y recambio, o usuario de autoservicio donde esté habilitado. Algunas reparaciones graves exigen estar dentro de taller.",
+    "start": "A pie, cerca de un coche accesible de prueba, abre «Inspeccionar daños» o usa la caja de herramientas o el OBD.",
+    "steps": [
+      "Selecciona la pieza averiada desde el diagnóstico o apunta al lugar dañado y elige «Reparar». Revisa el repuesto antes de empezar.",
+      "Sigue los pasos del juego. La rueda combina colocación del gato, sustitución y ajuste de tuercas en el panel lateral. Cristal, chapa, motor y otros daños abren su propia actividad.",
+      "Cuando termine, revisa la pieza reparada, el resto de daños y cuántos repuestos quedan. Si solo puedes hacer un apaño de calle, consulta la opción disponible y lleva luego el coche al taller."
+    ],
+    "controls": [
+      "Pulsa E sobre el coche o la pieza. En los minijuegos usa las indicaciones y los clics sobre el objeto o panel lateral."
+    ],
+    "test": {
+      "setup": "Un mecánico de servicio, coche de prueba con dos piezas dañadas y dos repuestos correctos. Un observador puede comprobar las animaciones.",
+      "steps": [
+        "Inspecciona ambas averías y cancela el primer intento. Anota el recambio.",
+        "Termina la reparación de una pieza y vuelve a abrir el diagnóstico para comparar las dos."
+      ],
+      "expect": "La cancelación sin completar conserva el material. Al terminar, se descuenta el repuesto y la otra avería sigue presente.",
+      "cleanup": "Devuelve las herramientas prestadas, repara o guarda el vehículo de ensayo y termina el turno."
+    },
+    "issues": "Revisa si el coche está cerrado, si llevas la pieza concreta y si la gravedad requiere entrar al taller.",
+    "evidence": "El 25/11/2026 se verificaron en FiveM la inspección, la reparación de rueda, motor, chapa y varias piezas, el descuento del consumible y la conservación de averías ajenas."
+  },
+  {
+    "id": "taller-mantenimiento",
+    "title": "Revisión, neumáticos y banco de potencia",
+    "group": "Vehículos y talleres",
+    "resources": [
+      "mechanicsystem",
+      "vehiclesystem"
+    ],
+    "intro": "El kilometraje y el tipo de vehículo determinan qué componentes necesitan revisión. El diagnóstico de desgaste es independiente del daño por un choque.",
+    "who": "La revisión del coche es pública. Los trabajos exigen el consumible, el contexto de taller y el permiso adecuado. El banco de potencia se consulta al volante.",
+    "start": "Junto al vehículo abre «Revisar mantenimiento» y anota kilometraje y estado de sus componentes.",
+    "steps": [
+      "Revisa aceite, refrigerante, líquido de frenos, pastillas, embrague, suspensión y motor cuando proceda según el modelo.",
+      "Elige dentro de Mantenimiento el servicio que necesita el coche. Usa el compresor para ajustar la presión y el OBD para consultar el diagnóstico.",
+      "Si el taller dispone de elevador, usa subir y bajar en el punto autorizado. En el banco de potencia compara la lectura antes y después del mantenimiento o de una mejora.",
+      "Guarda el coche y comprueba los datos al recuperarlo."
+    ],
+    "controls": [
+      "Pulsa E sobre el vehículo, elevador o banco cuando aparezca el aviso. Usa el ratón en los paneles de revisión."
+    ],
+    "test": {
+      "setup": "Un mecánico con consumibles, un coche con desgaste, plaza de elevador y, para comparar, un eléctrico.",
+      "steps": [
+        "Registra lectura y presión iniciales. Haz un único servicio. Contrasta qué componente cambió y cuál conservó su estado.",
+        "Compara las opciones en el eléctrico y, con el coche detenido, sube y baja el elevador."
+      ],
+      "expect": "El servicio aplicable consume una pieza o fluido, modifica su lectura y conserva el resto. Los modelos muestran solo opciones compatibles.",
+      "cleanup": "Deja el elevador abajo y vacío, repón el vehículo en su plaza y devuelve útiles."
+    },
+    "issues": "Cambiar presión no repara el motor. Un coche recién sacado o sin desgaste registrado puede ofrecer menos opciones.",
+    "evidence": "El 25/11/2026 se comprobó en FiveM que el compresor mostró el menú y aplicó la presión elegida. No se extendió ese resultado al banco de potencia ni a todo el desgaste por kilómetros."
+  },
+  {
+    "id": "taller-presupuesto",
+    "title": "Catálogo, presupuesto, pintura y tuneo",
+    "group": "Vehículos y talleres",
+    "resources": [
+      "mechanicsystem"
+    ],
+    "intro": "Personaliza un vehículo, compara una vista previa con su dueño y monta las piezas que el cliente acepta y paga.",
+    "who": "Cliente con su vehículo y fondos, y mecánico de servicio con acceso al taller y las piezas. Los vehículos temporales sin dueño tienen un carrito de pendientes propio.",
+    "start": "Con el coche en la zona del taller, el mecánico elige «Personalizar». Un cliente también puede explorar el catálogo del establecimiento.",
+    "steps": [
+      "Selecciona mejoras o pintura y revisa la vista previa. Esc permite salir para comparar el estado anterior.",
+      "En un coche de un jugador, envía el presupuesto al cliente correcto. El cliente abre el detalle para revisar piezas y método de pago, acepta o rechaza.",
+      "Tras el pago, el mecánico elige «Montar presupuesto aceptado» y completa las actividades de cada pieza. Para pintura se necesitan los botes del canal elegido.",
+      "En un coche sin dueño se usa «Dejar pendiente» y después «Pendiente de montar». Las piezas que faltan permanecen en la lista."
+    ],
+    "controls": [
+      "Pulsa E sobre el coche. Ante la tarjeta de presupuesto, pulsa K para ver las líneas, Y para aceptar y pagar o N para rechazar. Son asignaciones de FiveM."
+    ],
+    "test": {
+      "setup": "Mecánico y titular de un coche de pruebas, saldo y dos piezas disponibles. Acordad una mejora barata y el estado anterior del vehículo.",
+      "steps": [
+        "Envía primero un presupuesto y recházalo. Comprueba que se conserva la apariencia.",
+        "Repite, revisa el detalle, paga una vez y monta una pieza. Ambos comparan la vista del coche y la factura."
+      ],
+      "expect": "La vista previa se revierte al cancelar. La instalación definitiva consume material tras aceptar y el importe coincide con el presupuesto.",
+      "cleanup": "Cierra la orden, devuelve el acabado acordado si el ensayo lo exige y registra el gasto antes de guardar el coche."
+    },
+    "issues": "Estar demasiado lejos, no disponer de los botes o piezas o carecer de dinero interrumpe el flujo. Una factura corriente del portátil usa su propia ventana."
+  },
+  {
+    "id": "taller-accesorios",
+    "title": "Mejoras, neones, stance y NOS",
+    "group": "Vehículos y talleres",
+    "resources": [
+      "mechanicsystem",
+      "vehiclesystem"
+    ],
+    "intro": "Los kits instalados cambian el aspecto o el comportamiento del coche. Los controladores permiten ajustar una mejora después del montaje.",
+    "who": "Conductor con el kit instalado y su controlador cuando sea necesario. Un mecánico autorizado instala motores, transmisión, frenos, neumáticos y accesorios compatibles.",
+    "start": "Parte de un presupuesto instalado en el taller. Sube al coche y consulta las acciones de Mecánica en el radial.",
+    "steps": [
+      "En Luces selecciona neón o xenón y ajusta color, lados y efectos. En Stance ajusta altura, vía y caída dentro de los límites del juego.",
+      "Para componentes de rendimiento, pide al mecánico que compruebe compatibilidad en el catálogo, termine el montaje y revise el resultado en el banco.",
+      "En un vehículo con botella de NOS instalada, actívala brevemente durante la prueba de conducción de juego. Al salir del vehículo comprueba la apariencia con otro jugador."
+    ],
+    "controls": [
+      "Pulsa Ctrl izquierdo → Mecánica para Luces y Stance. Mantén N al volante para NOS y suelta para cortar su uso. El atajo de NOS es reasignable."
+    ],
+    "test": {
+      "setup": "Vehículo de ensayos, kit instalado, mando compatible, mecánico y observador. Anota los valores anteriores.",
+      "steps": [
+        "Compara la disponibilidad del mando con el kit y sin él. Cambia un único color o ajuste.",
+        "Guarda y recupera el coche y compara lo que ven ambos clientes. En ronda aparte comprueba inicio y fin del NOS."
+      ],
+      "expect": "La personalización se replica en el vehículo adecuado. El NOS termina al soltar la tecla o agotarse la botella.",
+      "cleanup": "Restaura el ajuste acordado, cierra el panel y guarda la unidad. Registra consumibles usados."
+    },
+    "issues": "Si el formulario se abre pero no permite el efecto, revisa el kit instalado. Algunos motores y mejoras se excluyen en eléctricos."
+  },
+  {
+    "id": "asistencia-grua",
+    "title": "Pedir grúa y atender una asistencia",
+    "group": "Vehículos y talleres",
+    "resources": [
+      "mechanicsystem",
+      "rp_vehicles_pack",
+      "rp_garage"
+    ],
+    "intro": "Un conductor puede pedir asistencia de carretera. Un mecánico recibe la ubicación y completa el servicio con una grúa habilitada.",
+    "who": "Cualquier conductor puede solicitar ayuda. Para atender el aviso hace falta un mecánico en servicio en la misma instancia y un modelo de grúa compatible.",
+    "start": "Abre «Asistencia en carretera» en el radial y escribe qué ocurre con tu coche.",
+    "steps": [
+      "El mecánico consulta los avisos, selecciona el del cliente y acepta. Se marca un destino en el GPS.",
+      "En la escena, al volante de la grúa abre «Controles de grúa». Apunta al vehículo acordado y elige enganchar.",
+      "En el destino usa desenganchar, comprueba el estado del coche con su titular y cierra el aviso desde los controles de la grúa."
+    ],
+    "controls": [
+      "Pulsa Ctrl izquierdo para Asistencia en carretera y, al volante de la grúa, para sus controles."
+    ],
+    "test": {
+      "setup": "Un titular con vehículo de prueba, un mecánico de servicio y una grúa de la flota del taller. Elige un destino cercano y despejado.",
+      "steps": [
+        "Registra una sola llamada y comprueba la marca en la pantalla del mecánico.",
+        "Engancha y desengancha el coche correcto, primero con ambos observando. Cierra la llamada y consulta la lista."
+      ],
+      "expect": "El aviso pasa a quien lo acepta, el coche permanece unido durante el traslado y vuelve al suelo al desenganchar.",
+      "cleanup": "Cierra la asistencia, quita el punto GPS y guarda coche y grúa en sus garajes."
+    },
+    "issues": "Si no aparecen controles, comprueba que conduces la grúa en lugar de ir de pasajero y que el vehículo apuntado está al alcance."
+  },
+  {
+    "id": "cerrajeria-vehiculo",
+    "title": "Copias y cambios de cerradura",
+    "group": "Vehículos y talleres",
+    "resources": [
+      "vehiclesystem",
+      "mechanicsystem",
+      "rp_garage"
+    ],
+    "intro": "Recupera acceso a un vehículo si has dejado la llave dentro o necesitas una copia. Cambiar la cerradura invalida las llaves anteriores.",
+    "who": "Titular o delegado autorizado. En un encargo de taller participa también un mecánico en servicio con materiales y las dos personas presentes.",
+    "start": "Habla con el vendedor del concesionario para «Duplicado de llave», «Cambio de cerradura» o llaves pendientes. El taller tiene atención de cerrajería sobre el coche.",
+    "steps": [
+      "Identifica el vehículo y decide si quieres otra copia o una nueva cerradura. En una copia las anteriores conservan validez.",
+      "En el taller el mecánico selecciona operación, apunta al cliente y envía la factura. El cliente revisa destino, servicio y precio antes de consentir.",
+      "Tras el pago, el mecánico completa el trabajo con el material adecuado y entrega la llave al destinatario. Usa la copia sobre el coche, comprueba matrícula y recupera las pertenencias que hubieras dejado dentro.",
+      "Para una vivienda, el taller inicia la operación junto a su puerta y solicita las facultades de la copia que autoriza el titular."
+    ],
+    "controls": [
+      "Pulsa E en el vendedor, el coche, la puerta o el cliente según la fase. Pulsa F2 y usa la llave del inventario para abrir su mando."
+    ],
+    "test": {
+      "setup": "Mecánico, titular, coche de prueba y llave en blanco. La prueba de cambio de cerradura necesita un vehículo dedicado, ya que las copias anteriores pierden validez.",
+      "steps": [
+        "Primero rechaza una oferta y comprueba saldo y copia. Acepta una segunda de duplicado y abre el coche con ambas llaves.",
+        "Solo en el vehículo dedicado, ensaya el cambio y verifica que la copia antigua queda inválida."
+      ],
+      "expect": "El servicio exige consentimiento y paga una sola vez. La validez de cada copia corresponde a la cerradura elegida.",
+      "cleanup": "Entrega al titular todas las llaves de prueba que correspondan, cierra el trabajo y comprueba que conserva acceso al vehículo o vivienda."
+    },
+    "issues": "Si falta espacio, comprueba las llaves pendientes de recogida. Llevar llave de uso no siempre da facultades para pedir duplicados o cambios."
+  },
+  {
+    "id": "policia-camaras-testigos",
+    "title": "Cámara, testigos y ficha de detención",
+    "group": "Servicios públicos",
+    "resources": [
+      "govsystem",
+      "policesystem",
+      "rp_mdt"
+    ],
+    "intro": "Relaciona las observaciones que el juego atribuye a testigos o cámaras con un detenido y con la ficha que tramita el agente.",
+    "who": "Agente autorizado de servicio, un detenido de prueba y un incidente de juego con observaciones registradas.",
+    "start": "Desde el radial de policía abre «Cámara y testigos» durante la escena con el detenido cercano.",
+    "steps": [
+      "Selecciona al detenido correcto. Revisa las coincidencias que presenta el juego, la identificación y los detalles disponibles.",
+      "Cuando proceda, selecciona observaciones para añadir a la ficha de arresto. En el MDT abre el expediente correspondiente y comprueba qué se añadió.",
+      "Para las cámaras corporales y de vehículo, abre desde el MDT el programa de cámaras permitido para tu agencia y vuelve al escritorio al acabar."
+    ],
+    "controls": [
+      "Pulsa Ctrl izquierdo → Policía → Cámara y testigos. Pulsa F6 para el MDT y sus cámaras."
+    ],
+    "test": {
+      "setup": "Un agente y un voluntario. Usa un incidente ficticio creado en el juego y un expediente de ensayo. No uses datos de jugadores ajenos.",
+      "steps": [
+        "Abre la búsqueda sin coincidencias y registra cómo lo indica. Repite con una observación que corresponda al voluntario.",
+        "Añádela a la ficha correcta y comprueba que otra agencia no pueda consultar cámaras que no le corresponden."
+      ],
+      "expect": "La lista distingue un resultado vacío. Las observaciones añadidas quedan vinculadas al detenido elegido.",
+      "cleanup": "Cierra la vista de cámaras y el expediente de ensayo, y finaliza el aviso asociado."
+    },
+    "issues": "Un aviso puede originarse en una alarma, un NPC o CCTV. Una cámara del decorado por sí sola no acredita una observación en la ficha."
+  },
+  {
+    "id": "patio-y-actividades",
+    "title": "Patio, examen y encargos de prisión",
+    "group": "Servicios públicos",
+    "resources": [
+      "rp_prision"
+    ],
+    "intro": "En el patio y las estaciones de cada cárcel el personaje puede mejorar conducta, ganar respeto o aceptar encargos del entorno penitenciario.",
+    "who": "Recluso del centro fuera de aislamiento. Los retos o actividades con otra persona necesitan un segundo interno que participe.",
+    "start": "Consulta la guía de Prisión en el radial y localiza aula, ring, quiosco y puntos de actividad del centro.",
+    "steps": [
+      "Para redimir condena realiza trabajos o presenta el examen del aula. Revisa la diferencia entre redención, peculio y comportamiento.",
+      "En el patio puedes proponer un reto en el ring y esperar aceptación o rechazo. Hay además interacciones de pintura, tatuajes y peticiones entre internos sujetas a objetos, respeto y respuesta de la otra persona.",
+      "Para una actividad del capo, sigue las instrucciones de su encargo y comprueba el resultado que recibe tu personaje. El centro también admite registros y partes que afectan a la conducta.",
+      "Comprueba ambos medidores en prisión y, si usaste objetos temporales o contrabando, sigue el cierre de la escena con el agente."
+    ],
+    "controls": [
+      "Pulsa Ctrl izquierdo → Prisión para la guía y E en el punto o sobre el participante. En el examen y los retos confirma con la interfaz."
+    ],
+    "test": {
+      "setup": "Dos internos voluntarios de la misma prisión y, si hace falta preparar custodia, el propietario o Laurodrix. Usad una ronda sin apuesta.",
+      "steps": [
+        "Haz una tarea o el examen y anota el cambio de conducta. Propón un reto y recházalo, luego repite y termínalo.",
+        "Comprueba desde ambas pantallas el resultado y que no quede una pelea o interacción abierta."
+      ],
+      "expect": "El centro distingue actividad individual de interacción aceptada. Cambian los medidores y recompensas que corresponden a la actividad terminada.",
+      "cleanup": "Cierra los retos y encargos, devuelve cualquier material de prueba y termina la custodia acordada."
+    },
+    "issues": "Algunas acciones dependen del respeto, de tener un objeto concreto o de pertenecer al mismo centro. Consulta las condiciones antes de gastarlo."
+  },
+  {
+    "id": "mandos-y-uniformes",
+    "title": "Jefatura, rangos y uniformes de agencia",
+    "group": "Servicios públicos",
+    "resources": [
+      "rp_jobs",
+      "policesystem"
+    ],
+    "intro": "Los mandos definen las funciones de su plantilla y pueden preparar uniformes propios de su organismo y modelo de personaje.",
+    "who": "El personal consulta sus opciones según rango. Los rangos 8, 9 y 10 de la agencia de servicio pueden editar uniformes de su propio cuerpo. Solo el propietario y Laurodrix preparan altas que exijan staff.",
+    "start": "Desde tu sede, ficha y acude al vestuario. Para consultar la organización y sus integrantes abre el menú del jugador o el punto de jefatura.",
+    "steps": [
+      "En el vestuario selecciona «Gestionar uniformes de la agencia». Abre una definición de tu modelo o crea una de ensayo. Selecciona prendas del catálogo, accesorios y rango mínimo.",
+      "Revisa los cambios en el probador y guarda la revisión. Si otro mando guardó antes, vuelve a abrir la definición antes de editar de nuevo.",
+      "Otro miembro habilitado elige el uniforme en el vestuario. Para consultar plantilla, rangos y divisiones entra en las opciones de organización concedidas a tu puesto.",
+      "Al terminar el turno, el miembro recupera su vestimenta civil."
+    ],
+    "controls": [
+      "Pulsa E ante el vestuario y selecciona con el ratón. Pulsa F12 para consultar las organizaciones del personaje."
+    ],
+    "test": {
+      "setup": "Un mando de rango 8, 9 o 10 y otro agente de la misma agencia y modelo; para comparar, un miembro de menor rango. Utiliza una definición dedicada al ensayo.",
+      "steps": [
+        "Configura una prenda reconocible y un rango mínimo. Comprueba el catálogo con el segundo agente.",
+        "Cambia de turno y verifica que el uniforme vuelve a la ropa civil. Si participan dos mandos, prueba dos ediciones consecutivas del mismo conjunto."
+      ],
+      "expect": "Solo puede vestirlo quien reúna modelo, agencia, turno y rango. Las prendas de dotación no se convierten en ropa civil del personaje.",
+      "cleanup": "Retira la definición de prueba o recupera los valores anotados, restituye los rangos que se prepararon y termina el turno."
+    },
+    "issues": "Para editar se exige estar junto al vestuario y usar el modelo compatible. LSFD y DOJ pueden requerir una definición propia antes de ofrecer conjuntos.",
+    "evidence": "El 24/11/2026 se verificaron en FiveM los conjuntos iniciales de USMS y SASPS. Una edición concurrente necesita un ensayo separado."
+  },
+  {
+    "id": "radar-via",
+    "title": "Objetos de vía, tráfico y radar fijo",
+    "group": "Servicios públicos",
+    "resources": [
+      "policesystem"
+    ],
+    "intro": "Prepara una escena de tráfico dentro de FiveM, coloca señalización y comprueba lecturas de un radar del juego.",
+    "who": "Agente de servicio autorizado para los objetos o el radar de la agencia; un conductor voluntario para probar la lectura.",
+    "start": "A pie, en una calzada de prueba despejada, abre el radial Policía.",
+    "steps": [
+      "En el catálogo de objetos elige señalización, ajusta la vista previa y confirma su colocación. Consulta las opciones de tráfico del radial.",
+      "En «Radar fijo» elige «Colocar radar». Selecciona velocidad o matrícula y completa los campos del formulario con los datos del vehículo ficticio.",
+      "El voluntario pasa por el punto. Comprueba la respuesta del radar, retíralo con la opción del radial y recoge los objetos individuales desde sus acciones."
+    ],
+    "controls": [
+      "Pulsa Ctrl izquierdo → Policía para las herramientas y el radar. Pulsa E junto al objeto para recogerlo. Sigue los controles de colocación que muestra la pantalla."
+    ],
+    "test": {
+      "setup": "Un agente, un voluntario y un coche de prueba. Acordad usar un control de matrícula ficticia y despejar la zona al acabar.",
+      "steps": [
+        "Comprueba las opciones con y sin turno. Coloca un único radar, haz pasar al voluntario y repite después de retirarlo.",
+        "Comprueba con un segundo jugador que puede ver la señal y que desaparece al recogerla."
+      ],
+      "expect": "La colocación respeta el permiso. Las lecturas dejan de producirse al retirar el radar; la señalización se comparte entre jugadores.",
+      "cleanup": "Retira el radar y todas las señales que colocaste, restaura el tráfico de la zona y cierra cualquier aviso del ensayo."
+    },
+    "issues": "Los rangos pueden distribuir por separado la capacidad de colocar y la de retirar. Asegura que un participante puede recoger todo antes de empezar."
+  },
+  {
+    "id": "justicia-expedientes",
+    "title": "Informes, órdenes y citaciones del MDT",
+    "group": "Servicios públicos",
+    "resources": [
+      "rp_mdt"
+    ],
+    "intro": "El MDT enlaza informes ficticios con solicitudes de orden y citaciones. La resolución judicial queda identificada en la ficha del caso.",
+    "who": "Agentes o personal de justicia de servicio según programa. La decisión de una orden corresponde a otra persona con permiso.",
+    "start": "Desde F6 abre el escritorio de la agencia. Usa una ficha de ciudadano de pruebas y crea o localiza el informe que respalda el caso.",
+    "steps": [
+      "Redacta el informe, identifica al personaje de la escena y reúne las pruebas que deban consultarse. Al pedir una orden introduce tipo, motivo y referencias y revisa que queda pendiente.",
+      "El segundo responsable consulta la solicitud en Órdenes, indica si la aprueba o rechaza y registra su motivo. El solicitante vuelve a consultar el estado.",
+      "Si lo necesario es una citación, elige fecha de comparecencia, lugar y motivo. Puede enlazarse al informe. La agencia autorizada puede anularla con motivo."
+    ],
+    "controls": [
+      "Pulsa F6 para el MDT y usa el ratón dentro de Informes, Órdenes y Citaciones. F6 es reasignable."
+    ],
+    "test": {
+      "setup": "Dos profesionales de rol en turno, uno con capacidad de solicitar y otro con capacidad de resolver. Usa un ciudadano ficticio y evita sanciones reales de jugadores.",
+      "steps": [
+        "Inicia una solicitud y comprueba que el autor no puede decidirla. Pide al segundo rol que la rechace con un motivo de ensayo.",
+        "Crea y anula una citación de prueba para una fecha futura válida. Comprueba el detalle desde el organismo autorizado."
+      ],
+      "expect": "La orden pendiente se resuelve una sola vez. La citación conserva fecha, lugar y estado, sin marcar por sí sola a la persona como buscada.",
+      "cleanup": "Anula la citación del ensayo, deja la resolución documentada como simulacro y cierra los escritorios."
+    },
+    "issues": "Una citación debe programarse entre una hora y sesenta días en el futuro. Revisa agencia y rol si una opción aparece solo para lectura."
+  }
+]
