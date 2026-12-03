@@ -22,7 +22,7 @@ export const templates = {
 **Fecha, hora y zona horaria** [día, hora y zona]
 **Coordinación y participantes** [alias de prueba, roles de juego]
 **Preparación de jugador** [cuentas admitidas, lugar, estado, objetos y saldo de ensayo]
-**Acción de staff, si hace falta** [solo el propietario o Laurodrix. Indicar quién prepara qué]
+**Acción de staff, si hace falta** [indica qué prepara el propietario, Laurodrix (laurodrixz) o PaleNewt0897]
 **Pasos reproducibles**
 1. [Acción del primer personaje]
 2. [Acción del segundo, si hace falta]

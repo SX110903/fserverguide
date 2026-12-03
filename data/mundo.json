@@ -186,7 +186,7 @@
       "rp_devsync"
     ],
     "intro": "El registro y las herramientas de mantenimiento ayudan al staff a situar una incidencia en el tiempo. Funcionan en segundo plano.",
-    "who": "Cualquier jugador puede comunicar un fallo. El seguimiento administrativo corresponde al propietario y a Laurodrix.",
+    "who": "Cualquier jugador puede comunicar un fallo. El seguimiento administrativo corresponde al equipo de administración.",
     "start": "Si encuentras un problema, abre la plantilla «Reportar un error» en Discord dentro de esta guía.",
     "steps": [
       "Graba el recorrido que lleva al fallo y anota la hora con zona horaria.",
@@ -197,10 +197,10 @@
       "Estos dos recursos carecen de controles de jugador."
     ],
     "test": {
-      "setup": "Para una comprobación del seguimiento, acuerda con el propietario o Laurodrix un caso de ensayo y una hora.",
+      "setup": "Para una comprobación del seguimiento, acuerda con un administrador un caso de ensayo y una hora.",
       "steps": [
         "El jugador reproduce la acción acordada y entrega la hora y el vídeo.",
-        "El propietario o Laurodrix contrasta el momento y deja constancia del resultado en el registro privado de la prueba."
+        "Un administrador contrasta el momento y deja constancia del resultado en el registro privado de la prueba."
       ],
       "expect": "El staff puede relacionar el caso con una sesión y comunicar al jugador el alcance de lo que ha podido verificar.",
       "cleanup": "Marca el caso como ensayo y ciérralo. Conserva la evidencia en el canal acordado."

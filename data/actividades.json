@@ -149,7 +149,7 @@
       "expect": "Un solo balón puntúa en el aro. Los turnos alternan en los retos.",
       "cleanup": "El anfitrión termina el encuentro en el menú de la cancha."
     },
-    "issues": "Si no aparece el menú, comprobad que estáis junto a la canasta de una cancha habilitada. La edición de canchas corresponde al propietario o Laurodrix."
+    "issues": "Si no aparece el menú, comprobad que estáis junto a la canasta de una cancha habilitada. La edición de canchas corresponde a un administrador."
   },
   {
     "id": "ping-pong",
@@ -441,7 +441,7 @@
       "Este paquete de modelos carece de tecla de uso y de menú propio."
     ],
     "test": {
-      "setup": "Dos observadores en la misma ubicación. Si se necesita preparar una escena con un modelo, esa preparación corresponde al propietario o a Laurodrix.",
+      "setup": "Dos observadores en la misma ubicación. Si se necesita preparar una escena con un modelo, esa preparación corresponde a un administrador.",
       "steps": [
         "Comprobad la aparición y el movimiento desde ambos clientes.",
         "Alejaos y regresad para comprobar que la apariencia se recupera."
@@ -560,7 +560,7 @@
       "Pulsa E en fichaje, mesa o cliente según contexto. Pulsa Ctrl para las funciones del casino en servicio."
     ],
     "test": {
-      "setup": "Empleado autorizado y cliente con saldo. Si se necesita una asignación administrativa de ensayo, la prepara el propietario o Laurodrix.",
+      "setup": "Empleado autorizado y cliente con saldo. Si se necesita una asignación administrativa de ensayo, la prepara un administrador.",
       "steps": [
         "Atended una compra pequeña y repetid rechazando la segunda oferta.",
         "Limpiad una mesa sucia y verificad la acción fuera de servicio."
@@ -706,7 +706,7 @@
       "Pulsa F12 para organizaciones, Ctrl para acciones propias y E sobre la persona o el alijo. En el colocador, Intro confirma y Esc cancela."
     ],
     "test": {
-      "setup": "Una banda de ensayo, un rango autorizado, otro sin ese permiso y un objeto sin valor. Solo el propietario o Laurodrix preparan altas administrativas si hacen falta.",
+      "setup": "Una banda de ensayo, un rango autorizado, otro sin ese permiso y un objeto sin valor. Solo los administradores preparan altas administrativas si hacen falta.",
       "steps": [
         "Comprobad una invitación aceptada y otra rechazada. Abrid el mismo alijo con ambos rangos.",
         "Guardad y retirad un objeto. Comparad qué acciones de gestión aparecen para cada miembro."
@@ -736,7 +736,7 @@
       "Pulsa Ctrl para territorio, F12 para clasificación y E para interactuar con puntos o NPC de la banda."
     ],
     "test": {
-      "setup": "Dos bandas de ensayo, responsables con permiso y participantes acordados. El propietario o Laurodrix preparan cualquier territorio administrativo de prueba.",
+      "setup": "Dos bandas de ensayo, responsables con permiso y participantes acordados. Los administradores preparan cualquier territorio administrativo de prueba.",
       "steps": [
         "Comparad la vista de miembro y visitante. Haced una acción que cambie el respeto y anotad qué contador cambia.",
         "Si está acordada una disputa, comprobad preparación, puntuación, cierre y tregua en ambos bandos."
@@ -771,7 +771,7 @@
         "Retíralo por la vía prevista y comprueba la desaparición en ambos clientes."
       ],
       "expect": "La marca conserva orientación y diseño. Su retirada se refleja a quienes la ven.",
-      "cleanup": "Retira la pintada de prueba y guarda los objetos. Una retirada administrativa corresponde al propietario o Laurodrix."
+      "cleanup": "Retira la pintada de prueba y guarda los objetos. Una retirada administrativa corresponde a un administrador."
     },
     "issues": "Fuera de un territorio válido o en un coche sin matrícula puede faltar la superficie autorizada."
   },
@@ -794,7 +794,7 @@
       "Pulsa E en acceso, portátil, puesto, alijo o salida. Esc cierra el panel."
     ],
     "test": {
-      "setup": "Dos miembros de prueba del mismo grupo, uno con gestión y otro sin ella. Solo el propietario o Laurodrix autorizan instalaciones que necesiten preparación administrativa.",
+      "setup": "Dos miembros de prueba del mismo grupo, uno con gestión y otro sin ella. Solo los administradores autorizan instalaciones que necesiten preparación administrativa.",
       "steps": [
         "Entrad por la misma puerta, comparad la instancia y comprobad que solo el rango autorizado modifica la producción.",
         "Observad un pedido y su depósito en el alijo; anotad lote y cantidad recibidos."
@@ -2392,7 +2392,7 @@
       "Usa el teléfono en el inventario y responde a las pantallas del aparato. Las citas de entrega usan E en el contexto indicado."
     ],
     "test": {
-      "setup": "Un agente de servicio, un terminal de ensayo con mensajes ficticios y, para la segunda parte, vendedor elegible. El propietario o Laurodrix preparan cualquier objeto reservado.",
+      "setup": "Un agente de servicio, un terminal de ensayo con mensajes ficticios y, para la segunda parte, vendedor elegible. Los administradores preparan cualquier objeto reservado.",
       "steps": [
         "Compara la respuesta de un Burner con la de un modelo admisible. Comprueba que otra persona no toma una sesión ya ocupada.",
         "Para el tramo compartido, contrasta oferta rechazada, cierre de cita y pantallas de cada rol."
@@ -2421,7 +2421,7 @@
       "Pulsa E junto al suministro tras su llegada. Consulta el mapa y las notificaciones del Trap Phone."
     ],
     "test": {
-      "setup": "Solo el propietario o Laurodrix coordinan la habilitación administrativa si procede. Dos miembros con aparatos de la categoría requerida verifican la parte jugable.",
+      "setup": "Solo los administradores coordinan la habilitación administrativa si procede. Dos miembros con aparatos de la categoría requerida verifican la parte jugable.",
       "steps": [
         "Comparad qué muestra cada nivel antes de la llegada y después. Probad una recogida válida y una repetida.",
         "Registrad la recompensa individual y el respeto de la banda por ese mismo evento."

@@ -23,7 +23,7 @@
       "Pulsa F12 para consultar la organización y F2 para revisar el inventario."
     ],
     "test": {
-      "setup": "Un miembro del cuerpo y un civil. Si falta el rol de prueba, el propietario o Laurodrix preparan dos personajes adecuados.",
+      "setup": "Un miembro del cuerpo y un civil. Si falta el rol de prueba, los administradores preparan dos personajes adecuados.",
       "steps": [
         "Compara la estación antes y después de fichar.",
         "Recoge una radio y solicita más material hasta recibir el aviso del límite.",
@@ -215,7 +215,7 @@
       "Pulsa E sobre el indicio, el almacén o el laboratorio. Pulsa F2 para consultar la bolsa. Pulsa F6 para el MDT."
     ],
     "test": {
-      "setup": "Un agente, bolsas vacías y una muestra ya existente en la escena del simulacro. Si debe crearse una escena especial, la prepara el propietario o Laurodrix.",
+      "setup": "Un agente, bolsas vacías y una muestra ya existente en la escena del simulacro. Si debe crearse una escena especial, la prepara un administrador.",
       "steps": [
         "Intenta analizar la bolsa antes de registrarla. Regístrala y repite.",
         "Relaciona el informe con un expediente de prueba y pídele a otro agente autorizado que lo consulte."
@@ -307,7 +307,7 @@
       "Pulsa F6 para el MDT. Pulsa E sobre el detenido para la confirmación en el mundo."
     ],
     "test": {
-      "setup": "Un agente autorizado y un voluntario con personaje de pruebas, saldo y pertenencias anotados. Acordad con el propietario o Laurodrix la restitución de multa y custodia antes de confirmar.",
+      "setup": "Un agente autorizado y un voluntario con personaje de pruebas, saldo y pertenencias anotados. Acordad con un administrador la restitución de multa y custodia antes de confirmar.",
       "steps": [
         "Guardad primero la ficha y comprobad que aún no ha habido ingreso ni cargo.",
         "Completad una sola vez la confirmación con el participante correcto y verificad el resumen en ambas pantallas."
@@ -338,7 +338,7 @@
       "Pulsa Ctrl izquierdo para la guía de prisión. Pulsa E en el quiosco, puesto, economato o ventanilla."
     ],
     "test": {
-      "setup": "Un recluso con personaje de prueba y una visita. Para disponer de un ingreso acordado, coordina previamente con el propietario o Laurodrix.",
+      "setup": "Un recluso con personaje de prueba y una visita. Para disponer de un ingreso acordado, coordina previamente con un administrador.",
       "steps": [
         "Compara tiempo y peculio antes y después de una tarea. Intenta comprar antes de ganar créditos y repite después.",
         "Solicita la visita y comprueba la devolución de efectos al salir."
@@ -371,7 +371,7 @@
       "Pulsa E sobre la persona, el panel o el quiosco. Pulsa F6 para la resolución del MDT."
     ],
     "test": {
-      "setup": "Un agente, un recluso elegible y un juez, con expedientes ficticios. El propietario o Laurodrix pueden preparar roles si faltan.",
+      "setup": "Un agente, un recluso elegible y un juez, con expedientes ficticios. Los administradores pueden preparar roles si faltan.",
       "steps": [
         "Prueba primero la consulta de una solicitud no elegible.",
         "Con el preso preparado, envía solicitud, tramita una condición y presenta al personaje en ventanilla.",
@@ -410,7 +410,7 @@
         "Cancela y reanuda una vez. Termina la ruta y compara el aviso con el resultado del preso."
       ],
       "expect": "La opción pertenece al recluso, el progreso del minijuego se conserva al volver y central recibe el aviso al consumarse la fuga.",
-      "cleanup": "El agente cierra el aviso. El propietario o Laurodrix coordinan la normalización del expediente ficticio y las pertenencias pendientes."
+      "cleanup": "El agente cierra el aviso. Los administradores coordinan la normalización del expediente ficticio y las pertenencias pendientes."
     },
     "issues": "La celda habilitada corresponde a Bolingbroke. Otra ubicación penitenciaria tiene sus propias actividades."
   },
@@ -598,7 +598,7 @@
       "Pulsa Ctrl izquierdo → EMS → Rescate con cuerdas para bolsa, voces y silbato."
     ],
     "test": {
-      "setup": "Dos miembros LSFD, autobomba habilitada y equipo en stock. El propietario o Laurodrix preparan una demostración especial si se necesita.",
+      "setup": "Dos miembros LSFD, autobomba habilitada y equipo en stock. Los administradores preparan una demostración especial si se necesita.",
       "steps": [
         "Un jugador coloca una pieza y el segundo comprueba posición y visibilidad.",
         "Enciende la cámara cerca del ejercicio, detén la toma y verifica que el operador continúa viendo su propio HUD.",
@@ -616,19 +616,19 @@
     "resources": [
       "adminsystem"
     ],
-    "intro": "El reporte del juego abre una conversación con las únicas dos personas con permisos de staff, el propietario y Laurodrix. La plantilla de Discord también está disponible para cualquier jugador.",
-    "who": "Cualquier jugador puede abrir su propio reporte. El propietario y Laurodrix atienden la cola de staff cuando están de servicio.",
+    "intro": "El reporte del juego abre una conversación con el equipo de staff de servicio. La plantilla de Discord también está disponible para cualquier jugador.",
+    "who": "Cualquier jugador puede abrir su propio reporte. Los administradores atienden la cola de staff cuando están de servicio.",
     "start": "Pulsa J durante la partida para llegar a «Mis reportes». Para un fallo técnico, copia la plantilla de errores de esta guía.",
     "steps": [
       "Elige categoría y describe el incidente con pasos concretos. Para un bug incluye el enlace al vídeo oculto, su minuto y segundo y la hora con zona horaria.",
       "Consulta «Mis reportes» para leer respuestas y continuar el mismo caso. Aporta información nueva en la conversación.",
-      "El propietario o Laurodrix atienden el caso desde el panel, responden y añaden una resolución al cerrarlo. El jugador comprueba el cierre desde su conversación."
+      "Los administradores atienden el caso desde el panel, responden y añaden una resolución al cerrarlo. El jugador comprueba el cierre desde su conversación."
     ],
     "controls": [
-      "Pulsa J para reportes. El propietario y Laurodrix pueden pulsar F10 para el panel. Son asignaciones de FiveM."
+      "Pulsa J para reportes. Los administradores pueden pulsar F10 para el panel. Son asignaciones de FiveM."
     ],
     "test": {
-      "setup": "Un jugador y el propietario o Laurodrix en servicio. Usad una incidencia ficticia, con un vídeo preparado sin datos privados.",
+      "setup": "Un jugador y un administrador de servicio. Usad una incidencia ficticia, con un vídeo preparado sin datos privados.",
       "steps": [
         "El jugador abre un solo caso y añade el enlace y la marca de tiempo.",
         "El responsable responde, registra una nota interna y cierra con una resolución.",
@@ -646,8 +646,8 @@
     "resources": [
       "adminsystem"
     ],
-    "intro": "El panel permite al propietario y a Laurodrix atender reportes, consultar herramientas autorizadas y coordinar un simulacro.",
-    "who": "Solo el propietario y Laurodrix tienen permisos de staff. Cualquier jugador puede participar como voluntario o informar de un error.",
+    "intro": "El panel permite al equipo de administración atender reportes, consultar herramientas autorizadas y coordinar un simulacro.",
+    "who": "El propietario, Laurodrix (laurodrixz) y PaleNewt0897 tienen acceso administrativo completo al panel de txAdmin y al juego. Cualquier jugador puede participar como voluntario o informar de un error.",
     "start": "El responsable abre el panel y entra de servicio. El voluntario mantiene su rol ordinario de juego.",
     "steps": [
       "Revisa la cola, asigna el incidente y acuerda con el participante qué se va a probar.",
@@ -658,7 +658,7 @@
       "El responsable pulsa F10 para el panel de staff. Un participante usa J para seguir su reporte."
     ],
     "test": {
-      "setup": "El propietario o Laurodrix y, si hace falta, un segundo jugador que participa voluntariamente con personaje de pruebas.",
+      "setup": "Un administrador y, si hace falta, un segundo jugador que participa voluntariamente con personaje de pruebas.",
       "steps": [
         "Primero intenta abrir una herramienta que exige servicio fuera de turno.",
         "Entra de servicio, consulta Reportes y revisa que el participante no tenga acceso a las herramientas de staff.",
@@ -987,7 +987,7 @@
       "El organizador selecciona circuito, modalidad, vueltas, plazas, hora y cuota. Desde el panel puede fijar opciones como clase permitida. Decide si la prueba será legal según el rol.",
       "Los pilotos se inscriben y siguen el GPS al punto de salida, al volante de su vehículo. Se pueden retirar antes de la salida para recuperar la inscripción.",
       "Espera la cuenta atrás, atraviesa las puertas en orden y termina todas las vueltas. Consulta clasificación y resultado en Historial.",
-      "El propietario o Laurodrix pueden editar un circuito de pruebas a pie, fuera de carrera, y realizar una salida de ensayo individual con el permiso correspondiente."
+      "Los administradores pueden editar un circuito de pruebas a pie, fuera de carrera, y realizar una salida de ensayo individual con el permiso correspondiente."
     ],
     "controls": [
       "Pulsa Ctrl izquierdo → Carreras para el panel. El móvil admite los botones de inscripción, salida y GPS. En el editor autorizado, clic coloca o selecciona una puerta, Q/E la giran y Ctrl+Z deshace."
@@ -1015,7 +1015,7 @@
       "rp_garage"
     ],
     "intro": "El taller presta las herramientas del turno, organiza el trabajo y mantiene caja, plantilla y suministros.",
-    "who": "Personal del taller según rango. El catálogo y la revisión básica admiten clientes. El propietario y Laurodrix se encargan de la preparación que requiera staff.",
+    "who": "Personal del taller según rango. El catálogo y la revisión básica admiten clientes. Los administradores se encargan de la preparación que requiera staff.",
     "start": "En un taller ya configurado localiza Fichar, Taquilla y Portátil.",
     "steps": [
       "Ficha en el punto y revisa en el inventario la dotación prestada. Desde el portátil comprueba si figuras de servicio y qué órdenes hay.",
@@ -1027,7 +1027,7 @@
       "Pulsa E en las estaciones y F2 para la dotación. Ctrl izquierdo abre las acciones propias de taller."
     ],
     "test": {
-      "setup": "Un miembro del taller, un civil y, para dirección, un gerente con fondos de ensayo. Si no existe un taller utilizable, el propietario o Laurodrix preparan uno de pruebas.",
+      "setup": "Un miembro del taller, un civil y, para dirección, un gerente con fondos de ensayo. Si no existe un taller utilizable, los administradores preparan uno de pruebas.",
       "steps": [
         "Comprueba el punto como civil, ficha con el mecánico y cuenta los préstamos. Intenta guardar un préstamo en la taquilla.",
         "Abre el portátil, pide un suministro autorizado y recógelo al llegar. Cierra y vuelve a abrir el turno."
@@ -1275,7 +1275,7 @@
       "Pulsa Ctrl izquierdo → Prisión para la guía y E en el punto o sobre el participante. En el examen y los retos confirma con la interfaz."
     ],
     "test": {
-      "setup": "Dos internos voluntarios de la misma prisión y, si hace falta preparar custodia, el propietario o Laurodrix. Usad una ronda sin apuesta.",
+      "setup": "Dos internos voluntarios de la misma prisión y, si hace falta preparar custodia, un administrador. Usad una ronda sin apuesta.",
       "steps": [
         "Haz una tarea o el examen y anota el cambio de conducta. Propón un reto y recházalo, luego repite y termínalo.",
         "Comprueba desde ambas pantallas el resultado y que no quede una pelea o interacción abierta."
@@ -1294,7 +1294,7 @@
       "policesystem"
     ],
     "intro": "Los mandos definen las funciones de su plantilla y pueden preparar uniformes propios de su organismo y modelo de personaje.",
-    "who": "El personal consulta sus opciones según rango. Los rangos 8, 9 y 10 de la agencia de servicio pueden editar uniformes de su propio cuerpo. Solo el propietario y Laurodrix preparan altas que exijan staff.",
+    "who": "El personal consulta sus opciones según rango. Los rangos 8, 9 y 10 de la agencia de servicio pueden editar uniformes de su propio cuerpo. Las altas que exijan permisos de staff las prepara un administrador.",
     "start": "Desde tu sede, ficha y acude al vestuario. Para consultar la organización y sus integrantes abre el menú del jugador o el punto de jefatura.",
     "steps": [
       "En el vestuario selecciona «Gestionar uniformes de la agencia». Abre una definición de tu modelo o crea una de ensayo. Selecciona prendas del catálogo, accesorios y rango mínimo.",

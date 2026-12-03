@@ -12,10 +12,10 @@
       "rp_peds"
     ],
     "intro": "Crea la identidad con la que vas a vivir en Los Santos y escoge dónde empieza su historia.",
-    "who": "Necesitas FiveM y una cuenta admitida en la lista de acceso de Grand Theft Stories. La admisión te permite jugar. Los permisos de staff están reservados al propietario y a Laurodrix.",
+    "who": "Necesitas FiveM y una cuenta admitida en la lista de acceso de Grand Theft Stories. La admisión te da acceso de jugador. Solo el propietario, Laurodrix (laurodrixz) y PaleNewt0897 tienen permisos de administración en el panel y en el juego.",
     "start": "Intenta conectar a Grand Theft Stories desde FiveM. Si es tu primera vez, ten a mano el aviso que aparece durante la conexión.",
     "steps": [
-      "Si tu cuenta aún no está admitida, txAdmin muestra un código de solicitud. Pásaselo en privado al propietario o a Laurodrix en la comunidad. Cuando te confirmen la aprobación, vuelve a conectar con la misma cuenta.",
+      "Si tu cuenta aún no está admitida, txAdmin muestra un código de solicitud. Pásaselo en privado a un administrador en la comunidad. Cuando te confirmen la aprobación, vuelve a conectar con la misma cuenta.",
       "Una vez admitido, deja que termine la pantalla de carga hasta ver el selector de personajes.",
       "Elige una ranura disponible, crea el personaje y completa sus datos de identidad.",
       "Escoge la vivienda inicial entre las disponibles. Ajusta el aspecto y la ropa en el editor.",
@@ -26,9 +26,9 @@
       "Ratón · pulsa las opciones del selector y los botones de confirmación."
     ],
     "test": {
-      "setup": "Para probar el alta hacen falta una cuenta pendiente, el propietario o Laurodrix y una ranura de personaje de ensayo. Para probar solo la reentrada basta un jugador admitido con personaje.",
+      "setup": "Para probar el alta hacen falta una cuenta pendiente, un administrador y una ranura de personaje de ensayo. Para probar solo la reentrada basta un jugador admitido con personaje.",
       "steps": [
-        "El jugador intenta conectar y entrega el código a staff. El propietario o Laurodrix lo contrasta en Allowlist de txAdmin y aprueba la solicitud acordada. El jugador vuelve a conectar con la misma cuenta.",
+        "El jugador intenta conectar y entrega el código a staff. Un administrador lo contrasta en Allowlist de txAdmin y aprueba la solicitud acordada. El jugador vuelve a conectar con la misma cuenta.",
         "Completa la creación o anota el último paso alcanzado.",
         "Sal de forma normal y vuelve a entrar con ese personaje. Comprueba el aspecto, el destino y los objetos propios."
       ],
@@ -160,7 +160,7 @@
         "Comprueba el bloqueo de la firma con campos pendientes. Para probar el envío, usa una ficha de prueba ya firmada y rechaza la primera invitación."
       ],
       "expect": "El borrador conserva los datos y solo el invitado que acepta lee lo compartido.",
-      "cleanup": "Cierra el libro. Una reapertura administrativa de una ficha firmada corresponde al propietario o a Laurodrix."
+      "cleanup": "Cierra el libro. Una reapertura administrativa de una ficha firmada corresponde a un administrador."
     },
     "issues": "La creación nueva exige firmar. La ficha firmada queda cerrada a ediciones ordinarias.",
     "evidence": "23/11/2026. Se abrió el borrador desde F12 y se vio el bloqueo al faltar campos. Firma y lectura compartida quedaron pendientes."
@@ -349,7 +349,7 @@
       "Ratón · selecciona y confirma el conjunto del catálogo."
     ],
     "test": {
-      "setup": "Un miembro y un mando de la misma agencia, ambos de servicio. Si faltan permisos para preparar el ensayo, solo el propietario o Laurodrix los tramitan.",
+      "setup": "Un miembro y un mando de la misma agencia, ambos de servicio. Si faltan permisos para preparar el ensayo, solo los administradores los tramitan.",
       "steps": [
         "Equipa un uniforme existente. Prueba una ranura bloqueada y una permitida.",
         "Vuelve a ropa civil y compara con el conjunto anterior."
@@ -419,7 +419,7 @@
         "Pide el examen a corta distancia y contrasta lo que observa cada participante. Comprueba que se puede rechazar una interacción opcional."
       ],
       "expect": "Cada uno ve la información correspondiente a su rol y conserva el control al cerrar.",
-      "cleanup": "Termina la consulta y cierra paneles y escenas. Si hace falta restaurar un personaje de prueba, coordínalo con el propietario o Laurodrix."
+      "cleanup": "Termina la consulta y cierra paneles y escenas. Si hace falta restaurar un personaje de prueba, coordínalo con un administrador."
     },
     "issues": "Las necesidades y los registros clínicos son del personaje. Preserva la privacidad del paciente si grabas un fallo.",
     "evidence": "20/11/2026. Se vieron lesiones en la pantalla de un personaje caído. El tratamiento y los resultados en el MDT quedaron pendientes para dos jugadores."
@@ -576,7 +576,7 @@
       "Ctrl izquierdo · pulsa y elige Casa cerca de la vivienda."
     ],
     "test": {
-      "setup": "Dos jugadores, uno con piso y llave propios y otro visitante sin acceso. Para comprobar una compra, acuerda una propiedad de prueba con el propietario o Laurodrix.",
+      "setup": "Dos jugadores, uno con piso y llave propios y otro visitante sin acceso. Para comprobar una compra, acuerda una propiedad de prueba con un administrador.",
       "steps": [
         "El visitante intenta entrar estando cerrada, llama al timbre y espera.",
         "El anfitrión abre y ambos salen por la puerta. Comprueba después el acceso con la llave correcta."
@@ -674,7 +674,7 @@
       "F2 · pulsa y usa el formulario o documento."
     ],
     "test": {
-      "setup": "Dos personajes de Justicia con funciones de emisión y firma, ambos de servicio. Si faltan roles de ensayo, su preparación administrativa corresponde al propietario o a Laurodrix.",
+      "setup": "Dos personajes de Justicia con funciones de emisión y firma, ambos de servicio. Si faltan roles de ensayo, su preparación administrativa corresponde a un administrador.",
       "steps": [
         "Emite un formulario con un identificador ficticio de ensayo. Prueba leerlo antes de firmar.",
         "Entrégalo al juez, registra la resolución y coteja número, estado y copia."
@@ -971,8 +971,8 @@
       "rp_bossmenu"
     ],
     "intro": "Prepara un restaurante o tienda con sus puntos de trabajo, flota, llavero y carta para atender clientes.",
-    "who": "La creación administrativa está reservada al propietario y a Laurodrix. La dirección del negocio y empleados actúan con sus permisos de rol.",
-    "start": "Para preparar una prueba, acuerda un local dedicado con el propietario o Laurodrix. La dirección usa su ordenador y los empleados su punto de fichaje.",
+    "who": "La creación administrativa está reservada al equipo de administración. La dirección del negocio y empleados actúan con sus permisos de rol.",
+    "start": "Para preparar una prueba, acuerda un local dedicado con un administrador. La dirección usa su ordenador y los empleados su punto de fichaje.",
     "steps": [
       "Staff configura local, zona, fichaje, caja o cajero, garaje y llavero. La dirección revisa la carta y los puestos y puede decorar según sus permisos.",
       "Desde el decorador selecciona un mueble, visualiza su posición y confirma dentro de la zona. Un puesto puede asociarse a un objeto del local.",
@@ -983,7 +983,7 @@
       "En el decorador, mueve la cámara con W/A/S/D, Q/E para altura y la rueda para girar. Esc permite cancelar."
     ],
     "test": {
-      "setup": "Propietario o Laurodrix para altas administrativas. Un encargado y un empleado para el recorrido de rol, con fondos y un local de prueba.",
+      "setup": "Un administrador para las altas de prueba. Un encargado y un empleado para el recorrido de rol, con fondos y un local de prueba.",
       "steps": [
         "Revisa los puntos obligatorios, prueba el fichaje y comprueba el estado desde el lado del cliente.",
         "Mueve un mueble de ensayo, guarda el cambio y visita la estación. Repite con un empleado sin permiso de mobiliario."
@@ -1124,7 +1124,7 @@
       "rp_doors"
     ],
     "intro": "Da de alta un inmueble de juego, delimita la parcela, prepara el interior y comprueba qué ve un posible visitante.",
-    "who": "El agente inmobiliario necesita su empleo de servicio. Las acciones administrativas quedan reservadas al propietario y a Laurodrix.",
+    "who": "El agente inmobiliario necesita su empleo de servicio. Las acciones administrativas quedan reservadas al equipo de administración.",
     "start": "Abre el menú de inmobiliaria con el rol autorizado en un lugar acordado. La acción admite asignación en los ajustes de FiveM.",
     "steps": [
       "En una parcela de ensayo sin adjudicar, define el contorno, el acceso, la modalidad de interior y la oferta. En un edificio revisa qué unidades se anuncian.",
@@ -1136,7 +1136,7 @@
       "E · pulsa para la visita desde la puerta. En el editor usa los controles que muestra la herramienta."
     ],
     "test": {
-      "setup": "Un agente inmobiliario de turno y un comprador ficticio. El propietario o Laurodrix acuerdan y supervisan cualquier alta administrativa.",
+      "setup": "Un agente inmobiliario de turno y un comprador ficticio. Los administradores acuerdan y supervisan cualquier alta administrativa.",
       "steps": [
         "Prepara una vivienda de ensayo sin ocupantes. Visítala desde una cuenta ordinaria y comprueba puerta, garaje y salida.",
         "Comprueba que al entrar en el garaje se ofrecen los vehículos propios del personaje autorizado."
@@ -1185,7 +1185,7 @@
       "rp_bossmenu"
     ],
     "intro": "Propón servicios y completa el trabajo artístico con la aprobación del cliente.",
-    "who": "Cliente y tatuador autorizados en un estudio activo con negocio asignado. El alta administrativa de un estudio corresponde al propietario o a Laurodrix.",
+    "who": "Cliente y tatuador autorizados en un estudio activo con negocio asignado. El alta administrativa de un estudio corresponde a un administrador.",
     "start": "El cliente ocupa la silla y el tatuador se coloca junto a él. Elige Ofrecer sesión de tatuaje.",
     "steps": [
       "El cliente acepta. El tatuador selecciona diseños disponibles para ese cliente y propone los servicios.",
@@ -1378,7 +1378,7 @@
       "E · pulsa ante cartel o puerta. Ctrl izquierdo · pulsa y elige Casa cerca de tu vivienda."
     ],
     "test": {
-      "setup": "Dos personajes de prueba con saldo y un inmueble sin ocupantes reservado al ensayo. Coordina con el propietario o Laurodrix cualquier modificación administrativa excepcional.",
+      "setup": "Dos personajes de prueba con saldo y un inmueble sin ocupantes reservado al ensayo. Coordina con un administrador cualquier modificación administrativa excepcional.",
       "steps": [
         "Publica y cancela una oferta sin transferir el título. Compara el importe mostrado al comprador.",
         "Para validar pagos, firma únicamente un contrato autorizado para ese inmueble de ensayo. Ambos revisan la primera operación y el acceso."
@@ -1603,7 +1603,7 @@
     ],
     "intro": "Comprueba dónde se muestra la munición y cómo se comunica un impacto de juego al sistema de heridas y asistencia.",
     "who": "Para comprobar la interfaz basta un personaje con equipo de juego autorizado. Una prueba de impactos requiere dos voluntarios en un escenario de ensayo acordado.",
-    "start": "Prepara la escena con el propietario o Laurodrix y anota equipo, estado médico inicial y quién observará cada pantalla.",
+    "start": "Prepara la escena con un administrador y anota equipo, estado médico inicial y quién observará cada pantalla.",
     "steps": [
       "Equipa el objeto desde el inventario. Al apuntar sigue visible la mira, mientras que la cantidad de munición se consulta en F2.",
       "Tras usar o recargar el equipo, vuelve a F2 y comprueba la cantidad real. Anota si aparece un indicador numérico de GTA sobre el mundo durante los cambios.",
@@ -1676,7 +1676,7 @@
       "E · pulsa sobre el empleado del depósito. Ctrl izquierdo · pulsa durante el servicio y elige el panel de Taxi."
     ],
     "test": {
-      "setup": "Un taxista y un miembro de dirección. Utiliza una empresa y un vehículo disponibles para la prueba. Si necesitas asignar rangos extraordinarios, acude al propietario o Laurodrix.",
+      "setup": "Un taxista y un miembro de dirección. Utiliza una empresa y un vehículo disponibles para la prueba. Si necesitas asignar rangos extraordinarios, acude a un administrador.",
       "steps": [
         "Compara qué pestañas puede abrir cada rango. Anota el progreso del conductor, completa una carrera y vuelve a comprobarlo.",
         "Con una mejora de letrero ya habilitada, guarda un texto de ensayo y observa el taxi desde fuera."
