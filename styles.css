@@ -316,7 +316,7 @@ li::marker {
 }
 .quick-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
 }
 .quick {
   padding: 24px 20px;
@@ -645,6 +645,55 @@ kbd {
 }
 .profile-row a {
   font-size: 0.87rem;
+}
+.sub-label {
+  font-size: 1.05rem;
+  margin: 18px 0 9px;
+  color: var(--muted);
+}
+.item-table {
+  display: grid;
+  gap: 7px;
+}
+.item-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 11px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.item-row > div:first-child {
+  min-width: 0;
+  flex: 1 1 240px;
+}
+.item-row code,
+.block code,
+.panel code,
+.notice code {
+  color: #f5db88;
+  overflow-wrap: anywhere;
+}
+.item-row small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.item-row .cmd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+.warn {
+  color: #f0a35e;
+  font-weight: 700;
+}
+.btn.mini {
+  padding: 5px 8px;
 }
 .twocol {
   columns: 2;

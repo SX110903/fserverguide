@@ -6,7 +6,7 @@ const files = [
   "app.js",
   "plantillas.js",
   "styles.css",
-  ...["perfil", "controles", "ciudad", "servicios", "actividades", "mundo"].map(
+  ...["perfil", "controles", "ciudad", "servicios", "actividades", "mundo", "pruebas"].map(
     (name) => "data/" + name + ".json",
   ),
   ...[

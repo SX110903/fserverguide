@@ -87,6 +87,8 @@ function result(s) {
   return `<a class="result" href="${ficha(s.id)}">${icon(groups[s.group]?.[0])}<div><strong>${esc(s.title)}</strong><small>${esc(s.intro)}</small></div>${icon("chev", "arrow sm")}</a>`;
 }
 let entries = [],
+  tests = [],
+  testIndex = new Map(),
   controls = [],
   profile = {},
   index = new Map(),
@@ -116,7 +118,7 @@ function home() {
   const quick = (dest, sym, title, detail) =>
     `<a href="${dest}" class="quick">${icon(sym)}<span><strong>${title}</strong><small>${detail}</small></span>${icon("chev", "sm")}</a>`;
   return `<section class="hero"><div class="wrap hero-in"><h1>Guía de la ciudad</h1><p>Encuentra cómo empezar cada actividad de Grand Theft Stories, qué tecla usar y qué deberías ver al probarla.</p><form id="home-search" class="search">${icon("search")}<label for="hero-query" class="sr">Buscar un sistema o una tecla</label><input id="hero-query" type="search" placeholder="Buscar un sistema o una tecla…" autocomplete="off"><button type="submit" aria-label="Buscar">${icon("arrow", "sm")}</button></form></div></section>
- <div class="shortcut-band"><div class="wrap quick-grid">${quick("#/sistema/entrar", "compass", "Cómo entrar", "Acceso y primer personaje")}${quick("#/controles", "keys", "Controles", "Teclas por acción y contexto")}${quick("#/discord", "note", "Plantillas de Discord", "Enseñar, probar y reportar")}</div></div>
+ <div class="shortcut-band"><div class="wrap quick-grid">${quick("#/sistema/entrar", "compass", "Cómo entrar", "Acceso y primer personaje")}${quick("#/controles", "keys", "Controles", "Teclas por acción y contexto")}${quick("#/pruebas", "shield", "Probar sistemas", "Pasos e ítems de prueba")}${quick("#/discord", "note", "Plantillas de Discord", "Enseñar, probar y reportar")}</div></div>
  <section class="wrap section"><div class="section-head"><h2>Explora los sistemas</h2>${link("#/sistemas", "Ver el índice completo", "inlink")}</div><div class="index-grid">${cards}</div></section>`;
 }
 function searchPage(params) {
@@ -253,6 +255,134 @@ function controlResults() {
       ? '<p class="empty">Ningún control coincide. Prueba el nombre del sistema o cambia el gesto.</p>'
       : "");
 }
+const kinds = { ilegal: "Ilegales", legal: "Legales" };
+const restricted = (name) =>
+  ["money", "black_money"].includes(name) || /^(WEAPON_|ammo-)/.test(name);
+const give = (it) => `/daritem #TUHASH ${it.name} ${it.qty || 1}`;
+const giveNote = `<div class="notice"><p><strong>Cómo darse los ítems.</strong> Un miembro del staff con permiso de objetos escribe <code>/daritem #HASH objeto cantidad</code> (alias <code>/giveitem</code>). El objetivo es el <code>#hash</code> del personaje o <code>Nombre_Apellido</code>, nunca el id. Tu #hash aparece en el menú del jugador (F12); el staff también lo ve con <code>/hash Nombre_Apellido</code>. El dinero (<code>money</code>, <code>black_money</code>), las armas (<code>WEAPON_…</code>) y la munición (<code>ammo-…</code>) solo los da un administrador. Desde la consola, <code>/additem id objeto cantidad</code> (requiere <code>group.admin</code>). En los ejemplos, cambia <code>#TUHASH</code> por el tuyo.</p><p>Si aún no tienes acceso, conecta y pide al staff que apruebe tu código de solicitud.</p></div>`;
+const copyBtn = (text) =>
+  `<button class="btn mini" type="button" data-cmd="${esc(text)}" aria-label="Copiar ${esc(text)}">${icon("copy", "sm")}</button>`;
+function testCard(t) {
+  return `<a class="result" href="#/prueba/${encodeURIComponent(t.id)}">${icon(t.kind === "ilegal" ? "key" : "shield")}<div><strong>${esc(t.title)}</strong><small>${esc(t.system)} · ${t.items.length} ${t.items.length === 1 ? "ítem" : "ítems"}${t.sinVerificar.length ? " · con puntos sin verificar" : ""}</small></div>${icon("chev", "arrow sm")}</a>`;
+}
+function testsPage(params) {
+  return page(
+    "Cómo probar cada sistema",
+    "Requisitos, ítems con su nombre interno, comando para dártelos, pasos numerados, resultado esperado y qué revisar si falla. Legales e ilegales.",
+    `${giveNote}<div class="filterbar">${searchField("test-query", "Buscar una prueba", "Ej. atraco, taladro, MDT, golf…", params.get("q") || "")}${select("kind-filter", "Tipo", [["", "Legales e ilegales"], ["ilegal", "Ilegales"], ["legal", "Legales"]], params.get("tipo") || "")}</div><p>${link("#/objetos", "Tabla de ítems de prueba por sistema", "inlink")}</p><div id="tests-output"></div>`,
+  );
+}
+function testResults() {
+  const q = document.querySelector("#test-query").value,
+    k = document.querySelector("#kind-filter").value,
+    w = terms(q);
+  const found = tests.filter(
+    (t) => (!k || t.kind === k) && matches(testIndex.get(t.id), w),
+  );
+  history.replaceState(null, "", "#/pruebas" + queryString({ q, tipo: k }));
+  const out = Object.keys(kinds)
+    .map((kind) => {
+      const rows = found.filter((t) => t.kind === kind);
+      const systems = [...new Set(rows.map((t) => t.system))];
+      return rows.length
+        ? `<h2 class="section-label">${kinds[kind]}</h2>` +
+            systems
+              .map(
+                (sys) =>
+                  `<h3 class="sub-label">${esc(sys)}</h3><div class="result-list">${rows
+                    .filter((t) => t.system === sys)
+                    .map(testCard)
+                    .join("")}</div>`,
+              )
+              .join("")
+        : "";
+    })
+    .join("");
+  document.querySelector("#tests-output").innerHTML =
+    `<p class="count" role="status">${found.length} ${found.length === 1 ? "prueba" : "pruebas"}.</p>` +
+    (out ||
+      `<div class="empty"><p>No hay pruebas que coincidan.</p><a class="inlink" href="#/pruebas">Restablecer búsqueda</a></div>`);
+}
+function itemRows(items) {
+  return `<div class="item-table">${items
+    .map(
+      (it) =>
+        `<div class="item-row"><div><code>${esc(it.name)}</code><small>${esc(it.label)}${it.why ? " · " + rich(it.why) : ""}${it.verified ? "" : ' · <span class="warn">sin verificar</span>'}${restricted(it.name) ? " · solo administrador" : ""}</small></div><div class="cmd"><code>${esc(give(it))}</code>${copyBtn(give(it))}</div></div>`,
+    )
+    .join("")}</div>`;
+}
+// Los textos de las pruebas marcan el código entre comillas invertidas.
+const rich = (v) => esc(v).replace(/`([^`]+)`/g, "<code>$1</code>");
+const richList = (items, tag = "ul") =>
+  `<${tag}>${items.map((v) => `<li>${rich(v)}</li>`).join("")}</${tag}>`;
+function testDetail(t) {
+  // Recursos compartidos por casi todo: no sirven para relacionar fichas.
+  const shared = ["rp_inventory", "rp_minigames", "ox_target", "ox_lib", "rp_core"];
+  const own = t.resources.filter((r) => !shared.includes(r));
+  const peers = entries.filter((e) => e.resources.some((r) => own.includes(r)));
+  return page(
+    t.title,
+    `${t.kind === "ilegal" ? "Ilegal" : "Legal"} · ${t.system}`,
+    `<div class="detail-grid"><article class="article">
+ ${block("Requisitos", richList(t.requisitos))}
+ ${block("Ítems necesarios", t.items.length ? itemRows(t.items) + `<p class="meta">Pide estos ítems a un miembro del staff. ${link("#/objetos", "Ver todos los ítems", "inlink")}</p>` : par("Esta prueba no necesita ítems."))}
+ ${t.commands.length ? block("Comandos útiles", `<ul>${t.commands.map((c) => `<li><code>${esc(c)}</code></li>`).join("")}</ul>`) : ""}
+ ${block("Pasos de la prueba", richList(t.pasos, "ol"))}
+ ${block("Resultado esperado", `<p>${rich(t.esperado)}</p>`)}
+ ${block("Si falla, revisa", richList(t.siFalla) + link("#/discord/error", "Abrir la plantilla de error", "inlink"))}
+ </article><aside>${t.sinVerificar.length ? `<section class="panel"><div class="chip">Sin verificar</div><h2>Puntos sin confirmar</h2>${richList(t.sinVerificar)}</section>` : `<section class="panel"><div class="chip">Verificado en el código</div><p>Los nombres de ítems y comandos de esta ficha se han comprobado en el código del servidor. Falta confirmar el recorrido en FiveM.</p></section>`}
+ <section class="panel"><h2>Recursos</h2><p class="meta">${esc(t.resources.join(" · "))}</p>${peers.length ? `<h3>Fichas de la guía</h3><ul>${peers
+   .slice(0, 6)
+   .map((e) => `<li>${link(ficha(e.id), e.title)}</li>`)
+   .join(
+     "",
+   )}</ul>` : ""}<div class="btnrow">${link("#/pruebas", "Volver a las pruebas", "inlink")}</div></section></aside></div>`,
+    link("#/pruebas", "Pruebas"),
+  );
+}
+function itemsPage(params) {
+  return page(
+    "Ítems de prueba",
+    "Todos los ítems que piden las pruebas, agrupados por sistema, con el comando listo para copiar.",
+    `${giveNote}<div class="filterbar">${searchField("item-query", "Buscar un ítem", "Ej. lockpick, ganzúa, fichas…", params.get("q") || "")}${select("item-kind", "Tipo", [["", "Legales e ilegales"], ["ilegal", "Ilegales"], ["legal", "Legales"]], params.get("tipo") || "")}</div><div id="items-output"></div>`,
+  );
+}
+function itemResults() {
+  const q = document.querySelector("#item-query").value,
+    k = document.querySelector("#item-kind").value,
+    w = terms(q);
+  history.replaceState(null, "", "#/objetos" + queryString({ q, tipo: k }));
+  const systems = new Map();
+  for (const t of tests) {
+    if (k && t.kind !== k) continue;
+    for (const it of t.items) {
+      if (!matches(norm([it.name, it.label, it.why, t.title, t.system].join(" ")), w))
+        continue;
+      const sys = systems.get(t.system) || new Map();
+      if (!sys.has(it.name)) sys.set(it.name, { ...it, tests: [] });
+      sys.get(it.name).tests.push(t);
+      systems.set(t.system, sys);
+    }
+  }
+  let total = 0;
+  const html = [...systems]
+    .map(([sys, items]) => {
+      total += items.size;
+      return `<h2 class="section-label">${esc(sys)}</h2><div class="item-table">${[
+        ...items.values(),
+      ]
+        .map(
+          (it) =>
+            `<div class="item-row"><div><code>${esc(it.name)}</code><small>${esc(it.label)}${it.verified ? "" : ' · <span class="warn">sin verificar</span>'}${restricted(it.name) ? " · solo administrador" : ""} · ${it.tests.map((t) => link("#/prueba/" + encodeURIComponent(t.id), t.title)).join(", ")}</small></div><div class="cmd"><code>${esc(give(it))}</code>${copyBtn(give(it))}</div></div>`,
+        )
+        .join("")}</div>`;
+    })
+    .join("");
+  document.querySelector("#items-output").innerHTML =
+    `<p class="count" role="status">${total} ${total === 1 ? "ítem" : "ítems"} en ${systems.size} ${systems.size === 1 ? "sistema" : "sistemas"}.</p>` +
+    (html ||
+      `<div class="empty"><p>Ningún ítem coincide.</p><a class="inlink" href="#/objetos">Restablecer búsqueda</a></div>`);
+}
 function staff() {
   return page(
     "Pruebas de staff",
@@ -336,7 +466,8 @@ function render() {
   document.querySelector("#feedback").textContent = "";
   const { parts, params } = route();
   const [screen = "", id] = parts;
-  const current = screen === "sistema" ? "sistemas" : screen;
+  const current =
+    screen === "sistema" ? "sistemas" : screen === "prueba" ? "pruebas" : screen;
   nav.classList.remove("open");
   toggle.setAttribute("aria-expanded", "false");
   for (const a of nav.querySelectorAll("a")) {
@@ -349,6 +480,10 @@ function render() {
   else if (screen === "staff") main.innerHTML = staff();
   else if (screen === "discord") main.innerHTML = discord(id);
   else if (screen === "cobertura") main.innerHTML = coverage();
+  else if (screen === "pruebas") main.innerHTML = testsPage(params);
+  else if (screen === "objetos") main.innerHTML = itemsPage(params);
+  else if (screen === "prueba" && tests.some((t) => t.id === id))
+    main.innerHTML = testDetail(tests.find((t) => t.id === id));
   else if (screen === "sistema" && lookup.has(id))
     main.innerHTML = detail(lookup.get(id));
   else
@@ -375,6 +510,16 @@ function render() {
       .querySelector("#gesture-filter")
       .addEventListener("change", controlResults);
   }
+  if (screen === "pruebas") {
+    testResults();
+    document.querySelector("#test-query").addEventListener("input", testResults);
+    document.querySelector("#kind-filter").addEventListener("change", testResults);
+  }
+  if (screen === "objetos") {
+    itemResults();
+    document.querySelector("#item-query").addEventListener("input", itemResults);
+    document.querySelector("#item-kind").addEventListener("change", itemResults);
+  }
   document.title =
     main.querySelector("h1").textContent + " · Grand Theft Stories";
   main.focus({ preventScroll: true });
@@ -393,6 +538,12 @@ main.addEventListener("submit", (e) => {
 main.addEventListener("click", (e) => {
   const b = e.target.closest("button[data-copy]");
   if (b) copyTemplate(b.dataset.copy, b);
+  const c = e.target.closest("button[data-cmd]");
+  if (c)
+    navigator.clipboard.writeText(c.dataset.cmd).then(
+      () => toast("Comando copiado: " + c.dataset.cmd),
+      () => toast("No se pudo copiar. Selecciona el comando a mano."),
+    );
 });
 async function loadJSON(name) {
   const resp = await fetch("data/" + name + ".json");
@@ -402,7 +553,25 @@ async function loadJSON(name) {
 async function init() {
   try {
     const loaded = await Promise.all(
-      [...sources, "controles", "perfil"].map(loadJSON),
+      [...sources, "controles", "perfil", "pruebas"].map(loadJSON),
+    );
+    tests = loaded.pop();
+    testIndex = new Map(
+      tests.map((t) => [
+        t.id,
+        norm(
+          [
+            t.title,
+            t.system,
+            t.kind,
+            ...t.resources,
+            ...t.requisitos,
+            ...t.items.flatMap((i) => [i.name, i.label]),
+            ...t.commands,
+            ...t.pasos,
+          ].join(" "),
+        ),
+      ]),
     );
     entries = loaded.slice(0, sources.length).flat();
     controls = loaded.at(-2);

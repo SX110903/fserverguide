@@ -85,6 +85,33 @@ for (const label of [
     templates.error.text.includes(label),
     "Falta en la plantilla: " + label,
   );
+const tests = await json("pruebas");
+const testIds = new Set();
+let itemCount = 0;
+const secret =
+  /license:|discord:|fivem:|steam:|(?:password|contraseña)\s*[:=]|\b\d{1,3}(?:\.\d{1,3}){3}\b/i;
+for (const t of tests) {
+  assert.match(t.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+  assert.ok(!testIds.has(t.id), "Prueba repetida: " + t.id);
+  testIds.add(t.id);
+  assert.ok(["legal", "ilegal"].includes(t.kind), t.id + " kind");
+  for (const key of ["title", "system", "esperado"]) text(t[key], t.id + " " + key);
+  for (const key of ["resources", "requisitos", "pasos", "siFalla"])
+    texts(t[key], t.id + " " + key);
+  for (const res of t.resources)
+    assert.ok(known.has(res), t.id + ": recurso fuera del perfil " + res);
+  assert.ok(Array.isArray(t.items) && Array.isArray(t.commands), t.id);
+  assert.ok(Array.isArray(t.sinVerificar), t.id + " sinVerificar");
+  for (const it of t.items) {
+    assert.match(it.name, /^[\w-]+$/, t.id + " ítem " + it.name);
+    text(it.label, t.id + " " + it.name);
+    assert.ok(Number.isInteger(it.qty) && it.qty > 0, t.id + " qty " + it.name);
+    assert.equal(typeof it.verified, "boolean", t.id + " verified " + it.name);
+    itemCount++;
+  }
+  assert.ok(!secret.test(JSON.stringify(t)), "Dato privado en " + t.id);
+}
+assert.ok(tests.length > 0, "Faltan las pruebas");
 console.log(
-  `${entries.length} fichas válidas, ${covered.size}/${known.size} recursos, ${controls.length} controles y 3 plantillas con ejemplo.`,
+  `${entries.length} fichas válidas, ${covered.size}/${known.size} recursos, ${controls.length} controles y 3 plantillas con ejemplo. ${tests.length} pruebas con ${itemCount} ítems.`,
 );

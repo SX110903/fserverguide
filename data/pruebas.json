@@ -1,0 +1,5175 @@
+[
+  {
+    "id": "drogas-cultivo",
+    "title": "Cultivo de marihuana, coca y adormidera",
+    "kind": "ilegal",
+    "system": "Drogas",
+    "resources": [
+      "drugsystem"
+    ],
+    "requisitos": [
+      "Personaje civil o fuera de servicio de cualquier organismo del gobierno.",
+      "A pie, en la calle, lejos de comisarías y hospitales.",
+      "Material: con `/daritem` o comprado en el Proveedor de Vespucci (sin blip, «Comprar» con E en el mostrador, cobra en efectivo)."
+    ],
+    "items": [
+      {
+        "name": "weed_seed",
+        "label": "Semillas de marihuana",
+        "qty": 2,
+        "why": "Se planta; da hoja de marihuana",
+        "verified": true
+      },
+      {
+        "name": "coca_seed",
+        "label": "Semillas de coca",
+        "qty": 1,
+        "why": "Se planta; da hoja de coca",
+        "verified": true
+      },
+      {
+        "name": "poppy_seed",
+        "label": "Semillas de adormidera",
+        "qty": 1,
+        "why": "Se planta; da cápsulas de adormidera",
+        "verified": true
+      },
+      {
+        "name": "watering_can",
+        "label": "Regadera",
+        "qty": 4,
+        "why": "+25 de agua a una planta",
+        "verified": true
+      },
+      {
+        "name": "fertilizer",
+        "label": "Abono",
+        "qty": 4,
+        "why": "+25 de abono a una planta",
+        "verified": true
+      },
+      {
+        "name": "grow_light",
+        "label": "Foco de cultivo",
+        "qty": 1,
+        "why": "Las plantas a 5 m crecen más rápido y dan una unidad más",
+        "verified": true
+      },
+      {
+        "name": "battery",
+        "label": "Batería",
+        "qty": 2,
+        "why": "60 minutos de foco",
+        "verified": true
+      },
+      {
+        "name": "money",
+        "label": "Efectivo",
+        "qty": 3000,
+        "why": "Solo si compras en el Proveedor (lo da un administrador)",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/daritem #hash weed_leaf 10 (saltar el cultivo y probar el secadero)"
+    ],
+    "pasos": [
+      "Usa la semilla desde el inventario (TAB): se abre el editor con el modelo; colócala a 3 m como mucho y confirma con Enter.",
+      "Coloca el foco igual, a menos de 5 m de las plantas, y con E elige «Poner una batería».",
+      "Con E sobre cada planta, «Regar» y «Abonar» nada más plantarla: arrastra la regadera o el abono a la planta con el ratón.",
+      "Con E, «Revisar»: muestra crecimiento, agua, abono y salud.",
+      "Espera unos 34 minutos con foco (unos 50 sin él). El modelo cambia hacia el 34 % y el 67 %.",
+      "Al 100 %, E «Cosechar».",
+      "Opcional: deja una planta sin regar hasta que muera y usa «Retirar la planta muerta»."
+    ],
+    "esperado": "«Has cosechado N (pureza X %).»: de 2 a 6 hojas (una más con foco), pureza tope 80 y lote que empieza por G. No deja colocar a más de 3 m, a menos de 0,8 m de otro objeto ni junto a comisarías u hospitales. Tope de 12 plantas y 4 focos por persona. La planta sigue ahí tras salir y volver a entrar.",
+    "siFalla": [
+      "«Demasiado cerca de una comisaría o de un hospital.»: aléjate y repite.",
+      "«Ya tienes todos los que puedes colocar de este tipo.»: has llegado al tope; recoge alguno.",
+      "Si la planta no avanza, mira con «Revisar» si le falta agua o abono.",
+      "Abre F8 y haz captura de cualquier texto rojo."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "drogas-cocina-secado",
+    "title": "Hoguera de coca, reactor de meta y secadero",
+    "kind": "ilegal",
+    "system": "Drogas",
+    "resources": [
+      "drugsystem",
+      "govsystem"
+    ],
+    "requisitos": [
+      "Personaje civil o fuera de servicio, a pie, lejos de comisarías y hospitales.",
+      "Reserva unos 25 minutos: el reactor y el secadero tardan 20 minutos cada uno."
+    ],
+    "items": [
+      {
+        "name": "campfire",
+        "label": "Hoguera",
+        "qty": 1,
+        "why": "Se coloca para cocinar la coca",
+        "verified": true
+      },
+      {
+        "name": "cooking_pot",
+        "label": "Olla",
+        "qty": 1,
+        "why": "Se pone en la hoguera; vuelve al recogerla",
+        "verified": true
+      },
+      {
+        "name": "charcoal",
+        "label": "Saco de carbón",
+        "qty": 2,
+        "why": "20 minutos de fuego cada uno",
+        "verified": true
+      },
+      {
+        "name": "coca_leaf",
+        "label": "Hoja de coca",
+        "qty": 10,
+        "why": "Una tanda de la hoguera",
+        "verified": true
+      },
+      {
+        "name": "acetone",
+        "label": "Acetona",
+        "qty": 1,
+        "why": "Una por cada 10 hojas de coca",
+        "verified": true
+      },
+      {
+        "name": "meth_machine",
+        "label": "Reactor de metanfetamina",
+        "qty": 1,
+        "why": "Se coloca para cocinar la meta (pesa 15 kg)",
+        "verified": true
+      },
+      {
+        "name": "hydrogen",
+        "label": "Cloruro de hidrógeno",
+        "qty": 2,
+        "why": "Reactivo; uno por tanda",
+        "verified": true
+      },
+      {
+        "name": "caustic_soda",
+        "label": "Sosa cáustica",
+        "qty": 2,
+        "why": "Reactivo; uno por tanda",
+        "verified": true
+      },
+      {
+        "name": "muriatic_acid",
+        "label": "Ácido muriático",
+        "qty": 2,
+        "why": "Reactivo; uno por tanda",
+        "verified": true
+      },
+      {
+        "name": "antifreeze",
+        "label": "Anticongelante",
+        "qty": 3,
+        "why": "+20 al reactor; sin él explota",
+        "verified": true
+      },
+      {
+        "name": "drug_drier",
+        "label": "Secadero",
+        "qty": 2,
+        "why": "Seca hojas de marihuana y cápsulas de adormidera",
+        "verified": true
+      },
+      {
+        "name": "drug_fan",
+        "label": "Ventilador",
+        "qty": 1,
+        "why": "Hace funcionar los secaderos a 5 m",
+        "verified": true
+      },
+      {
+        "name": "battery",
+        "label": "Batería",
+        "qty": 1,
+        "why": "60 minutos de ventilador",
+        "verified": true
+      },
+      {
+        "name": "weed_leaf",
+        "label": "Hoja de marihuana",
+        "qty": 10,
+        "why": "Tanda del secadero",
+        "verified": true
+      },
+      {
+        "name": "opium_latex",
+        "label": "Cápsulas de adormidera",
+        "qty": 10,
+        "why": "Tanda del otro secadero",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/revive me (si te alcanza la explosión; requiere group.admin)"
+    ],
+    "pasos": [
+      "Coloca hoguera, reactor, ventilador y los dos secaderos desde el inventario con el editor (secaderos a menos de 5 m del ventilador).",
+      "Hoguera: con E, «Poner la olla», «Echar carbón» y «Echar hojas de coca»; cada cosa se arrastra con el ratón a la hoguera u olla.",
+      "Con fuego, E «Remover la olla» 4 veces: el minijuego sale sobre la olla; da vueltas sin parar ni salirte. Cada acierto suma 25 %.",
+      "Al 100 %, E «Sacar la tanda» en la hoguera.",
+      "Reactor: E «Cargar los reactivos» y enseguida «Echar anticongelante»; echa otro hacia el minuto 9. A los 20 minutos, «Sacar la tanda».",
+      "Secadero: «Poner una batería» al ventilador; en cada secadero, «Poner a secar» y arrastra el manojo a la barra. A los 20 minutos, «Sacar la tanda».",
+      "Prueba de explosión (opcional): segunda tanda del reactor sin anticongelante; quédate a 30–50 m."
+    ],
+    "esperado": "Hoguera: 5 «Cocaína sin cortar» por 10 hojas. Reactor: de 2 a 6 «Metanfetamina en bruto», lote M. Secadero: tantas unidades secas como entraron («Marihuana seca» y «Opio seco»), misma pureza y lote. Sin anticongelante, hacia el minuto 11 el reactor explota y se convierte en fuego. Con un 25 % por carga, la policía de servicio recibe «Olor a laboratorio de droga».",
+    "siFalla": [
+      "«La hoguera está apagada: echa carbón.» o «Pon antes una olla en la hoguera.»: falta ese paso.",
+      "«Se ha pegado al fondo: vuelve a remover.»: has fallado el minijuego; repite.",
+      "El secadero no avanza: comprueba que el ventilador tiene batería y está a menos de 5 m.",
+      "Si el reactor se destruye sin explotar, estabas a más de 120 m.",
+      "La hoguera se ve encendida aunque no tenga carbón: fallo conocido."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "drogas-laboratorio",
+    "title": "Laboratorio clandestino de metanfetamina",
+    "kind": "ilegal",
+    "system": "Drogas",
+    "resources": [
+      "drugsystem"
+    ],
+    "requisitos": [
+      "Abierto a cualquiera, sin banda.",
+      "La puerta está en el puerto de Los Santos (el laboratorio queda bajo tierra)."
+    ],
+    "items": [
+      {
+        "name": "meth_raw",
+        "label": "Metanfetamina en bruto",
+        "qty": 5,
+        "why": "Primera estación: congelar",
+        "verified": true
+      },
+      {
+        "name": "meth_frozen",
+        "label": "Metanfetamina congelada",
+        "qty": 5,
+        "why": "Segunda estación sin pasar por la primera",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "En la puerta, pulsa E y elige «Entrar al laboratorio».",
+      "En el congelador, E «Congelar la meta»: barra de 20 s, hasta 10 unidades.",
+      "En la mesa, E «Romper y envasar»: escena de martillo y de envasado, 20 s.",
+      "Muévete 2 m durante una barra para comprobar que se cancela.",
+      "E «Salir del laboratorio»."
+    ],
+    "esperado": "No caes al vacío al entrar. «Has congelado N.» y luego «Has roto y envasado N.»: sale «Cristal sin cortar» con la misma pureza y lote. Al salir apareces en la puerta.",
+    "siFalla": [
+      "«No llevas meta en bruto.» o «No llevas meta congelada.»: falta el objeto de esa estación.",
+      "«Lo que llevabas ha cambiado. Vuelve a empezar.»: has movido el inventario durante la barra.",
+      "Si caes al vacío o las estaciones están a mala altura, haz captura y anota dónde estabas."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "drogas-corte",
+    "title": "Corte y envasado en la báscula",
+    "kind": "ilegal",
+    "system": "Drogas",
+    "resources": [
+      "drugsystem",
+      "rp_minigames"
+    ],
+    "requisitos": [
+      "Una mesa: la `cutting_table` o cualquier mesa del mapa o de una casa.",
+      "El material de corte no lo vende el Proveedor: ferretería (mesa, báscula, acetona), farmacia (paracetamol, creatina, polvo de corte) y 24/7 (tabaco, bolsitas)."
+    ],
+    "items": [
+      {
+        "name": "drug_scale",
+        "label": "Báscula de precisión",
+        "qty": 1,
+        "why": "Puesto de corte; no se gasta",
+        "verified": true
+      },
+      {
+        "name": "cutting_table",
+        "label": "Mesa de corte",
+        "qty": 1,
+        "why": "Mesa donde poner la báscula (opcional)",
+        "verified": true
+      },
+      {
+        "name": "empty_baggie",
+        "label": "Bolsita vacía",
+        "qty": 30,
+        "why": "Una por paquete que sale",
+        "verified": true
+      },
+      {
+        "name": "cocaine_pure",
+        "label": "Cocaína sin cortar",
+        "qty": 10,
+        "why": "Producto a cortar",
+        "verified": true
+      },
+      {
+        "name": "paracetamol",
+        "label": "Paracetamol",
+        "qty": 5,
+        "why": "Agente de corte de la cocaína",
+        "verified": true
+      },
+      {
+        "name": "weed_dried",
+        "label": "Marihuana seca",
+        "qty": 10,
+        "why": "Producto a cortar (con tabaco)",
+        "verified": true
+      },
+      {
+        "name": "tobacco",
+        "label": "Tabaco de liar",
+        "qty": 5,
+        "why": "Agente de corte de la marihuana",
+        "verified": true
+      },
+      {
+        "name": "opium_dried",
+        "label": "Opio seco",
+        "qty": 5,
+        "why": "Da heroína (con creatina)",
+        "verified": true
+      },
+      {
+        "name": "creatine",
+        "label": "Creatina",
+        "qty": 5,
+        "why": "Agente de corte del opio",
+        "verified": true
+      },
+      {
+        "name": "meth_pure",
+        "label": "Cristal sin cortar",
+        "qty": 5,
+        "why": "Producto a cortar (con acetona)",
+        "verified": true
+      },
+      {
+        "name": "acetone",
+        "label": "Acetona",
+        "qty": 5,
+        "why": "Agente de corte de la meta",
+        "verified": true
+      },
+      {
+        "name": "cutting_agent",
+        "label": "Polvo de corte",
+        "qty": 5,
+        "why": "Agente que vale para cualquier droga",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Mira a una mesa a 2 m o menos y usa la báscula desde el inventario: el editor la pone encima; Enter la deja.",
+      "E sobre la báscula, «Poner bolsitas» y «Poner agente de corte»: cada uno se coloca con el editor a 1 m de la báscula como mucho.",
+      "E «Revisar»: dice cuántas bolsitas y cuánto agente hay puestos.",
+      "E «Cortar suave (+20 %)», «Cortar medio (+50 %)» o «Cortar fuerte (+100 %)».",
+      "Minijuego sin panel: mantén el clic y lleva el ratón de lado a lado, a ritmo; cada ida y vuelta suma una (5 en total). Muy deprisa se derrama.",
+      "Prueba también Esc a mitad, y «Quitar bolsitas», «Quitar agente de corte» y «Recoger báscula»."
+    ],
+    "esperado": "«Has preparado N paquetes (pureza X %).»: salen más paquetes que unidades, con menos pureza y lote C (marihuana envasada, cocaína envasada, heroína envasada o metanfetamina envasada). Ejemplo: 5 de cocaína en suave gastan 1 paracetamol y 6 bolsitas y dan 6. Perder o Esc: «Se te ha ido la mano: no has cortado nada.» y no se gasta nada.",
+    "siFalla": [
+      "«Faltan N bolsitas vacías junto a la báscula.» o «Junto a la báscula hacen falta N de …»: pon más material junto a la báscula.",
+      "«Junto a la báscula hay otro agente: quítalo antes.»: cada báscula admite un solo tipo de agente.",
+      "«No te cabe en el inventario.»: haz hueco; no se gasta nada.",
+      "Si el personaje flota o sale por la punta de la mesa, anota el modelo de la mesa y haz captura."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "drogas-venta-npc",
+    "title": "Venta de droga a peatones",
+    "kind": "ilegal",
+    "system": "Drogas",
+    "resources": [
+      "drugsystem",
+      "rp_gangs",
+      "govsystem"
+    ],
+    "requisitos": [
+      "Fuera de servicio de cualquier organismo del gobierno (policía, EMS, justicia).",
+      "Un Trap Phone en el inventario (cualquiera de los cuatro).",
+      "Droga envasada (cortada); con producto sin cortar no deja vender.",
+      "A pie y lejos de comisarías y hospitales. No hace falta banda."
+    ],
+    "items": [
+      {
+        "name": "trap_phone",
+        "label": "Burner Phone",
+        "qty": 1,
+        "why": "Obligatorio para vender en la calle",
+        "verified": true
+      },
+      {
+        "name": "packaged_weed",
+        "label": "Marihuana envasada",
+        "qty": 10,
+        "why": "Mercancía",
+        "verified": true
+      },
+      {
+        "name": "cocaine_bag",
+        "label": "Cocaína envasada",
+        "qty": 5,
+        "why": "Mercancía",
+        "verified": true
+      },
+      {
+        "name": "heroin_bag",
+        "label": "Heroína envasada",
+        "qty": 3,
+        "why": "Mercancía; también «Consumir»",
+        "verified": true
+      },
+      {
+        "name": "meth_bag",
+        "label": "Metanfetamina envasada",
+        "qty": 3,
+        "why": "Mercancía",
+        "verified": true
+      },
+      {
+        "name": "trap_phone_t3",
+        "label": "Nanosung Young",
+        "qty": 1,
+        "why": "Venta al por mayor desde el coche (tier 3)",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/bandas (ficha del vendedor: subir reputación y ventas para probar tiers; requiere group.admin)"
+    ],
+    "pasos": [
+      "Sin Trap Phone, comprueba que el radial (Ctrl) no tiene «Venta de droga».",
+      "Con el teléfono: radial → «Venta de droga» → «A pie» (o usa un paquete desde el inventario). Empiezan 15 minutos de búsqueda.",
+      "Acércate a un peatón y pulsa E «Hablar»: se abre la conversación de venta; elige producto y cantidad y pulsa «Vender» (o «Regatear» / «Cancelar»).",
+      "Intenta venderle otra vez al mismo peatón.",
+      "Sube a un vehículo o usa «Dejar de vender» en el radial para cortar la búsqueda.",
+      "Si el comprador huye sin pagar, derríbalo a golpes antes de 120 s y pulsa E «Recuperar lo tuyo».",
+      "Con banda: radial de banda «Montar una esquina» (compradores de uno en uno) y «Vender desde el coche» (al volante, parado, copiloto libre).",
+      "Con `trap_phone_t3`, nivel 3 y 75 ventas: Trap Phone → Vender → «Venta al por mayor» en un coche parado."
+    ],
+    "esperado": "La venta cobra en efectivo solo las unidades elegidas. Ese peatón: «Ya has tratado con esta persona.». Al subir a un coche: «Te has subido a un vehículo: dejas de vender.». La policía de servicio puede recibir «Posible venta de drogas»; si un peatón rechaza y denuncia, «Denuncia: venta de drogas» y sube el Heat; si era un agente de paisano, «¡Era un policía de paisano!…». En Trap Phone → Perfil ves reputación, Heat y ventas.",
+    "siFalla": [
+      "«Para vender en la calle necesitas un Trap Phone.»: falta el teléfono en el inventario.",
+      "«No llevas mercancía para vender.»: solo llevas producto sin cortar o nada.",
+      "«Esa persona no compra.»: prueba con otro peatón.",
+      "Si no puedes vender estando de servicio en policía o EMS, es lo esperado: ficha fuera."
+    ],
+    "sinVerificar": [
+      "Texto exacto del aviso al policía de paisano (cambió con la conversación de venta 0.11.0).",
+      "La conversación de venta «E · Hablar» es nueva (drugsystem 0.11.0) y no consta probada en el juego."
+    ]
+  },
+  {
+    "id": "bandas-crear",
+    "title": "Crear una banda y gestionar miembros",
+    "kind": "ilegal",
+    "system": "Bandas",
+    "resources": [
+      "rp_gangs",
+      "adminsystem",
+      "sgphone"
+    ],
+    "requisitos": [
+      "Staff: `/bandas` exige la capacidad `admin.gangs` (ACE de group.admin).",
+      "Jugador: Trap Phone de tier 2 o superior con nivel 2 y 25 ventas, rango 2 de reputación (500), 5.000 $ en efectivo y no estar en otra banda.",
+      "Usa siempre una banda de prueba: disolver no se puede deshacer."
+    ],
+    "items": [
+      {
+        "name": "trap_phone_t2",
+        "label": "Dark Phone",
+        "qty": 1,
+        "why": "App Crew para crear la banda como jugador",
+        "verified": true
+      },
+      {
+        "name": "money",
+        "label": "Efectivo",
+        "qty": 5000,
+        "why": "Coste de crear la banda como jugador (lo da un administrador)",
+        "verified": true
+      },
+      {
+        "name": "ilegal_cad",
+        "label": "Tableta de banda",
+        "qty": 1,
+        "why": "Abre la gestión de la banda",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/bandas (panel de administración de bandas; admin.gangs)",
+      "/factionadd <objetivo> <organización> <rango> (staff.factions.civil)",
+      "/factionremove <objetivo> <organización> (staff.factions.civil)"
+    ],
+    "pasos": [
+      "Staff: `/bandas` → «Crear banda». Identificador de 2 a 32 minúsculas, números o «_» (p. ej. `prueba_staff`), nombre de 3 letras o más, abreviatura de 2 a 12 e ID de ciudadano del jefe (vacío = tú).",
+      "Repite con un identificador ya usado: debe negarse.",
+      "Mete un segundo personaje con `/factionadd` y sácalo con `/factionremove`.",
+      "Jugador: sube reputación y ventas en `/bandas` → ficha del vendedor; abre Trap Phone → Crew, escribe nombre (3–32) y etiqueta (2–5) y pulsa «Crear la banda».",
+      "Gestión: F12 → Organizaciones, la tableta de banda o el radial «Gestión»: invitar por ID de ciudadano, cambiar rango, expulsar, editor de rangos y banco.",
+      "En persona: E sobre otro jugador → «Invitar a la banda».",
+      "Solo con la banda de prueba: disolverla desde `/bandas` escribiendo su identificador."
+    ],
+    "esperado": "La banda aparece en `/bandas` y el jefe la ve en F12 → Organizaciones. Como jugador se cobran 5.000 $ una sola vez, eres jefe y el cupo es de 12 miembros. Nombre o etiqueta repetidos: «Ya hay una banda con ese nombre.» o «Esa etiqueta ya es de otra banda.» sin cobrar. Al disolver, el saldo y los coches pasan al jefe.",
+    "siFalla": [
+      "«Para crear una banda necesitas rango 2…»: sube la reputación del vendedor en `/bandas`.",
+      "«Ya estás en una banda…»: sal de la banda actual.",
+      "«No llevas el dinero para crear la banda.»: lleva 5.000 $ en efectivo.",
+      "Si `/bandas` no abre nada, tu cuenta no tiene `admin.gangs`."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "bandas-territorios",
+    "title": "Territorios, grafitis y disputas",
+    "kind": "ilegal",
+    "system": "Bandas",
+    "resources": [
+      "rp_gangs",
+      "govsystem"
+    ],
+    "requisitos": [
+      "Una banda de prueba y el staff con `admin.gangs` para crear el territorio.",
+      "Disputas: dos bandas con al menos 2 miembros conectados cada una, entre las 18:00 y las 23:00 (hora de Madrid).",
+      "La parte de testigos necesita un policía de servicio."
+    ],
+    "items": [
+      {
+        "name": "graffiti",
+        "label": "Aerosol de grafiti",
+        "qty": 3,
+        "why": "Pinta la marca de la banda (+10 de respeto)",
+        "verified": true
+      },
+      {
+        "name": "graffiti_cleaner",
+        "label": "Limpiador de grafitis",
+        "qty": 2,
+        "why": "Borra un grafiti",
+        "verified": true
+      },
+      {
+        "name": "packaged_weed",
+        "label": "Marihuana envasada",
+        "qty": 5,
+        "why": "Vender dentro suma +1",
+        "verified": true
+      },
+      {
+        "name": "trap_phone",
+        "label": "Burner Phone",
+        "qty": 1,
+        "why": "Necesario para vender",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/bandas → «Crear territorio» (admin.gangs)"
+    ],
+    "pasos": [
+      "Staff: ponte en la casilla y `/bandas` → «Crear territorio» → nombre y «Medio lado» (de 25 a 200 m). Asígnalo a la banda de prueba.",
+      "Como miembro: radial → banda → «Territorio actual» (dueño y si está protegido).",
+      "Quédate 60 s o más dentro: sube la influencia (doble con 3 miembros, triple con 6).",
+      "Usa el aerosol mirando a una pared dentro del territorio; repite antes de 300 s en el mismo sitio.",
+      "E sobre un grafiti: «Limpiar grafiti» con el limpiador; sobre uno ajeno, «Repintar con tu marca».",
+      "Disputa: quien gestiona pulsa «Desafiar» en un territorio ajeno; 30 minutos de preparación y 30 de disputa."
+    ],
+    "esperado": "El cuadro se ve en el mapa solo para bandas y staff, con el color de la dueña (libre, en blanco). Asignarlo deja 500 de respeto del barrio. Presencia sube, venta +1, grafiti +10 y baja 1 cada 5 minutos. Con 500 de respeto, testigos y cámaras no avisan de disparos, peleas, robos de coches ni amenazas. La disputa la gana la atacante con 1,2 veces los puntos; después hay 24 h de tregua.",
+    "siFalla": [
+      "El grafiti no suma: espera los 300 s o comprueba que estás dentro del territorio.",
+      "«Desafiar» se niega: falta tensión 150, gente conectada o estás fuera de horario.",
+      "Si el cuadro no se repinta tras cambiar el color de la banda, haz captura."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "bandas-laboratorios",
+    "title": "Laboratorios de banda y búnker",
+    "kind": "ilegal",
+    "system": "Bandas",
+    "resources": [
+      "rp_gangs",
+      "drugsystem"
+    ],
+    "requisitos": [
+      "Ser de una banda con permiso de laboratorio y dinero en su caja (cada laboratorio cuesta 10.000 $ de caja).",
+      "Staff con `admin.gangs` para crear el punto de entrada.",
+      "Materia prima: vendedor Aurelio Benítez en la granja de Grapeseed (efectivo, tope diario) o `/daritem`."
+    ],
+    "items": [
+      {
+        "name": "weed_leaf",
+        "label": "Hoja de marihuana",
+        "qty": 20,
+        "why": "Materia prima del laboratorio de marihuana",
+        "verified": true
+      },
+      {
+        "name": "coca_leaf",
+        "label": "Hoja de coca",
+        "qty": 20,
+        "why": "Materia prima del laboratorio de cocaína",
+        "verified": true
+      },
+      {
+        "name": "meth_chemicals",
+        "label": "Reactivos químicos",
+        "qty": 15,
+        "why": "Materia prima del laboratorio de metanfetamina",
+        "verified": true
+      },
+      {
+        "name": "steel",
+        "label": "Acero",
+        "qty": 4,
+        "why": "Piezas de armas en el búnker",
+        "verified": true
+      },
+      {
+        "name": "metalscrap",
+        "label": "Chatarra",
+        "qty": 8,
+        "why": "Piezas de armas en el búnker",
+        "verified": true
+      },
+      {
+        "name": "ilegal_cad",
+        "label": "Tableta de banda",
+        "qty": 1,
+        "why": "Abre el panel de la banda",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/bandas → «Crear punto» (tipo Marihuana, Metanfetamina, Cocaína o Búnker; admin.gangs)"
+    ],
+    "pasos": [
+      "Staff: `/bandas` → «Crear punto», elige banda, tipo y nombre; coloca el cono a 8 m como mucho (Q/E gira, Enter lo deja).",
+      "La banda compra el laboratorio con su caja desde el panel.",
+      "E en el punto → «Entrar al laboratorio».",
+      "E sobre una mesa, secadero, bidón o prensa → «Meter …»: pasa al alijo del laboratorio toda la materia prima que llevas.",
+      "Desde el portátil: «Añadir operario» (meta y coca) o plantas y secadero (marihuana).",
+      "Abre el alijo del laboratorio y espera: la droga sin cortar cae allí sola.",
+      "Búnker: renueva operarios (1.500 $ por tanda) y fabrica piezas o munición en sus estaciones."
+    ],
+    "esperado": "Sin autorización no se compra, ni se entra ni se opera. Todos los que entran por el mismo punto ven lo mismo; al desconectarse dentro se vuelve a la puerta. En el alijo solo entra la materia prima de ese laboratorio y la droga solo sale. Sale droga sin cortar de alta pureza (cocaína sin cortar, cristal sin cortar o marihuana seca) que luego se corta en la báscula.",
+    "siFalla": [
+      "No sale «Entrar al laboratorio»: el punto no está creado o la banda no lo ha comprado.",
+      "«Meter …» no sale en algún prop: anota cuál.",
+      "Los botones del portátil salen apagados fuera de él y dicen por qué: es lo esperado."
+    ],
+    "sinVerificar": [
+      "Coste exacto de la compra de cada tipo de laboratorio (config: `lab = 10000`; sin probar en el juego)."
+    ]
+  },
+  {
+    "id": "bandas-alijos-nocturna",
+    "title": "Alijos de banda, NPC de banda y actividad nocturna",
+    "kind": "ilegal",
+    "system": "Bandas",
+    "resources": [
+      "rp_gangs"
+    ],
+    "requisitos": [
+      "Una banda con un territorio propio y permiso de puntos.",
+      "Actividad nocturna: solo de 21:00 a 05:00 (hora de Madrid); el staff crea el punto dentro de un territorio.",
+      "La compañía la pide otra persona que no sea de la banda dueña."
+    ],
+    "items": [
+      {
+        "name": "money",
+        "label": "Efectivo",
+        "qty": 500,
+        "why": "Pagar «Pedir compañía» (300 $); lo da un administrador",
+        "verified": true
+      },
+      {
+        "name": "ilegal_cad",
+        "label": "Tableta de banda",
+        "qty": 1,
+        "why": "Abre el panel de la banda",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/bandas → actividad nocturna «Crear aquí» (admin.gangs)"
+    ],
+    "pasos": [
+      "Panel de la banda → Servicios → «Alijos de la banda»: crea uno; abre con E.",
+      "Intenta crear un cuarto alijo.",
+      "En un territorio propio, radial «Colocar NPC de banda» y elige papel (vigilante, patrullero, miembro social, observador o defensor).",
+      "E sobre el NPC: «Asuntos de la banda», vestirlo con tu ropa, cambiar su papel o retirarlo.",
+      "Staff: crea el punto de actividad nocturna en `/bandas`.",
+      "Banda dueña: E «Abrir la actividad nocturna». Otra persona: E sobre una trabajadora → «Pedir compañía (300 $)»."
+    ],
+    "esperado": "Hasta 3 alijos por banda. Máximo 10 NPC por territorio; alguien de otra banda no ve opciones en el NPC. La compañía hace un fundido a negro sin contenido gráfico, cobra 300 $ y el 30 % llega a la tesorería de la banda dueña.",
+    "siFalla": [
+      "Fuera de horario la actividad nocturna no se abre: es lo esperado.",
+      "No sale «Colocar NPC de banda»: comprueba que el territorio es de tu banda y tienes permiso de puntos."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "bandas-credito-trapphone",
+    "title": "Crédito del plug en el Trap Phone",
+    "kind": "ilegal",
+    "system": "Bandas",
+    "resources": [
+      "rp_gangs",
+      "sgphone"
+    ],
+    "requisitos": [
+      "Trap Phone de tier 3 o 4 con nivel 3 y 75 ventas, y rango 3 de reputación (1.000).",
+      "Habilidad «Marijuana Connect» desbloqueada en Trap Phone → Habilidades.",
+      "Staff con `admin.gangs` para ajustar reputación y ventas en `/bandas`."
+    ],
+    "items": [
+      {
+        "name": "trap_phone_t3",
+        "label": "Nanosung Young",
+        "qty": 1,
+        "why": "El crédito pide tier 3",
+        "verified": true
+      },
+      {
+        "name": "plug_ledger",
+        "label": "Libreta del plug",
+        "qty": 1,
+        "why": "Abre la siguiente línea de crédito cerrada (cocaína, luego meta)",
+        "verified": true
+      },
+      {
+        "name": "money",
+        "label": "Efectivo",
+        "qty": 2000,
+        "why": "Devolver la deuda (lo da un administrador)",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/bandas → ficha del vendedor (reputación, ventas, perdonar créditos; admin.gangs)"
+    ],
+    "pasos": [
+      "Ajusta en `/bandas` la reputación (1.000) y las ventas (75) del vendedor.",
+      "Trap Phone → Habilidades → desbloquea «Marijuana Connect».",
+      "Trap Phone → Crédito: pide 5 de marihuana y mira la lista de deudas y el límite.",
+      "Pide una segunda y una tercera deuda.",
+      "Usa la libreta del plug desde el inventario y vuelve a Crédito.",
+      "Paga la primera deuda."
+    ],
+    "esperado": "Entra producto sin cortar con lote K; la deuda es el principal más un 20 % y vence en 1 hora. Máximo 2 deudas abiertas: la tercera se rechaza. La libreta abre la línea de cocaína. Pagar quita el dinero y la deuda una sola vez. Vencida, recarga un 10 % cada 30 minutos; tras 4 recargos se da por impagada y baja 100 de reputación.",
+    "siFalla": [
+      "Con tier 2 o sin la habilidad, Crédito no deja pedir: es lo esperado.",
+      "Si la deuda no aparece en la lista tras pedir, haz captura del Trap Phone."
+    ],
+    "sinVerificar": [
+      "Producto exacto que entra al pedir «marihuana» (desde C4 es producto sin cortar; la guía antigua decía pureza 60)."
+    ]
+  },
+  {
+    "id": "blanqueo-outposts",
+    "title": "Blanqueo de dinero negro en los Outposts",
+    "kind": "ilegal",
+    "system": "Blanqueo",
+    "resources": [
+      "crimesystem",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "No hay blanqueo en drugsystem ni en rp_gangs: el único está en los Outposts (misiones de Prodigy, dentro de crimesystem).",
+      "Hay tres puestos (The Exchange en West Mirror Park, Hustle Dan en Vespucci y The Plug House en el sur de Los Santos); cada arranque activa dos al azar: uno de blanqueo y otro de venta de droga.",
+      "La tarjeta solo se crea cerca (150 m) del interior de un puesto activo: pide el `/daritem` estando junto a su puerta."
+    ],
+    "items": [
+      {
+        "name": "outposts_exchange_card",
+        "label": "Tarjeta de intercambio",
+        "qty": 1,
+        "why": "Abre la puerta del puesto; queda ligada al puesto más cercano",
+        "verified": true
+      },
+      {
+        "name": "black_money",
+        "label": "Dinero negro",
+        "qty": 1000,
+        "why": "Lo que blanquea el camello (solo lo da un administrador)",
+        "verified": true
+      },
+      {
+        "name": "money",
+        "label": "Efectivo",
+        "qty": 10000,
+        "why": "Contratar un camello (de 4.500 a 10.000 $); lo da un administrador",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Junto a la puerta del puesto, pide la tarjeta con `/daritem`.",
+      "En la puerta, E «Pasar la tarjeta» y entra.",
+      "En el ordenador, E «Tomar el control de …» y después «Gestionar …»: contrata un camello.",
+      "Ve al camello en su esquina, E «Hablar con» → «Abrir el inventario» y mete el dinero negro en sus existencias.",
+      "Espera unos minutos: cada minuto limpia de 50 a 100 unidades y te avisa por mensaje.",
+      "E sobre el camello → «Recoger el dinero»."
+    ],
+    "esperado": "Llega al teléfono un mensaje del tipo «…: Acabo de limpiar N unidades por X $.». El dinero negro baja y, al recoger, recibes efectivo según el reparto del camello (del 60 % al 95 %). Cada limpieza tiene un 10 % de avisar a la policía (10-90). Otra persona no cobra ni abre el alijo del titular.",
+    "siFalla": [
+      "La tarjeta no abre: «No has podido abrir la puerta…»; pide otra junto a la puerta de ese puesto.",
+      "«No hay dinero que recoger.»: espera a que el camello limpie, o es el puesto de droga (ese cambia droga por efectivo, no blanquea).",
+      "«No hay suficientes jugadores conectados para tomar el control.»: hay un mínimo de jugadores configurado."
+    ],
+    "sinVerificar": [
+      "Cómo distinguir en el juego qué puesto es el de blanqueo (se elige al azar al arrancar).",
+      "Si la tarjeta dada con `/daritem` recibe la ligadura al puesto (el gancho del inventario la crea así; no consta probado).",
+      "Nombre del distrito del tercer puesto (The Plug House)."
+    ]
+  },
+  {
+    "id": "atraco-fleeca",
+    "title": "Atraco a un banco Fleeca",
+    "kind": "ilegal",
+    "system": "Atracos",
+    "resources": [
+      "crimesystem",
+      "rp_minigames",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Personaje civil o fuera de servicio.",
+      "1 policía de servicio como mínimo.",
+      "Espera de 30 min por sucursal tras cada atraco.",
+      "Seis sucursales: Great Ocean Highway, Boulevard Del Perro, Hawick Avenue (Burton y Alta), Ruta 68 (Harmony) y Plaza Legion."
+    ],
+    "items": [
+      {
+        "name": "heist_bag",
+        "label": "Bolsa de lona",
+        "qty": 1,
+        "why": "La piden la pila, los carritos y las cajas. Tiene que ir puesta",
+        "verified": true
+      },
+      {
+        "name": "heist_drill",
+        "label": "Taladro industrial",
+        "qty": 1,
+        "why": "Taladra las cajas de seguridad de la cámara (no se gasta)",
+        "verified": true
+      },
+      {
+        "name": "darknet_tablet",
+        "label": "Tablet de la darknet",
+        "qty": 1,
+        "why": "Opcional: «Iniciar» el atraco desde Atracos",
+        "verified": true
+      },
+      {
+        "name": "darknet_vpn",
+        "label": "Módulo VPN",
+        "qty": 1,
+        "why": "Opcional: la tablet lo pide para iniciar",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Usa la bolsa de lona desde el inventario (clic derecho) para ponértela en la espalda.",
+      "Ve a una sucursal Fleeca, o pulsa «Iniciar» en la tablet → Atracos y sigue el GPS.",
+      "Pulsa E sobre el cajero de la sucursal → «Atracar la sucursal» (o dispara junto a él).",
+      "Espera a que se abra la puerta de la cámara (unos 20 s).",
+      "Coge la pila y los carritos con E.",
+      "Taladra las tres cajas: minijuego del taladro térmico, con 3 min de plazo.",
+      "Lleva el botín al comprador del muelle y véndeselo con E."
+    ],
+    "esperado": "La policía recibe un aviso al llegar a la sucursal. La pila da 15 lingotes o 750.000 $ en dinero negro; los carritos, un diamante, un lingote o 5.000 $ negros; cada caja, 5 lingotes o 5 diamantes. El comprador paga 12 $ por lingote o diamante. Al repetirlo sale la espera de 30 min.",
+    "siFalla": [
+      "Si un punto dice que falta la bolsa, comprueba que la llevas puesta, no solo en el inventario.",
+      "Con menos policía de la pedida el atraco se niega: no es un fallo.",
+      "Abre F8 y haz una captura si hay texto rojo."
+    ],
+    "sinVerificar": [
+      "No hay comando de staff para reiniciar la espera; solo el modo de desarrollo del servidor la baja a 60 s."
+    ]
+  },
+  {
+    "id": "atraco-vangelico",
+    "title": "Atraco a la joyería Vangelico",
+    "kind": "ilegal",
+    "system": "Atracos",
+    "resources": [
+      "crimesystem",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "1 policía de servicio como mínimo.",
+      "Espera de 60 min.",
+      "Contacto en el puerto de La Puerta.",
+      "Para dar armas hace falta un administrador (staff.items.restricted)."
+    ],
+    "items": [
+      {
+        "name": "WEAPON_BZGAS",
+        "label": "Gas BZ",
+        "qty": 1,
+        "why": "Se lanza al conducto del tejado; se gasta",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_ASSAULTRIFLE",
+        "label": "Fusil de asalto",
+        "qty": 1,
+        "why": "Rompe las vitrinas (también vale carabina, avanzado o bullpup)",
+        "verified": true
+      },
+      {
+        "name": "heist_bag",
+        "label": "Bolsa de lona",
+        "qty": 1,
+        "why": "Vitrinas y cuadros; tiene que ir puesta",
+        "verified": true
+      },
+      {
+        "name": "bolt_cutter",
+        "label": "Cortafríos",
+        "qty": 1,
+        "why": "Vitrina central",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_SWITCHBLADE",
+        "label": "Navaja automática",
+        "qty": 1,
+        "why": "Opcional: cortar los cuatro cuadros",
+        "verified": true
+      },
+      {
+        "name": "gas_mask",
+        "label": "Máscara antigás",
+        "qty": 1,
+        "why": "Opcional: no te daña el gas dentro",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Ponte la bolsa de lona desde el inventario.",
+      "Habla con el contacto del puerto de La Puerta (E), o inicia desde la tablet → Atracos.",
+      "Lanza la granada de gas BZ al conducto del tejado de la joyería.",
+      "Entra (con la máscara puesta si la llevas) y rompe las vitrinas con el rifle en la mano.",
+      "Abre la vitrina central con el cortafríos y corta los cuadros con la navaja en la mano.",
+      "Vende el botín al comprador del puerto."
+    ],
+    "esperado": "Sale aviso a la policía. Joyas (jewel_rolex, jewel_ring, jewel_necklace) a 300 $ cada una, piezas de la vitrina central a 320 $ y cuadros (stolen_painting) a 300 $.",
+    "siFalla": [
+      "Si no arranca tras el gas, comprueba que la granada cayó en el conducto del tejado.",
+      "Sin máscara el gas quita vida: no es un fallo.",
+      "Revisa que el rifle sea uno de los cuatro admitidos."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "atraco-madrazo",
+    "title": "Cuadros de la mansión Madrazo",
+    "kind": "ilegal",
+    "system": "Atracos",
+    "resources": [
+      "crimesystem",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Sin policía mínima (0).",
+      "Espera de 30 min.",
+      "Contacto en Vinewood."
+    ],
+    "items": [
+      {
+        "name": "WEAPON_SWITCHBLADE",
+        "label": "Navaja automática",
+        "qty": 1,
+        "why": "Corta los cuadros; tiene que estar en la mano",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Habla con el contacto de Vinewood (E), o inicia desde la tablet → Atracos.",
+      "Entra en la mansión Madrazo con la navaja en la mano.",
+      "Pulsa E en cada uno de los seis cuadros para cortarlo.",
+      "Vende los cuadros al comprador del puerto."
+    ],
+    "esperado": "Recibes cuadros robados (stolen_painting) y el comprador paga 300 $ por cada uno.",
+    "siFalla": [
+      "Si E no sale en el cuadro, saca la navaja a la mano.",
+      "Captura F8 si hay errores."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "atraco-pacific",
+    "title": "Atraco al Pacific Standard",
+    "kind": "ilegal",
+    "system": "Atracos",
+    "resources": [
+      "crimesystem",
+      "rp_minigames",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "1 policía de servicio como mínimo.",
+      "Espera de 120 min.",
+      "Contacto en Vinewood."
+    ],
+    "items": [
+      {
+        "name": "thermite",
+        "label": "Carga de termita",
+        "qty": 2,
+        "why": "Verjas; se gasta una por verja",
+        "verified": true
+      },
+      {
+        "name": "hack_usb",
+        "label": "Memoria USB troyana",
+        "qty": 1,
+        "why": "Escáner de huella",
+        "verified": true
+      },
+      {
+        "name": "hacking_laptop",
+        "label": "Portátil de intrusión",
+        "qty": 1,
+        "why": "Se coloca junto al escáner y al panel de la cámara",
+        "verified": true
+      },
+      {
+        "name": "heist_drill",
+        "label": "Taladro industrial",
+        "qty": 1,
+        "why": "Taladro láser y cajas",
+        "verified": true
+      },
+      {
+        "name": "heist_bag",
+        "label": "Bolsa de lona",
+        "qty": 1,
+        "why": "Montón, pilas, carritos y cuadros; puesta",
+        "verified": true
+      },
+      {
+        "name": "bolt_cutter",
+        "label": "Cortafríos",
+        "qty": 1,
+        "why": "Vitrina",
+        "verified": true
+      },
+      {
+        "name": "c4_charge",
+        "label": "Carga de C4",
+        "qty": 2,
+        "why": "Celdas; se gasta una por celda",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_SWITCHBLADE",
+        "label": "Navaja automática",
+        "qty": 1,
+        "why": "Opcional: cuadros",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Ponte la bolsa y habla con el contacto de Vinewood (E), o inicia desde la tablet → Atracos.",
+      "Coloca la termita en las verjas (E).",
+      "Coloca el portátil junto al escáner y gana la huella (minijuego «Huella (Cayo)»).",
+      "Abre la cámara desde el portátil (minijuego «Fuerza bruta»).",
+      "Taladra el láser y las cajas (taladro térmico) y coge pilas, carritos y vitrina.",
+      "Vuela las celdas con C4 y corta los cuadros si llevas navaja.",
+      "Vende el botín al comprador de Vespucci."
+    ],
+    "esperado": "Aviso a la policía. Lingotes y diamantes a 100 $, piezas de vitrina a 320 $, cuadros a 300 $. También sale cocaína sin cortar (cocaine_pure) que el comprador no compra: se corta y se vende en drogas.",
+    "siFalla": [
+      "Si el hackeo no se abre, coloca el portátil a menos de 5 m del escáner.",
+      "Si la termita o el C4 no se gastan o se duplican, apúntalo.",
+      "Captura F8 si hay errores."
+    ],
+    "sinVerificar": [
+      "Número exacto de verjas y celdas: pon 2 de termita y 2 de C4 y apunta cuántas gastas."
+    ]
+  },
+  {
+    "id": "atraco-tren",
+    "title": "Atraco al tren de Merryweather",
+    "kind": "ilegal",
+    "system": "Atracos",
+    "resources": [
+      "crimesystem",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "1 policía de servicio como mínimo.",
+      "Espera de 60 min.",
+      "Contacto en el aeropuerto. La emboscada es en la vía de Grapeseed, con ocho guardias armados."
+    ],
+    "items": [
+      {
+        "name": "bolt_cutter",
+        "label": "Cortafríos",
+        "qty": 1,
+        "why": "Candados de los contenedores",
+        "verified": true
+      },
+      {
+        "name": "heist_bag",
+        "label": "Bolsa de lona",
+        "qty": 1,
+        "why": "Coger el oro; puesta",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Ponte la bolsa y habla con el contacto del aeropuerto (E).",
+      "Ve a la emboscada marcada en Grapeseed y neutraliza a los guardias.",
+      "Corta los candados de los dos contenedores (E).",
+      "Coge el oro.",
+      "Vende el oro al comprador de Del Perro."
+    ],
+    "esperado": "Recibes lingotes de oro (gold_bar) y el comprador paga 150 $ por lingote.",
+    "siFalla": [
+      "Lleva un arma propia: los guardias disparan.",
+      "Captura F8 si hay errores."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "atraco-humanelabs",
+    "title": "Atraco a Humane Labs",
+    "kind": "ilegal",
+    "system": "Atracos",
+    "resources": [
+      "crimesystem",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "1 policía de servicio como mínimo.",
+      "Espera de 60 min.",
+      "Contacto en el hangar del aeropuerto."
+    ],
+    "items": [
+      {
+        "name": "diving_gear",
+        "label": "Equipo de buceo",
+        "qty": 1,
+        "why": "Bucear hasta el túnel (10 min de aire)",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Habla con el contacto del hangar del aeropuerto (E).",
+      "Ponte el equipo de buceo y bucea hasta el túnel del laboratorio.",
+      "Corta la rejilla con el soplete (26 puntos).",
+      "Coge el químico entre los guardias.",
+      "Déjalo en el contenedor del helicóptero.",
+      "Vuelve al hangar y cobra."
+    ],
+    "esperado": "Al cobrar: 15.000 $ en efectivo y de 1 a 5 lingotes y de 1 a 5 diamantes.",
+    "siFalla": [
+      "Si te ahogas, comprueba que el equipo de buceo se puso.",
+      "Captura F8 si hay errores."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "atraco-casino",
+    "title": "Atraco al Casino Diamond",
+    "kind": "ilegal",
+    "system": "Atracos",
+    "resources": [
+      "crimesystem",
+      "rp_minigames",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Sin policía mínima (0).",
+      "Espera de 120 min.",
+      "Empieza en el lector de la azotea del casino."
+    ],
+    "items": [
+      {
+        "name": "casino_keycard_1",
+        "label": "Tarjeta llave niv. 1",
+        "qty": 1,
+        "why": "Lector de la azotea",
+        "verified": true
+      },
+      {
+        "name": "casino_keycard_2",
+        "label": "Tarjeta llave niv. 2",
+        "qty": 1,
+        "why": "Segundo acceso",
+        "verified": true
+      },
+      {
+        "name": "heist_drill",
+        "label": "Taladro industrial",
+        "qty": 1,
+        "why": "Taladro láser de la cámara",
+        "verified": true
+      },
+      {
+        "name": "hacking_laptop",
+        "label": "Portátil de intrusión",
+        "qty": 1,
+        "why": "Los teclados se hackean en el portátil colocado",
+        "verified": true
+      },
+      {
+        "name": "heist_bag",
+        "label": "Bolsa de lona",
+        "qty": 1,
+        "why": "Carritos y cajas",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Ve a la azotea del casino y pulsa E en el lector → «Entrar por la azotea».",
+      "Baja en rápel por el hueco.",
+      "Cruza el sótano: usa el PEM (20 s) y evita a los guardias.",
+      "Coloca el portátil junto a los teclados y gana el minijuego «Puntos».",
+      "Taladra la cámara (taladro térmico) y vacía carritos y cajas.",
+      "Sal y vende el botín al comprador de Paleto."
+    ],
+    "esperado": "Lingotes y diamantes a 12 $ cada uno en Paleto, además de cocaína sin cortar (cocaine_pure) que se vende por drogas.",
+    "siFalla": [
+      "Si los teclados no responden, coloca el portátil a menos de 5 m.",
+      "Captura F8 si hay errores."
+    ],
+    "sinVerificar": [
+      "La tablet solo lista tarjetas y taladro; el portátil y la bolsa se deducen del código (teclados en portátil, carritos con bolsa). Confírmalo en el juego."
+    ]
+  },
+  {
+    "id": "atraco-secuestro",
+    "title": "Secuestro",
+    "kind": "ilegal",
+    "system": "Atracos",
+    "resources": [
+      "crimesystem",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Sin policía mínima (0).",
+      "Espera de unos 8 min.",
+      "Un coche cualquiera (tuyo, robado o de la calle).",
+      "Contacto en Del Perro."
+    ],
+    "items": [
+      {
+        "name": "WEAPON_BAT",
+        "label": "Bate",
+        "qty": 1,
+        "why": "Un arma en la mano para encañonar (vale cualquiera)",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Habla con el contacto de Del Perro (E).",
+      "Ve al sitio marcado: la persona aparece al llegar.",
+      "Pulsa E sobre ella → «Amenazar con el arma».",
+      "Pulsa E sobre el coche → «Meter a la víctima» y llévala a la sala del muelle.",
+      "Interrógala y saca la grabación.",
+      "Entrega la grabación al contacto."
+    ],
+    "esperado": "Obtienes la grabación (kidnap_tape), que el contacto paga a 300 $ y reparte a partes iguales.",
+    "siFalla": [
+      "Si «Amenazar» no sale, saca el arma a la mano.",
+      "La opción de meterla está en el coche, no en la persona."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "atraco-cajeros",
+    "title": "Ruta de cajeros (encargo)",
+    "kind": "ilegal",
+    "system": "Atracos",
+    "resources": [
+      "crimesystem",
+      "rp_minigames",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Es un encargo, no un atraco: tablet → Encargos (escalón Especialista) con la VPN activada.",
+      "Equipo de 1 a 2. Espera de 10 min. Sin policía mínima.",
+      "Plazo de 22 min."
+    ],
+    "items": [
+      {
+        "name": "darknet_tablet",
+        "label": "Tablet de la darknet",
+        "qty": 1,
+        "why": "Aceptar el encargo",
+        "verified": true
+      },
+      {
+        "name": "darknet_vpn",
+        "label": "Módulo VPN",
+        "qty": 1,
+        "why": "La tablet lo pide",
+        "verified": true
+      },
+      {
+        "name": "heist_drill",
+        "label": "Taladro industrial",
+        "qty": 1,
+        "why": "Método «Taladro»",
+        "verified": true
+      },
+      {
+        "name": "blank_card",
+        "label": "Tarjeta en blanco",
+        "qty": 1,
+        "why": "Método «Tarjeta falsa»; se gasta",
+        "verified": true
+      },
+      {
+        "name": "hacking_laptop",
+        "label": "Portátil de intrusión",
+        "qty": 1,
+        "why": "Método tarjeta: el minijuego se juega en el portátil colocado",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Acepta «Ruta de cajeros» en la tablet y elige método: taladro, cuerda y vehículo, o tarjeta falsa.",
+      "Habla con el contacto marcado y ve al cajero del GPS.",
+      "Taladro: E → «Perforar el cajero» (taladro térmico).",
+      "Cuerda: E → «Atar la cuerda» (minijuego de soldadura) y tira con el vehículo.",
+      "Tarjeta: coloca el portátil cerca, E → «Insertar la tarjeta» (minijuego «Placa PCB»).",
+      "E → «Coger el efectivo» y cuenta el botín (minijuego)."
+    ],
+    "esperado": "De 800 a 1.800 $ en el cajero y 2.250 $ en dinero negro al terminar, a partes iguales. Alarma de cajero a la policía con un 10 % de probabilidad.",
+    "siFalla": [
+      "Sin portátil colocado, el método tarjeta da «Coloca el portátil cerca para conectarte».",
+      "Captura F8 si hay errores."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "atraco-furgon-gruppe6",
+    "title": "Atraco a un furgón de Gruppe Sechs (encargo)",
+    "kind": "ilegal",
+    "system": "Atracos",
+    "resources": [
+      "crimesystem",
+      "rp_minigames",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Encargo: tablet → Encargos (escalón Élite) con la VPN activada.",
+      "Equipo de 1 a 4. Espera de 25 min. Sin policía mínima.",
+      "Plazo de 60 min. Lleva armas: hay escolta armada."
+    ],
+    "items": [
+      {
+        "name": "darknet_tablet",
+        "label": "Tablet de la darknet",
+        "qty": 1,
+        "why": "Aceptar el encargo",
+        "verified": true
+      },
+      {
+        "name": "darknet_vpn",
+        "label": "Módulo VPN",
+        "qty": 1,
+        "why": "La tablet lo pide",
+        "verified": true
+      },
+      {
+        "name": "thermite",
+        "label": "Carga de termita",
+        "qty": 1,
+        "why": "Quemar las puertas del furgón; se gasta",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Acepta «Atraco a Gruppe Sechs» en la tablet.",
+      "Habla con el informante para conseguir la ruta.",
+      "Intercepta el furgón blindado.",
+      "E → «Colocar la termita» (minijuego de termita, 3 rondas).",
+      "Neutraliza a la escolta (10 min).",
+      "E → «Coger las sacas» y sal de la zona."
+    ],
+    "esperado": "De 8.000 a 14.000 $ en las sacas y 28.000 $ en dinero negro al terminar. Aviso de asalto a la policía con un 55 % de probabilidad al poner la termita.",
+    "siFalla": [
+      "Si la termita no se gasta o el furgón no se abre, apúntalo.",
+      "Captura F8 si hay errores."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "robo-coche-aparcado",
+    "title": "Robar un coche aparcado: ganzúa y puente",
+    "kind": "ilegal",
+    "system": "Robo de vehículos",
+    "resources": [
+      "vehiclesystem",
+      "rp_minigames",
+      "rp_inventory",
+      "ox_target"
+    ],
+    "requisitos": [
+      "Solo coches aparcados de NPC (los que ya están aparcados en el mapa, sin conductor). Siempre están cerrados.",
+      "No vale el tráfico, ni coches de jugadores, de alquiler, de atracos o encargos.",
+      "Sin policía mínima."
+    ],
+    "items": [
+      {
+        "name": "lockpick",
+        "label": "Ganzúa",
+        "qty": 3,
+        "why": "Forzar la cerradura; al fallar se rompe un 35 % de las veces",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Acércate a la puerta del conductor de un coche aparcado.",
+      "Pulsa E → «Forzar la cerradura» y supera el minijuego de ganzúa.",
+      "Súbete al volante: el motor no arranca sin llave.",
+      "Abre el radial (Ctrl) → Vehículo → «Hacer el puente» y supera el minijuego.",
+      "Arranca y conduce."
+    ],
+    "esperado": "«Cerradura abierta» y, tras el puente, «El motor arranca». La dificultad sube con la categoría (compactos fácil, superdeportivos difícil). Forzar la cerradura avisa a la policía como intento de robo (un aviso por coche cada 10 min).",
+    "siFalla": [
+      "Si sale «Acércate a la puerta del conductor», ponte en el lado del conductor.",
+      "Si sale «Este coche no está cerrado», no es un aparcado de NPC.",
+      "Si el puente no aparece en el radial, comprueba que estás al volante."
+    ],
+    "sinVerificar": [
+      "Romper el cristal para entrar está bloqueado a propósito en los aparcados; falta confirmarlo en el juego.",
+      "No existe sifón de combustible: rp_minigames trae el minijuego «Sacar gasolina», pero ningún sistema lo usa."
+    ]
+  },
+  {
+    "id": "robo-ventanilla",
+    "title": "Robo de ventanilla (encargo)",
+    "kind": "ilegal",
+    "system": "Robo de vehículos",
+    "resources": [
+      "crimesystem",
+      "rp_minigames"
+    ],
+    "requisitos": [
+      "Encargo: tablet → Encargos (escalón Calle) con la VPN activada.",
+      "Equipo de 1 a 4. Espera de 8 min. Sin policía mínima."
+    ],
+    "items": [
+      {
+        "name": "darknet_tablet",
+        "label": "Tablet de la darknet",
+        "qty": 1,
+        "why": "Aceptar el encargo",
+        "verified": true
+      },
+      {
+        "name": "darknet_vpn",
+        "label": "Módulo VPN",
+        "qty": 1,
+        "why": "La tablet lo pide",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Acepta «Robo de ventanilla» en la tablet.",
+      "Habla con el contacto marcado.",
+      "Ve a la zona: los coches salen marcados como «Coche aparcado».",
+      "Desde el lado del conductor, E → «Romper la ventanilla» y supera el minijuego de reflejos.",
+      "Sal de la zona."
+    ],
+    "esperado": "Se rompe el cristal y puede saltar la alarma (35 %). Botín al azar: teléfono, radio o de 40 a 220 $ negros. Pago final de 3.200 $ en dinero negro. Aviso a la policía con un 45 %.",
+    "siFalla": [
+      "Si no sale la opción, ponte en el lado del conductor.",
+      "Captura F8 si hay errores."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "robo-boosting",
+    "title": "Boosting: robo de coches por encargo",
+    "kind": "ilegal",
+    "system": "Robo de vehículos",
+    "resources": [
+      "crimesystem",
+      "rp_minigames",
+      "vehiclesystem",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Tablet → Boosting con la VPN activada.",
+      "Clase según tu experiencia y la policía de servicio: D (0 exp, sin policía), C (100, 1), B (350, 2), A (800, 3), S (1.600, 4).",
+      "Un contrato cada 5 min en la cola (máximo 3 abiertos). Se compra con SNC."
+    ],
+    "items": [
+      {
+        "name": "darknet_tablet",
+        "label": "Tablet de la darknet",
+        "qty": 1,
+        "why": "Sección Boosting",
+        "verified": true
+      },
+      {
+        "name": "darknet_vpn",
+        "label": "Módulo VPN",
+        "qty": 1,
+        "why": "La tablet lo pide",
+        "verified": true
+      },
+      {
+        "name": "lockpick",
+        "label": "Ganzúa",
+        "qty": 2,
+        "why": "Forzar la cerradura (clases D a B)",
+        "verified": true
+      },
+      {
+        "name": "obd_interface",
+        "label": "Interfaz OBD de intrusión",
+        "qty": 1,
+        "why": "Sistema avanzado (clases A y S)",
+        "verified": true
+      },
+      {
+        "name": "gps_jammer",
+        "label": "Inhibidor de localizador",
+        "qty": 1,
+        "why": "Anular el localizador",
+        "verified": true
+      },
+      {
+        "name": "hacking_laptop",
+        "label": "Portátil de intrusión",
+        "qty": 1,
+        "why": "Los hackeos del coche se juegan en el portátil colocado",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/boosting generador on|off|ya (forzar el generador de contratos)",
+      "/boosting contrato <id> <clase> (dar un contrato; id de servidor)",
+      "/boosting perfil <id>",
+      "/boosting experiencia <id> <±n> <motivo>"
+    ],
+    "pasos": [
+      "Entra en la cola de Boosting y compra un contrato (o pide uno al staff con /boosting contrato).",
+      "Pulsa «Empezar» y busca el coche en el círculo rojo del mapa.",
+      "Clases D a B: E → «Forzar la cerradura» (ganzúa) y dentro, radial → «Hacer el puente».",
+      "Clases A y S: E → «Conectar la interfaz a la cerradura» y al volante, radial → «Conectar al puerto OBD». Llegan cuatro vigilantes.",
+      "Si lleva localizador: radial → «Conectar al localizador» con el inhibidor.",
+      "Al volante en el punto del perista: radial → «Entregar el coche al perista»."
+    ],
+    "esperado": "Pago en negro, SNC y experiencia de clase al entregar. Con el localizador activo la policía ve el coche y el perista no lo acepta. Por debajo del 85 % de motor o carrocería se descuenta del pago.",
+    "siFalla": [
+      "Si el hackeo no se abre, coloca el portátil cerca del coche.",
+      "/boosting exige group.admin y el permiso admin.boosting.",
+      "Captura F8 si hay errores."
+    ],
+    "sinVerificar": [
+      "Qué paso exacto pide el portátil colocado (cerradura «Conectar IP», «Voltaje», «Circuito»): confírmalo en el juego."
+    ]
+  },
+  {
+    "id": "hackeo-portatil",
+    "title": "Hackeo con el portátil de intrusión",
+    "kind": "ilegal",
+    "system": "Hackeo",
+    "resources": [
+      "crimesystem",
+      "rp_minigames",
+      "rp_inventory",
+      "ox_target"
+    ],
+    "requisitos": [
+      "Estar en un paso que pida hackeo: Pacific, Casino, Boosting, Aerial Run o un encargo (fraude con tarjetas, distribución de cripto, falsificación de documentos, asalto a contenedor, ruta de cajeros con tarjeta).",
+      "El portátil tiene que estar colocado a 5 m o menos del punto."
+    ],
+    "items": [
+      {
+        "name": "hacking_laptop",
+        "label": "Portátil de intrusión",
+        "qty": 1,
+        "why": "Se coloca en el mundo; se juega en su pantalla",
+        "verified": true
+      },
+      {
+        "name": "hack_usb",
+        "label": "Memoria USB troyana",
+        "qty": 1,
+        "why": "Escáner del Pacific",
+        "verified": true
+      },
+      {
+        "name": "ar_pendrive_a",
+        "label": "Pendrive cifrado",
+        "qty": 1,
+        "why": "Prueba sin atraco: descifrado del Aerial Run",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Usa el portátil desde el inventario: sale el editor «Colocar portátil» (a 5 m como máximo, con sitio delante de la pantalla).",
+      "Confirma la posición: «Portátil colocado».",
+      "Apunta al portátil y pulsa E: el submenú enseña lo que se puede hackear ahí.",
+      "Para probar sin atraco, lleva un pendrive cifrado y elige «Descifrar el pendrive».",
+      "Juega el minijuego en la pantalla del portátil.",
+      "Al terminar, E → «Coger el portátil» para recuperarlo."
+    ],
+    "esperado": "La cámara se fija en la pantalla y sale el minijuego: «Huella (Cayo)» y «Fuerza bruta» en el Pacific, «Puntos» en el Casino, «Huella» en el pendrive, y «Placa PCB», «Descifrado de datos», «Contraseña» o «Conectar IP» en los encargos. El servidor comprueba el resultado.",
+    "siFalla": [
+      "«Coloca el portátil cerca para conectarte»: acércalo al punto.",
+      "«Delante de la pantalla tiene que haber sitio»: muévelo a un hueco libre.",
+      "Si el portátil desaparece, vuelve a tu inventario o queda en el suelo."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "petty-buzones",
+    "title": "Forzar buzones (casas y correos)",
+    "kind": "ilegal",
+    "system": "Delitos menores",
+    "resources": [
+      "crimesystem",
+      "rp_minigames",
+      "rp_inventory",
+      "ox_target"
+    ],
+    "requisitos": [
+      "Cualquier buzón de casa o buzón azul de correos del mapa, a pie.",
+      "Sin contacto ni tablet."
+    ],
+    "items": [
+      {
+        "name": "lockpick",
+        "label": "Ganzúa",
+        "qty": 5,
+        "why": "Forzar; se desgasta y puede romperse",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Ponte junto a un buzón de casa y pulsa E → forzar; supera el minijuego de ganzúa.",
+      "Repite con un buzón azul de correos: primero forzar, luego «Registrar» (1 a 3 veces).",
+      "Si se atasca la mano, E sobre el buzón → «Sacar la mano» y supera el minijuego de precisión.",
+      "Abre los sobres desde el inventario."
+    ],
+    "esperado": "Buzón de casa: a veces un sobre o un sobre de catálogo, a veces nada. Correos: sobres. Al abrirlos, una carta o de 10 a 30 $. Cada buzón tarda en volver y hay espera personal.",
+    "siFalla": [
+      "«Necesitas una ganzúa en buen estado»: dale otra.",
+      "«Este buzón está vacío»: prueba otro."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "petty-parquimetros",
+    "title": "Reventar parquímetros",
+    "kind": "ilegal",
+    "system": "Delitos menores",
+    "resources": [
+      "crimesystem",
+      "rp_inventory",
+      "ox_target"
+    ],
+    "requisitos": [
+      "Cualquier parquímetro del mapa.",
+      "Arma cuerpo a cuerpo en la mano. Darla exige un administrador."
+    ],
+    "items": [
+      {
+        "name": "WEAPON_BAT",
+        "label": "Bate",
+        "qty": 1,
+        "why": "En la mano para reventarlo (también vale la palanca)",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_CROWBAR",
+        "label": "Palanca",
+        "qty": 1,
+        "why": "Alternativa al bate",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Saca el bate o la palanca a la mano.",
+      "Pulsa E en un parquímetro.",
+      "Mira el aviso de monedas."
+    ],
+    "esperado": "«Te llevas N $ en monedas»: normalmente 10 $, a veces 100–200 $ y muy raro 1.000–2.000 $.",
+    "siFalla": [
+      "«Necesitas un bate o una palanca en la mano»: sácalo del inventario a la mano."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "petty-carterista",
+    "title": "Carterista",
+    "kind": "ilegal",
+    "system": "Delitos menores",
+    "resources": [
+      "crimesystem",
+      "rp_minigames",
+      "ox_target"
+    ],
+    "requisitos": [
+      "Cualquier peatón NPC de a pie. Mejor por la espalda."
+    ],
+    "items": [],
+    "commands": [],
+    "pasos": [
+      "Acércate a un peatón por la espalda y pulsa E → robar la cartera.",
+      "Supera el minijuego del bolsillo: mantén el clic en la mano y tira despacio antes de que se llene su atención.",
+      "Repite de frente para ver que es más arriesgado."
+    ],
+    "esperado": "«Te llevas N $ de la cartera» (10–40 $ normalmente). A veces lo nota y huye. Si fallas, se lanza a por ti y un 15 % saca pistola. Espera de 60 s entre robos.",
+    "siFalla": [
+      "«A esta persona ya le han robado»: busca otra.",
+      "Captura F8 si hay errores."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "petty-rebuscar-coche",
+    "title": "Rebuscar en un coche aparcado",
+    "kind": "ilegal",
+    "system": "Delitos menores",
+    "resources": [
+      "crimesystem",
+      "vehiclesystem",
+      "rp_inventory",
+      "ox_target"
+    ],
+    "requisitos": [
+      "Coche aparcado de NPC ya forzado con la ganzúa (ver «Robar un coche aparcado»).",
+      "No vale: coches de jugadores, policía, servicio, motos, barcos ni aeronaves."
+    ],
+    "items": [
+      {
+        "name": "lockpick",
+        "label": "Ganzúa",
+        "qty": 2,
+        "why": "Abrir antes el coche",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Fuerza la cerradura del coche aparcado (E → «Forzar la cerradura»).",
+      "Pulsa E sobre el coche → rebuscar.",
+      "Mira lo que te llevas."
+    ],
+    "esperado": "Al azar: nada, 15–60 $, sobre, ganzúa, juego de destornilladores, anillo, tarjeta en blanco o reloj de lujo. La alarma salta un 50 % de las veces.",
+    "siFalla": [
+      "«Está cerrado: fuerza antes la cerradura con una ganzúa».",
+      "«En este coche ya han rebuscado»: prueba otro."
+    ],
+    "sinVerificar": [
+      "La guía del staff dice «romper la ventanilla»; el código actual pide forzar la cerradura antes, sin romper el cristal."
+    ]
+  },
+  {
+    "id": "petty-paquetes-correo",
+    "title": "Paquetes de los porches, sobres y perista",
+    "kind": "ilegal",
+    "system": "Delitos menores",
+    "resources": [
+      "crimesystem",
+      "rp_inventory",
+      "ox_target"
+    ],
+    "requisitos": [
+      "Paquetes en porches de casas (van cambiando).",
+      "Perista de cartas: cambia cada 6–10 h entre Vespucci, Prosperity, Cougar y Bay City."
+    ],
+    "items": [
+      {
+        "name": "WEAPON_KNIFE",
+        "label": "Cuchillo",
+        "qty": 1,
+        "why": "Abrir paquetes medianos y grandes (o navaja)",
+        "verified": true
+      },
+      {
+        "name": "envelope",
+        "label": "Sobre",
+        "qty": 3,
+        "why": "Probar a abrir sobres",
+        "verified": true
+      },
+      {
+        "name": "letter",
+        "label": "Carta",
+        "qty": 5,
+        "why": "Vender al perista",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Busca un paquete en un porche y pulsa E → «Coger el paquete».",
+      "Ábrelo desde el inventario (mediano y grande piden cuchillo o navaja encima).",
+      "Abre un sobre desde el inventario.",
+      "Ve al perista y véndele las cartas."
+    ],
+    "esperado": "Paquete: dinero, ganzúas, tarjetas en blanco, USB, hojas de marihuana o vendas; a veces trampa de purpurina (la policía de servicio la retira con E). Sobre: carta o algo de dinero. Perista: 5 $ por carta.",
+    "siFalla": [
+      "«Necesitas un cuchillo o una navaja para abrirlo».",
+      "«Ese paquete ya no está»: sale otro a los 2 min."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "prodigy-aerialrun",
+    "title": "Prodigy: Lanzamiento de suministros (Aerial Run)",
+    "kind": "ilegal",
+    "system": "Misiones de Prodigy",
+    "resources": [
+      "crimesystem",
+      "rp_minigames",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Valores de prueba: grupo 1, policía 0 y sin espera (los reales: 4 a 8 jugadores, 2 policías, 60 min).",
+      "Se abre en tablet → Misiones o en el NPC de inicio del aeropuerto."
+    ],
+    "items": [
+      {
+        "name": "ar_pendrive_a",
+        "label": "Pendrive cifrado",
+        "qty": 1,
+        "why": "Se descifra en el portátil",
+        "verified": true
+      },
+      {
+        "name": "hacking_laptop",
+        "label": "Portátil de intrusión",
+        "qty": 1,
+        "why": "Descifrar el pendrive",
+        "verified": true
+      },
+      {
+        "name": "cocaine_pure",
+        "label": "Cocaína sin cortar",
+        "qty": 9,
+        "why": "Canje: 90 puntos (10 cada una) por el pase",
+        "verified": true
+      },
+      {
+        "name": "ar_start_item",
+        "label": "Pase de lanzamiento de suministros",
+        "qty": 1,
+        "why": "Atajo: entrar en la cola directamente",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/startaerial (group.admin: inicia una misión sin pase)",
+      "/cooldowns <id> (group.admin: ver y reiniciar las esperas de Prodigy)"
+    ],
+    "pasos": [
+      "Coloca el portátil, E → «Descifrar el pendrive», gana la huella y espera 45 s: recibes el pendrive descifrado.",
+      "Lleva el pendrive descifrado y la droga sin cortar a un NPC de canje: recibes el pase.",
+      "Con el pase, entra en la cola en el NPC de inicio (o usa /startaerial).",
+      "Ve con el GPS al piloto del hangar, E → Hablar → «Recoger el avión».",
+      "Sube al Titan, salta por la compuerta en la zona de lanzamiento.",
+      "Encuentra y abre las 3 cajas (300 s cada una)."
+    ],
+    "esperado": "«El Titan está listo», un solo avión y un paracaídas, y cada caja da su botín una sola vez.",
+    "siFalla": [
+      "Si falla la llave o el avión, vuelve a hablar con el piloto.",
+      "Si se recarga crimesystem, rehaz el equipo en Ctrl → Equipo de misión.",
+      "Captura F8 si hay errores."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "prodigy-drugdrops",
+    "title": "Prodigy: Entregas a toda velocidad (Drug Drops)",
+    "kind": "ilegal",
+    "system": "Misiones de Prodigy",
+    "resources": [
+      "crimesystem",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Valores de prueba: grupo 0, policía 0 y sin espera (reales: 2 o más, 4 policías, 60 min).",
+      "Sin objeto de entrada: tablet → Misiones o NPC de inicio de La Puerta."
+    ],
+    "items": [
+      {
+        "name": "drug_drops_box",
+        "label": "Paquete sospechoso",
+        "qty": 1,
+        "why": "Lo da la misión; se abre con «Abrir el paquete»",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/cooldowns <id> (group.admin)"
+    ],
+    "pasos": [
+      "Abre la misión desde la tablet o con E sobre el NPC y entra en la cola.",
+      "Haz la entrega con el vehículo que te asignan.",
+      "Un compañero que no sea el líder abre el paquete desde el inventario («Abrir el paquete»)."
+    ],
+    "esperado": "Se abre el alijo y el contenido pasa al inventario. Si el vehículo no llega a prepararse, el producto vuelve.",
+    "siFalla": [
+      "Captura F8 si hay errores."
+    ],
+    "sinVerificar": [
+      "El comando de prueba testdrugdrops está desactivado en la configuración."
+    ]
+  },
+  {
+    "id": "prodigy-gunsmuggling",
+    "title": "Prodigy: Contrabando de armas (Gun Smuggling)",
+    "kind": "ilegal",
+    "system": "Misiones de Prodigy",
+    "resources": [
+      "crimesystem",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Valores de prueba: grupo 0, policía 0.",
+      "NPC de la cola en la costa este; después, NPC de Cayo Perico."
+    ],
+    "items": [
+      {
+        "name": "gun_smuggling_contract_smg",
+        "label": "Contrato: armas cortas",
+        "qty": 1,
+        "why": "Entrada (o _smg_large, _rifle, _chaos)",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/reset_smuggling (group.admin: reinicia la misión si se atasca)"
+    ],
+    "pasos": [
+      "Con un contrato encima, habla con el NPC de la cola (o tablet → Misiones).",
+      "Ve al NPC de Cayo Perico: fase de la máquina CNC, 5 min.",
+      "Aeródromo: 15 min.",
+      "Después, el camión y la entrega de la caja."
+    ],
+    "esperado": "Una sola entrega aunque dos personas pidan a la vez la CNC o el aeródromo. Una caja ajena o sacada antes de tiempo se rechaza.",
+    "siFalla": [
+      "Si se atasca, /reset_smuggling.",
+      "Captura F8 si hay errores."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "prodigy-warehouse",
+    "title": "Prodigy: Robo al almacén (Warehouse)",
+    "kind": "ilegal",
+    "system": "Misiones de Prodigy",
+    "resources": [
+      "crimesystem",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Valores de prueba: grupo 1, policía 0, sin espera (reales: 4, 4 policías, 1,5 h).",
+      "Tablet → Misiones o NPC de inicio."
+    ],
+    "items": [
+      {
+        "name": "warehouse_entry",
+        "label": "Acceso al almacén",
+        "qty": 1,
+        "why": "Entrada",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/cooldowns <id> (group.admin)"
+    ],
+    "pasos": [
+      "Con el acceso, habla con el NPC y entra en la cola.",
+      "Abre un contenedor válido e intenta uno que no exista.",
+      "Abre la caja fuerte.",
+      "Deja que se acabe el tiempo con dos personas dentro."
+    ],
+    "esperado": "Al acabar el tiempo, todos salen y vuelven a su mundo normal.",
+    "siFalla": [
+      "Captura F8 si hay errores."
+    ],
+    "sinVerificar": [
+      "La misión reparte warehouse_fuse y warehouse_bomb dentro; no se comprobó en qué paso."
+    ]
+  },
+  {
+    "id": "prodigy-oceanrun",
+    "title": "Prodigy: Inyección en la red (Ocean Run)",
+    "kind": "ilegal",
+    "system": "Misiones de Prodigy",
+    "resources": [
+      "crimesystem",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Valores de prueba: grupo 1, policía 0, sin espera (reales: 4, 4 policías, 120).",
+      "Tablet → Misiones o NPC de inicio; luego, un barco en alta mar."
+    ],
+    "items": [
+      {
+        "name": "ocean_run_entry",
+        "label": "Pase de inyección de enlace",
+        "qty": 1,
+        "why": "Entrada",
+        "verified": true
+      },
+      {
+        "name": "smuggling_hdd",
+        "label": "Disco duro",
+        "qty": 4,
+        "why": "Se suben al NAS; se gastan cuatro",
+        "verified": true
+      },
+      {
+        "name": "smuggling_nas",
+        "label": "Dispositivo NAS",
+        "qty": 1,
+        "why": "Se usa desde el inventario",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Con el pase, habla con el NPC y entra en la cola.",
+      "Cuenta tus discos duros.",
+      "Usa el NAS desde el inventario y sube los discos.",
+      "Intenta usar el NAS de otra persona."
+    ],
+    "esperado": "Se gastan cuatro discos una sola vez; el NAS ajeno se rechaza; al salir vuelves al mundo normal.",
+    "siFalla": [
+      "Captura F8 si hay errores."
+    ],
+    "sinVerificar": [
+      "El comando test_smuggling está desactivado."
+    ]
+  },
+  {
+    "id": "prodigy-pointcontrol",
+    "title": "Prodigy: Control de puntos (Point Control)",
+    "kind": "ilegal",
+    "system": "Misiones de Prodigy",
+    "resources": [
+      "crimesystem",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Valores de prueba: 1 jugador, policía 0, sin espera (real: 8 jugadores).",
+      "Tablet → Misiones o NPC de inicio."
+    ],
+    "items": [
+      {
+        "name": "point_control_contract",
+        "label": "Contrato de control de puntos",
+        "qty": 1,
+        "why": "Entrada (canje de pendrive descifrado + 60 puntos de droga sin cortar)",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/startrace <id> (group.admin: inicia una prueba de Point Control)"
+    ],
+    "pasos": [
+      "Con el contrato, E sobre el NPC y apunta al equipo.",
+      "Disputa los cuatro puntos y el quinto.",
+      "Comprueba el temporizador al ganar o perder la ventaja.",
+      "Abre la caja inicial de tu equipo."
+    ],
+    "esperado": "Marcador en pantalla; el temporizador sigue mientras el equipo mantiene la ventaja y se cancela si la pierde; cada equipo abre solo su caja.",
+    "siFalla": [
+      "Captura F8 si hay errores."
+    ],
+    "sinVerificar": [
+      "El nombre del comando de prueba es «startrace» en la configuración; comprueba que no choca con rp_racing."
+    ]
+  },
+  {
+    "id": "prodigy-outposts",
+    "title": "Prodigy: Outposts",
+    "kind": "ilegal",
+    "system": "Misiones de Prodigy",
+    "resources": [
+      "crimesystem",
+      "rp_inventory",
+      "rp_doorlock"
+    ],
+    "requisitos": [
+      "Sin mínimos ni espera. No da respeto.",
+      "Tres puestos; «Ruta» en la tablet marca el más cercano."
+    ],
+    "items": [
+      {
+        "name": "outposts_exchange_card",
+        "label": "Tarjeta de intercambio",
+        "qty": 1,
+        "why": "Abre el panel y la puerta de ese puesto",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Usa la tarjeta: se abre el panel de dealers.",
+      "Contrata y despide dealers (de 3.500 a 10.000 $).",
+      "E en la puerta exterior con la tarjeta: se abre y se cierra sola a los 15 s.",
+      "Prueba sin tarjeta o con la de otro puesto."
+    ],
+    "esperado": "Solo abre la tarjeta del puesto. Otra persona no cobra ni abre el alijo del titular. El ratón y Esc funcionan en el panel.",
+    "siFalla": [
+      "Captura F8 si hay errores."
+    ],
+    "sinVerificar": [
+      "La tarjeta lleva metadatos del puesto; una dada con /daritem puede no tenerlos. No se vende en el mercado de la tablet."
+    ]
+  },
+  {
+    "id": "armeros-municion-confianza",
+    "title": "Armeros de Del Perro: acceso, munición y confianza",
+    "kind": "ilegal",
+    "system": "Mercado negro",
+    "resources": [
+      "rp_blackmarket",
+      "rp_jobs",
+      "adminsystem"
+    ],
+    "requisitos": [
+      "Ser miembro de una organización ilegal (banda). Sin banda el vendedor contesta «Aquí no tienes nada que hacer.».",
+      "No estar de servicio en una organización de gobierno (policía, LSFD, DOJ).",
+      "Estar en el mundo normal, no dentro de una instancia.",
+      "Ir al salón amueblado de los pisos de Del Perro, planta alta: allí esperan «Armero» (Esteban Morcillo) y «Accesorios» (Joaquín Sandoval)."
+    ],
+    "items": [
+      {
+        "name": "money",
+        "label": "Efectivo",
+        "qty": 40000,
+        "why": "Pago de las compras (solo lo da un administrador)",
+        "verified": true
+      },
+      {
+        "name": "black_money",
+        "label": "Dinero negro",
+        "qty": 20000,
+        "why": "Probar el pago en negro (solo lo da un administrador)",
+        "verified": true
+      },
+      {
+        "name": "ammo-9",
+        "label": "Munición 9 mm",
+        "qty": 1,
+        "why": "Se compra al Armero en paquetes de 24 (600 $ el paquete)",
+        "verified": true
+      },
+      {
+        "name": "at_flashlight",
+        "label": "Linterna (accesorio)",
+        "qty": 1,
+        "why": "Se compra a «Accesorios» con confianza 1",
+        "verified": true
+      },
+      {
+        "name": "at_grip",
+        "label": "Empuñadura",
+        "qty": 1,
+        "why": "Se compra a «Accesorios» con confianza 1",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/factionadd <objetivo> <banda> <rango> (staff Colaborador o superior, de servicio con /duty)",
+      "/setgang <#hash|me> <banda> [rango] (group.admin)",
+      "/factions <texto> (busca el nombre interno de una banda)",
+      "/daritem <objetivo> money 40000"
+    ],
+    "pasos": [
+      "Busca una banda de prueba con /factions y métete con /factionadd (o /setgang me <banda> 0).",
+      "Date efectivo o dinero negro con /daritem (hace falta un administrador).",
+      "Ve a los pisos de Del Perro. Los dos PNJ aparecen al acercarte.",
+      "Pulsa E · Hablar sobre el Armero y elige «Ver la mercancía».",
+      "Compra 5 paquetes de «Munición 9 mm (24)» (3000 $). Elige «Efectivo» o «Dinero negro».",
+      "Repite la compra dos veces más, con 2 minutos entre compras. Cada compra de 2500 $ o más suma 1 punto de confianza.",
+      "Con 3 puntos subes a confianza 2: aparece «Presentarse» en la conversación y el catálogo desbloquea las pistolas.",
+      "Prueba también «Accesorios»: con confianza 1 solo vende linterna y empuñadura."
+    ],
+    "esperado": "Sale «Trato hecho.», baja el dinero elegido y entra la munición en el inventario (5 paquetes = 120 balas). Lo que pide más confianza sale bloqueado.",
+    "siFalla": [
+      "«Aquí no tienes nada que hacer.»: no tienes banda, estás de servicio en gobierno o estás en una instancia.",
+      "«No llevas bastante dinero.»: comprueba el efectivo o el dinero negro según el pago elegido.",
+      "La confianza no sube: la compra no llegó a 2500 $ o no pasaron 2 minutos desde la anterior.",
+      "No aparece el PNJ: sal a más de 80 m y vuelve; se crea al entrar en 60 m."
+    ],
+    "sinVerificar": [
+      "Pago en dinero negro (sin probar en el juego según las notas del recurso).",
+      "Nombre interno de una banda de prueba en el servidor (búscalo con /factions)."
+    ]
+  },
+  {
+    "id": "armeros-armas",
+    "title": "Armeros: comprar un arma sin registrar",
+    "kind": "ilegal",
+    "system": "Mercado negro",
+    "resources": [
+      "rp_blackmarket",
+      "rp_inventory",
+      "rp_mdt"
+    ],
+    "requisitos": [
+      "Los mismos que la ficha anterior (banda, fuera de servicio de gobierno).",
+      "Confianza 2 con el Armero (3 compras válidas) para pistolas y recortada; confianza 3 (8 puntos) para .50 y subfusiles pequeños; confianza 4 (16 puntos) para subfusil y fusil compacto.",
+      "Un hueco libre en el inventario: un arma se compra de una en una."
+    ],
+    "items": [
+      {
+        "name": "WEAPON_SNSPISTOL",
+        "label": "Pistola SNS",
+        "qty": 1,
+        "why": "Confianza 2, 12 000 $",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_PISTOL",
+        "label": "Pistola",
+        "qty": 1,
+        "why": "Confianza 2, 15 000 $",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_VINTAGEPISTOL",
+        "label": "Pistola antigua",
+        "qty": 1,
+        "why": "Confianza 2, 17 000 $",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_SAWNOFFSHOTGUN",
+        "label": "Escopeta recortada",
+        "qty": 1,
+        "why": "Confianza 2, 22 000 $",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_PISTOL50",
+        "label": "Pistola .50",
+        "qty": 1,
+        "why": "Confianza 3, 26 000 $",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_MINISMG",
+        "label": "Minisubfusil",
+        "qty": 1,
+        "why": "Confianza 3, 36 000 $",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_MICROSMG",
+        "label": "Microsubfusil",
+        "qty": 1,
+        "why": "Confianza 3, 38 000 $",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_SMG",
+        "label": "Subfusil",
+        "qty": 1,
+        "why": "Confianza 4, 52 000 $",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_COMPACTRIFLE",
+        "label": "Fusil compacto",
+        "qty": 1,
+        "why": "Confianza 4, 65 000 $",
+        "verified": true
+      },
+      {
+        "name": "ammo-45",
+        "label": "Munición .45",
+        "qty": 24,
+        "why": "Confianza 1, paquete de 24",
+        "verified": true
+      },
+      {
+        "name": "ammo-shotgun",
+        "label": "Cartuchos de escopeta",
+        "qty": 12,
+        "why": "Confianza 1, paquete de 12",
+        "verified": true
+      },
+      {
+        "name": "ammo-50",
+        "label": "Munición .50",
+        "qty": 12,
+        "why": "Confianza 3, paquete de 12",
+        "verified": true
+      },
+      {
+        "name": "ammo-rifle2",
+        "label": "Munición 7,62",
+        "qty": 30,
+        "why": "Confianza 4, paquete de 30",
+        "verified": true
+      },
+      {
+        "name": "at_suppressor_light",
+        "label": "Supresor ligero",
+        "qty": 1,
+        "why": "«Accesorios», confianza 2",
+        "verified": true
+      },
+      {
+        "name": "at_clip_extended_pistol",
+        "label": "Cargador ampliado de pistola",
+        "qty": 1,
+        "why": "«Accesorios», confianza 2",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Sube la confianza con el Armero como en la ficha anterior.",
+      "Habla con el Armero, «Ver la mercancía» y compra «Pistola» (cantidad 1).",
+      "Abre el inventario (TAB) y mira el arma: no lleva número de serie ni dueño.",
+      "Compra munición de su calibre y cárgala.",
+      "Compra un accesorio a «Accesorios» y móntalo en el arma desde el inventario.",
+      "Pide a un policía que busque el arma en el MDT: no debe salir registrada."
+    ],
+    "esperado": "El arma entra sin registrar. El precio baja con la confianza (5 %, 10 % y 15 %). Con confianza 2 o más puede caer un regalo (ganzúa, teléfono o kit de reparación).",
+    "siFalla": [
+      "El artículo sale bloqueado: te falta confianza con ese vendedor (cada vendedor lleva su propia cuenta).",
+      "«No te cabe»: libera un hueco del inventario.",
+      "El precio cambió: cierra y vuelve a abrir la conversación; el servidor comprueba el precio con descuento."
+    ],
+    "sinVerificar": [
+      "Montaje de accesorios en el arma comprada en el juego.",
+      "Que el MDT no muestre el arma (comprobado solo en código: se entrega con registered = false)."
+    ]
+  },
+  {
+    "id": "mercado-negro-calle",
+    "title": "Mercado negro de calle: contactos itinerantes",
+    "kind": "ilegal",
+    "system": "Mercado negro",
+    "resources": [
+      "rp_blackmarket"
+    ],
+    "requisitos": [
+      "Banda y fuera de servicio de gobierno, como con los armeros.",
+      "Encontrar al contacto: rotan cada 45 minutos entre varios puntos. Contacto del sur (muelles del sur), Contacto del desierto (Sandy Shores) y Contacto de la ciudad (Los Santos centro-sur)."
+    ],
+    "items": [
+      {
+        "name": "lockpick",
+        "label": "Ganzúa",
+        "qty": 1,
+        "why": "Confianza 1 en los tres contactos",
+        "verified": true
+      },
+      {
+        "name": "repairkit",
+        "label": "Kit de reparación",
+        "qty": 1,
+        "why": "Confianza 1 (sur y desierto)",
+        "verified": true
+      },
+      {
+        "name": "thermite",
+        "label": "Carga de termita",
+        "qty": 1,
+        "why": "Contacto del sur, confianza 3",
+        "verified": true
+      },
+      {
+        "name": "hack_usb",
+        "label": "Lector de tarjetas",
+        "qty": 1,
+        "why": "Sur y ciudad, confianza 3",
+        "verified": true
+      },
+      {
+        "name": "heist_bag",
+        "label": "Bolsa de lona",
+        "qty": 1,
+        "why": "Contacto del desierto, confianza 2",
+        "verified": true
+      },
+      {
+        "name": "gas_mask",
+        "label": "Máscara antigás",
+        "qty": 1,
+        "why": "Contacto del desierto, confianza 2",
+        "verified": true
+      },
+      {
+        "name": "armour",
+        "label": "Chaleco antibalas",
+        "qty": 1,
+        "why": "Contacto de la ciudad, confianza 3",
+        "verified": true
+      },
+      {
+        "name": "blank_card",
+        "label": "Tarjeta en blanco",
+        "qty": 1,
+        "why": "Contacto de la ciudad, confianza 2",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Ve a la zona del contacto (muelles del sur, Sandy Shores o centro-sur).",
+      "Pulsa E · Hablar sobre el PNJ.",
+      "Elige «Ver la mercancía» y compra una ganzúa.",
+      "Con confianza 2 prueba «Presentarse» y «Pedir una pista».",
+      "Espera a una rotación (45 min) y comprueba que el contacto cambia de sitio."
+    ],
+    "esperado": "Compra con efectivo o dinero negro. «Pedir una pista» da información de zona según la confianza. Tras rotar, en el sitio viejo sale «Se ha largado. Vuelve más tarde.».",
+    "siFalla": [
+      "No lo encuentras: puede haber rotado; prueba los otros puntos de su zona.",
+      "«Aquí no tienes nada que hacer.»: revisa banda y servicio."
+    ],
+    "sinVerificar": [
+      "Vendedores fuera de Del Perro sin probar en el juego.",
+      "Las «tablet» y «darknet» de encargos son de crimesystem, no de este mercado."
+    ]
+  },
+  {
+    "id": "prision-fuga",
+    "title": "Prisión: fuga por el retrete",
+    "kind": "ilegal",
+    "system": "Prisión",
+    "resources": [
+      "rp_prison_escape",
+      "rp_prision",
+      "govsystem"
+    ],
+    "requisitos": [
+      "Cumplir condena en Bolingbroke.",
+      "Celda de uno de los tres bloques del lado izquierdo de la penitenciaría.",
+      "No hace falta ningún objeto."
+    ],
+    "items": [],
+    "commands": [
+      "/jail <objetivo> [meses] (staff, para entrar rápido)"
+    ],
+    "pasos": [
+      "Pulsa E sobre el retrete de tu celda y elige «Sentarse en el inodoro».",
+      "Quita los cuatro tornillos de la cisterna: clic izquierdo mantenido sobre cada uno. R cambia la cámara y X cancela.",
+      "Con los cuatro fuera, pulsa E para meterte por el agujero.",
+      "Recorre el túnel hasta la salida.",
+      "Aléjate más de 150 m del centro del recinto."
+    ],
+    "esperado": "Al salir del recinto la custodia pasa a fuga: se para el contador y la policía recibe el aviso de fuga. Las pertenencias se quedan en la comisaría.",
+    "siFalla": [
+      "No sale la opción: no cumples condena o el retrete no es de los bloques válidos.",
+      "Si te levantas, los tornillos quitados siguen quitados.",
+      "Otro preso ocupa ese retrete: queda libre a los 15 minutos sin avance."
+    ],
+    "sinVerificar": [
+      "Probado solo con pruebas automáticas; pendiente en el juego."
+    ]
+  },
+  {
+    "id": "policia-alta-servicio-armeria",
+    "title": "Policía: dar el trabajo, fichar y armería",
+    "kind": "legal",
+    "system": "Policía",
+    "resources": [
+      "rp_jobs",
+      "policesystem",
+      "adminsystem"
+    ],
+    "requisitos": [
+      "Staff Colaborador o superior para /factionadd (organizaciones de gobierno), de servicio de staff con /duty. O un administrador (group.admin) para /setjob.",
+      "Organismos: lspd, lssd, sahp, fib, noose. Rangos 0 a 10, acumulativos: con 10 tienes todo.",
+      "Comisaría de Mission Row."
+    ],
+    "items": [
+      {
+        "name": "radio",
+        "label": "Radio RX-9",
+        "qty": 1,
+        "why": "Sin ella la radio se cierra",
+        "verified": true
+      },
+      {
+        "name": "handcuffs",
+        "label": "Grilletes",
+        "qty": 1,
+        "why": "Esposar",
+        "verified": true
+      },
+      {
+        "name": "ziptie",
+        "label": "Bridas",
+        "qty": 4,
+        "why": "Esposar con brida",
+        "verified": true
+      },
+      {
+        "name": "police_tablet",
+        "label": "Tablet policial",
+        "qty": 1,
+        "why": "Abrir el MDT a pie",
+        "verified": true
+      },
+      {
+        "name": "armour",
+        "label": "Chaleco",
+        "qty": 1,
+        "why": "Armería, rango 0",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_FLASHLIGHT",
+        "label": "Linterna",
+        "qty": 1,
+        "why": "Armería, rango 0",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_NIGHTSTICK",
+        "label": "Defensa",
+        "qty": 1,
+        "why": "Armería, rango 0",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_STUNGUN",
+        "label": "Táser",
+        "qty": 1,
+        "why": "Armería, rango 2",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_COMBATPISTOL",
+        "label": "Pistola reglamentaria",
+        "qty": 1,
+        "why": "Armería, rango 2, con número de serie",
+        "verified": true
+      },
+      {
+        "name": "breathalyzer",
+        "label": "Alcoholímetro",
+        "qty": 1,
+        "why": "Armería, rango 1",
+        "verified": true
+      },
+      {
+        "name": "drugtestkit",
+        "label": "Test de drogas",
+        "qty": 5,
+        "why": "Armería, rango 1",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/factionadd <objetivo> lspd 10",
+      "/setjob <#hash|me|id> lspd 10 (group.admin)",
+      "/servicio (group.admin: fichar o desfichar sin ir al punto)",
+      "/removejob <#hash|me> lspd (group.admin)"
+    ],
+    "pasos": [
+      "Ponte en servicio de staff con /duty y escribe /factionadd <tu #hash> lspd 10.",
+      "Ve a la comisaría de Mission Row y pulsa E en «Fichar».",
+      "Pulsa E en «Armería»: elige un objeto cada vez. Saca radio, grilletes, bridas, tablet, alcoholímetro y test de drogas.",
+      "Intenta sacar más del máximo de un objeto: debe negarlo.",
+      "Prueba «Taquillas» y «Personalizar armamento» (solo LSPD)."
+    ],
+    "esperado": "Te avisa del trabajo y el rango. Tras fichar funcionan el menú de policía y la armería. La pistola sale con número de serie propio.",
+    "siFalla": [
+      "Nada de policía funciona: no estás fichado. Pulsa E en «Fichar» o usa /servicio.",
+      "«Tu rango no llega para eso.»: sube el rango.",
+      "«Ya llevas encima el máximo de ese material.»: cada objeto tiene tope.",
+      "/factionadd falla: necesitas Colaborador y estar de servicio de staff."
+    ],
+    "sinVerificar": [
+      "Equivalencia exacta entre group.admin y el rol Administrador de adminsystem."
+    ]
+  },
+  {
+    "id": "policia-mdt",
+    "title": "Policía: MDT (personas, vehículos, multas y órdenes)",
+    "kind": "legal",
+    "system": "Policía",
+    "resources": [
+      "rp_mdt",
+      "rp_jobs",
+      "policesystem"
+    ],
+    "requisitos": [
+      "Trabajo de policía y fichado.",
+      "En el asiento del conductor o del copiloto de un vehículo de emergencias, o a pie con la tablet policial (police_tablet).",
+      "Un segundo personaje o un vehículo registrado para buscar."
+    ],
+    "items": [
+      {
+        "name": "police_tablet",
+        "label": "Tablet policial",
+        "qty": 1,
+        "why": "Abrir el MDT a pie",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/rp_mdt (igual que F6)"
+    ],
+    "pasos": [
+      "Pulsa F6 dentro del coche patrulla, o a pie con la tablet encima.",
+      "Abre Ciudadanos y busca a una persona por su nombre: mira su ficha.",
+      "Abre Vehículos y busca una matrícula.",
+      "Abre el programa de multas, elige artículos del código penal y aplica la multa a la persona.",
+      "Abre el programa de órdenes y pide una orden de busca. Queda pendiente hasta que la apruebe la justicia (DOJ).",
+      "Bájate del coche con el portátil abierto: la sesión se corta."
+    ],
+    "esperado": "Se abre el MDT en la pantalla del portátil o de la tablet. La multa queda en la ficha y la orden sale como pendiente.",
+    "siFalla": [
+      "No abre: comprueba que estás fichado y en un asiento delantero de un vehículo de emergencias, o que llevas la tablet.",
+      "Muerto o caído no se abre.",
+      "Falta un programa: depende de tu rango y de tu organismo."
+    ],
+    "sinVerificar": [
+      "Nombres exactos en pantalla de los programas de multas y órdenes.",
+      "Cómo se cobra la multa al ciudadano (banco o deuda).",
+      "Cómo consigue el staff un coche patrulla: salen de la flota de la organización en rp_garage; no hay comando de staff verificado para sacarlo."
+    ]
+  },
+  {
+    "id": "policia-detencion",
+    "title": "Policía: esposar, cachear, escoltar y meter en el vehículo",
+    "kind": "legal",
+    "system": "Policía",
+    "resources": [
+      "policesystem",
+      "rp_inventory",
+      "adminsystem"
+    ],
+    "requisitos": [
+      "Dos jugadores: un policía fichado y un detenido.",
+      "Grilletes o bridas encima.",
+      "Un vehículo cerca para meterlo."
+    ],
+    "items": [
+      {
+        "name": "handcuffs",
+        "label": "Grilletes",
+        "qty": 1,
+        "why": "Esposar",
+        "verified": true
+      },
+      {
+        "name": "ziptie",
+        "label": "Bridas",
+        "qty": 2,
+        "why": "Esposar con brida",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/rp_tackle (placar a una persona cercana; sin tecla por defecto)",
+      "+rp_escape (el detenido intenta zafarse; sin tecla)",
+      "/unarrest <objetivo> (staff Moderador: quita esposas y escolta)"
+    ],
+    "pasos": [
+      "Pulsa E sobre el otro jugador y elige «Esposar».",
+      "Con él esposado, elige «Cachear»: se abre su inventario.",
+      "Elige «Identificar»: sale su nombre y su identificador.",
+      "Elige «Escoltar» y camina: te sigue.",
+      "Escoltándolo, pulsa E sobre un vehículo y elige «Meter en el vehículo».",
+      "Pulsa E sobre el vehículo y elige «Sacar del vehículo». Después «Soltar» y «Quitar las esposas»."
+    ],
+    "esperado": "Cada acción sale solo cuando toca (esposado, escoltado, sentado). El cacheo abre su inventario y puedes coger objetos.",
+    "siFalla": [
+      "«No llevas grilletes ni bridas.»: sácalos de la armería.",
+      "No sale la opción: no estás fichado o el detenido no está en el estado que pide.",
+      "Se queda bloqueado esposado: el staff usa /unarrest."
+    ],
+    "sinVerificar": [
+      "Rango mínimo exacto de cada acción (con rango 10 están todas)."
+    ]
+  },
+  {
+    "id": "policia-alcoholimetro-drugwipe",
+    "title": "Policía: alcoholímetro y test de drogas (DrugWipe)",
+    "kind": "legal",
+    "system": "Policía",
+    "resources": [
+      "policesystem",
+      "rp_inventory",
+      "rp_health"
+    ],
+    "requisitos": [
+      "Dos jugadores: policía fichado (rango 1 o más para sacarlos) y la persona a analizar.",
+      "La persona tiene que estar quieta y viva, a 3 m o menos."
+    ],
+    "items": [
+      {
+        "name": "breathalyzer",
+        "label": "Alcoholímetro",
+        "qty": 1,
+        "why": "No se gasta",
+        "verified": true
+      },
+      {
+        "name": "drugtestkit",
+        "label": "Test de drogas",
+        "qty": 2,
+        "why": "Se gasta uno por prueba",
+        "verified": true
+      },
+      {
+        "name": "beer",
+        "label": "Cerveza",
+        "qty": 2,
+        "why": "La persona bebe para dar positivo",
+        "verified": true
+      },
+      {
+        "name": "packaged_weed",
+        "label": "Marihuana envasada",
+        "qty": 1,
+        "why": "La persona la consume para dar positivo",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Haz que la otra persona beba cerveza: cada unidad de alcohol suma 0,10 mg/l.",
+      "Pulsa E sobre ella y elige «Prueba de alcoholemia».",
+      "La persona mantiene E durante 3 segundos (tiene 10) para soplar.",
+      "Lee la tasa: positivo por encima de 0,25 mg/l y delito por encima de 0,60.",
+      "Haz que consuma la marihuana («Consumir» desde el inventario).",
+      "Pulsa E sobre ella y elige «Prueba de drogas»."
+    ],
+    "esperado": "El alcoholímetro muestra la tasa en mg/l; si no sopla o se aleja marca ERROR. El test de drogas gasta un kit y da positivo en «Marihuana».",
+    "siFalla": [
+      "No salen las opciones: falta el objeto, no estás fichado o la persona se está moviendo.",
+      "Da 0,00: el alcohol baja 1 unidad cada 3 minutos; vuelve a beber.",
+      "El test sale negativo: la sustancia tiene que estar consumida, no solo llevarla encima."
+    ],
+    "sinVerificar": [
+      "Unidades de alcohol por cada trago de la cerveza (la cerveza tiene 5 usos y 1 unidad).",
+      "Si el test lo pueden hacer también los sanitarios de LSFD (la comprobación es de «primer interviniente»)."
+    ]
+  },
+  {
+    "id": "policia-sirenas",
+    "title": "Policía: luces, sirena y bocina",
+    "kind": "legal",
+    "system": "Policía",
+    "resources": [
+      "policesystem"
+    ],
+    "requisitos": [
+      "Conducir un vehículo de emergencias (clase de emergencia o modelo del carpack policial).",
+      "Asiento del conductor."
+    ],
+    "items": [],
+    "commands": [
+      "/rp_lights (tecla Q)",
+      "/rp_siren_tone (tecla coma)"
+    ],
+    "pasos": [
+      "Sube al coche patrulla como conductor.",
+      "Pulsa Q: luces y sirena.",
+      "Pulsa Q otra vez: solo luces. Otra vez: todo apagado.",
+      "Con la sirena puesta, pulsa coma para cambiar de tono o quitarlo.",
+      "Mantén E para la bocina de emergencia.",
+      "Pide a otro jugador que confirme que oye lo mismo."
+    ],
+    "esperado": "Q recorre apagado → luces y sirena → solo luces → apagado. Los demás oyen el mismo tono. La radio del coche se apaga.",
+    "siFalla": [
+      "No hace nada: no vas de conductor o el modelo no cuenta como vehículo de emergencias.",
+      "Teclas cambiadas: mira Ajustes → Controles de FiveM."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "ems-alta-servicio-material",
+    "title": "EMS (LSFD): dar el trabajo, fichar y material",
+    "kind": "legal",
+    "system": "EMS",
+    "resources": [
+      "rp_jobs",
+      "govsystem",
+      "rp_ambulancejob",
+      "adminsystem"
+    ],
+    "requisitos": [
+      "Staff Colaborador o superior para /factionadd (de servicio con /duty), o un administrador para /setjob.",
+      "Rangos de LSFD 0 a 10, acumulativos. Rango 2 para explorar, tratar, RCP y desfibrilar; rango 4 para rayos X, transfusión y quirófano.",
+      "Hospital Kivo o Hospital de Sandy Shores."
+    ],
+    "items": [
+      {
+        "name": "medkit",
+        "label": "Botiquín médico",
+        "qty": 2,
+        "why": "Material sanitario",
+        "verified": true
+      },
+      {
+        "name": "bandage",
+        "label": "Venda",
+        "qty": 5,
+        "why": "Material sanitario",
+        "verified": true
+      },
+      {
+        "name": "tourniquet",
+        "label": "Torniquete",
+        "qty": 2,
+        "why": "Hemorragia grave",
+        "verified": true
+      },
+      {
+        "name": "painkillers",
+        "label": "Analgésicos",
+        "qty": 2,
+        "why": "Dolor",
+        "verified": true
+      },
+      {
+        "name": "splint",
+        "label": "Férula",
+        "qty": 1,
+        "why": "Fracturas",
+        "verified": true
+      },
+      {
+        "name": "suture_kit",
+        "label": "Kit de sutura",
+        "qty": 2,
+        "why": "Cerrar heridas",
+        "verified": true
+      },
+      {
+        "name": "burn_dressing",
+        "label": "Apósito para quemaduras",
+        "qty": 2,
+        "why": "Quemaduras",
+        "verified": true
+      },
+      {
+        "name": "saline",
+        "label": "Suero salino",
+        "qty": 1,
+        "why": "Volumen por vía",
+        "verified": true
+      },
+      {
+        "name": "iv_kit",
+        "label": "Kit de vía intravenosa",
+        "qty": 2,
+        "why": "Vía y ecografía FLOW",
+        "verified": true
+      },
+      {
+        "name": "oxygen_kit",
+        "label": "Kit de oxígeno",
+        "qty": 1,
+        "why": "Respiración",
+        "verified": true
+      },
+      {
+        "name": "blood_bag",
+        "label": "Bolsa de sangre",
+        "qty": 1,
+        "why": "Sale vacía; la llena la donación",
+        "verified": true
+      },
+      {
+        "name": "medic_bag",
+        "label": "Mochila médica",
+        "qty": 1,
+        "why": "Se deja en el suelo",
+        "verified": true
+      },
+      {
+        "name": "defib_body",
+        "label": "Desfibrilador",
+        "qty": 1,
+        "why": "Reanimar",
+        "verified": true
+      },
+      {
+        "name": "stretcher",
+        "label": "Camilla plegada",
+        "qty": 1,
+        "why": "Úsala para desplegarla",
+        "verified": true
+      },
+      {
+        "name": "bodybag",
+        "label": "Bolsa para cadáveres",
+        "qty": 1,
+        "why": "Traslado al depósito",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/factionadd <objetivo> lsfd 10",
+      "/setjob <#hash|me|id> lsfd 10 (group.admin)",
+      "/servicio (group.admin)"
+    ],
+    "pasos": [
+      "Ponte en servicio de staff con /duty y escribe /factionadd <tu #hash> lsfd 10.",
+      "Ve al Hospital Kivo y pulsa E en «Fichar en urgencias», detrás del mostrador.",
+      "Pulsa E en «Material sanitario» (en la UCI) y recoge una cosa cada vez.",
+      "Prueba «Vestuario» (primera planta), «Taquillas» y «Jefatura».",
+      "Usa la camilla desde el inventario para desplegarla."
+    ],
+    "esperado": "Fichado, el material sale gratis hasta el máximo de cada objeto. Fuera de servicio no funciona nada de LSFD.",
+    "siFalla": [
+      "No recoge material: ficha primero.",
+      "Una acción médica se niega: sube el rango (2 o 4)."
+    ],
+    "sinVerificar": [
+      "La ambulancia sale de la flota de LSFD en rp_garage: sin probar en el juego."
+    ]
+  },
+  {
+    "id": "ems-heridas-caida",
+    "title": "EMS: hacerse daño, autocuidado y caída",
+    "kind": "legal",
+    "system": "EMS",
+    "resources": [
+      "rp_ambulancejob",
+      "govsystem",
+      "adminsystem"
+    ],
+    "requisitos": [
+      "Sin trabajo o fuera de servicio.",
+      "Fuera de una zona PvP (allí no hay heridas ni pantalla de caído).",
+      "No lleves nada que quieras conservar: reaparecer vacía el inventario."
+    ],
+    "items": [
+      {
+        "name": "bandage",
+        "label": "Venda",
+        "qty": 3,
+        "why": "Autocuidado: 10 de vida y menos sangrado",
+        "verified": true
+      },
+      {
+        "name": "medkit",
+        "label": "Botiquín médico",
+        "qty": 1,
+        "why": "Autocuidado: 50 de vida",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/revivir <objetivo> (staff Moderador)",
+      "/curar <objetivo> (staff Moderador: cura heridas y sangre y levanta)",
+      "/revive [id] y /heal [id] (group.admin, por id de servidor)",
+      "/incendio (administración: fuego donde estás, para quemaduras)"
+    ],
+    "pasos": [
+      "Hazte daño: salta desde un tejado (fractura) o choca con un coche a velocidad.",
+      "Abre el inventario y mira las heridas, con su parte del cuerpo.",
+      "Usa una venda y un botiquín.",
+      "Deja que la vida llegue a 0: primero «HERIDO» (puedes arrastrarte con W y S), luego «ESTÁS CAÍDO».",
+      "Caído, mantén G: llama a EMS. Sin sanitarios de servicio llega una ambulancia PNJ.",
+      "Otra vez caído, mantén E: reapareces en una cama del hospital.",
+      "Herido sin caer, pulsa E en «Mostrador» → «Registrarse: tratar heridas».",
+      "Para seguir probando, usa /curar o /revivir."
+    ],
+    "esperado": "Las heridas salen en español. La ambulancia PNJ te lleva al hospital y cobra 800. Reaparecer vacía el inventario (salvo llaves) y cobra 500. El mostrador cobra 350.",
+    "siFalla": [
+      "No sale la pantalla de caído: estás en una zona PvP.",
+      "Los puñetazos solo noquean 20-25 s: usa una caída.",
+      "/revivir falla: necesitas Moderador y estar de servicio de staff."
+    ],
+    "sinVerificar": [
+      "Importes de la ambulancia PNJ y del mostrador (de la guía de LSFD del 01/11, no releídos en el código)."
+    ]
+  },
+  {
+    "id": "ems-atender-paciente",
+    "title": "EMS: reanimar, tratar y camilla",
+    "kind": "legal",
+    "system": "EMS",
+    "resources": [
+      "rp_ambulancejob",
+      "govsystem"
+    ],
+    "requisitos": [
+      "Dos jugadores: un sanitario de LSFD fichado (rango 2 o más) y un paciente caído.",
+      "Material sanitario encima (ver la ficha de alta)."
+    ],
+    "items": [
+      {
+        "name": "defib_body",
+        "label": "Desfibrilador",
+        "qty": 1,
+        "why": "Reanimar",
+        "verified": true
+      },
+      {
+        "name": "stretcher",
+        "label": "Camilla plegada",
+        "qty": 1,
+        "why": "Trasladar al paciente",
+        "verified": true
+      },
+      {
+        "name": "bandage",
+        "label": "Venda",
+        "qty": 3,
+        "why": "Tratamiento",
+        "verified": true
+      },
+      {
+        "name": "suture_kit",
+        "label": "Kit de sutura",
+        "qty": 2,
+        "why": "Tratamiento",
+        "verified": true
+      },
+      {
+        "name": "iv_kit",
+        "label": "Kit de vía intravenosa",
+        "qty": 1,
+        "why": "Hemorragia interna",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "El paciente cae y mantiene G. Al sanitario le llega la alerta: pulsa O y «Asignarme».",
+      "Pulsa E sobre el paciente: «Explorar al paciente», «Tomar el pulso» y cada tratamiento. Cada uno gasta su material.",
+      "Si no respira, haz la RCP y usa el desfibrilador (déjalo en el suelo junto al paciente).",
+      "Elige «Ayudar a levantarse»: no deja si sigue sangrando o tiene heridas sin tratar.",
+      "Camilla: Ctrl → EMS → Camilla → «Sacar de la ambulancia», sube al paciente y empújala.",
+      "Guárdala en la ambulancia y prueba «Cargar y entrar al box»."
+    ],
+    "esperado": "El paciente ve «EMS EN CAMINO». Mientras se le atiende, el tiempo de caída se para. Tras tratar y reanimar se levanta.",
+    "siFalla": [
+      "Lo primero: ¿estás fichado y con rango 2?",
+      "Disparos y quemaduras graves piden quirófano o el box de la ambulancia.",
+      "Una camilla mal colocada en el helicóptero se ajusta con /stretcher_offset."
+    ],
+    "sinVerificar": [
+      "Nombres de las opciones de la camilla y del box (de la guía de LSFD, solo algunas confirmadas en el idioma del recurso)."
+    ]
+  },
+  {
+    "id": "ems-medicinas-salud",
+    "title": "EMS: medicinas y enfermedades",
+    "kind": "legal",
+    "system": "EMS",
+    "resources": [
+      "rp_health",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Cualquier personaje. Las medicinas se usan desde el inventario.",
+      "Para notar el efecto, tener la enfermedad o el síntoma que tratan (resfriado, fiebre, hipotermia, diarrea…)."
+    ],
+    "items": [
+      {
+        "name": "med_antigripal",
+        "label": "Antigripal",
+        "qty": 3,
+        "why": "Resfriado y gripe, varias dosis",
+        "verified": true
+      },
+      {
+        "name": "med_ibuprofeno",
+        "label": "Ibuprofeno",
+        "qty": 2,
+        "why": "Baja la fiebre una hora",
+        "verified": true
+      },
+      {
+        "name": "med_antibiotico",
+        "label": "Amoxicilina",
+        "qty": 4,
+        "why": "Neumonía e infección de herida",
+        "verified": true
+      },
+      {
+        "name": "med_suero_oral",
+        "label": "Suero oral",
+        "qty": 2,
+        "why": "Gastroenteritis y golpe de calor",
+        "verified": true
+      },
+      {
+        "name": "med_loperamida",
+        "label": "Loperamida",
+        "qty": 1,
+        "why": "Corta la diarrea",
+        "verified": true
+      },
+      {
+        "name": "med_manta_termica",
+        "label": "Manta térmica",
+        "qty": 1,
+        "why": "Trata la hipotermia",
+        "verified": true
+      },
+      {
+        "name": "med_mascarilla",
+        "label": "Mascarilla",
+        "qty": 1,
+        "why": "Menos contagio dos horas",
+        "verified": true
+      },
+      {
+        "name": "med_glucometro",
+        "label": "Glucómetro",
+        "qty": 1,
+        "why": "Aparato: no se gasta",
+        "verified": true
+      },
+      {
+        "name": "med_test_vih",
+        "label": "Test rápido de VIH",
+        "qty": 1,
+        "why": "Prueba rápida",
+        "verified": true
+      },
+      {
+        "name": "med_naloxona",
+        "label": "Naloxona nasal",
+        "qty": 1,
+        "why": "Solo la usa un sanitario sobre un paciente",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "health_add <id> <enfermedad> (consola, solo en servidor de desarrollo)",
+      "health_state <id> (consola, solo en servidor de desarrollo)"
+    ],
+    "pasos": [
+      "Date las medicinas con /daritem.",
+      "Usa el ibuprofeno desde el inventario: sale la animación de la pastilla.",
+      "Usa el glucómetro dos veces: no se gasta.",
+      "Con hipotermia, usa la manta térmica.",
+      "Prueba a usar la naloxona tú mismo: no debe dejarte."
+    ],
+    "esperado": "Cada medicina se gasta (salvo el glucómetro) y aplica su efecto. Las que tratan una enfermedad cuentan como dosis.",
+    "siFalla": [
+      "No hace nada: esa medicina no trata lo que tienes.",
+      "Los comandos health_* solo existen en el servidor de desarrollo."
+    ],
+    "sinVerificar": [
+      "Cómo provocar una enfermedad en el servidor de pruebas sin los comandos de desarrollo."
+    ]
+  },
+  {
+    "id": "prision-ingreso",
+    "title": "Prisión: encarcelar (policía o staff)",
+    "kind": "legal",
+    "system": "Prisión",
+    "resources": [
+      "rp_prision",
+      "rp_mdt",
+      "policesystem",
+      "adminsystem"
+    ],
+    "requisitos": [
+      "Vía policía: policía fichado y un detenido esposado a su lado (a 4 m o menos).",
+      "Vía staff: Moderador o superior, de servicio de staff.",
+      "Un mes de condena son 30 minutos reales, conectado y dentro del recinto."
+    ],
+    "items": [
+      {
+        "name": "handcuffs",
+        "label": "Grilletes",
+        "qty": 1,
+        "why": "Esposar al detenido",
+        "verified": true
+      },
+      {
+        "name": "police_tablet",
+        "label": "Tablet policial",
+        "qty": 1,
+        "why": "Hacer la ficha a pie",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/jail <objetivo> [meses] [motivo] (staff Moderador; 1 mes por defecto)",
+      "/releasefromjail <objetivo> [motivo] (staff Moderador; vale desconectado)"
+    ],
+    "pasos": [
+      "Esposa al detenido.",
+      "Abre el MDT → Ciudadanos → su ficha → «Nueva ficha de arresto». Pon cargos con meses de prisión y fírmala.",
+      "Pulsa E sobre el detenido y elige «Encarcelar · expediente #N».",
+      "Revisa el resumen (meses, tiempo real y centro) y confirma.",
+      "Vía staff: escribe /jail <#hash> 1 prueba."
+    ],
+    "esperado": "Se cobra la multa de la ficha y el detenido entra en County Jail o en Bolingbroke: delitos violentos o condenas de 36 meses o más van a Bolingbroke. Sus pertenencias quedan guardadas.",
+    "siFalla": [
+      "«No tiene ficha de arresto pendiente.»: crea y firma la ficha en el MDT.",
+      "«La ficha de arresto solo lleva multas»: añade un cargo con meses.",
+      "«Acércate al detenido.»: ponte a su lado.",
+      "«Solo la policía encarcela.»: LSFD y DOJ no pueden."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "prision-vida-trabajos",
+    "title": "Prisión: trabajos, comedor y economato",
+    "kind": "legal",
+    "system": "Prisión",
+    "resources": [
+      "rp_prision"
+    ],
+    "requisitos": [
+      "Cumplir condena (usa /jail desde staff para entrar rápido).",
+      "Estar en el centro: Bolingbroke o County Jail."
+    ],
+    "items": [
+      {
+        "name": "cigarette_redwood_pack",
+        "label": "Cajetilla Redwood",
+        "qty": 1,
+        "why": "Los cigarrillos sueltos pagan al traficante",
+        "verified": true
+      },
+      {
+        "name": "sandwich",
+        "label": "Sándwich",
+        "qty": 1,
+        "why": "Sale de la bandeja del comedor",
+        "verified": true
+      },
+      {
+        "name": "prison_paint",
+        "label": "Pintura de contrabando",
+        "qty": 1,
+        "why": "Se compra al traficante; pintadas",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Pulsa E en el quiosco y elige «Pedir trabajo»: Limpieza, Cocina, Lavandería, Taller o Aula.",
+      "Ve al puesto marcado en el mapa y completa la tarea (barra de progreso).",
+      "Repite pasados 30 segundos: cada tarea paga peculio y redime condena.",
+      "Pulsa E en el comedor: «Recoger la bandeja» (una cada media hora).",
+      "Pulsa E en «Economato» y compra con peculio.",
+      "Prueba «Hacer el examen» en el aula y «Dejar el trabajo» en el quiosco."
+    ],
+    "esperado": "Cada tarea suma peculio y segundos de redención (hasta el 20 % de la condena en Bolingbroke y el 30 % en County). El examen aprobado redime un 5 % una vez por custodia.",
+    "siFalla": [
+      "No cobra la tarea: espera 30 segundos entre tareas.",
+      "No sale la opción: estás lejos del punto o no cumples condena."
+    ],
+    "sinVerificar": [
+      "La Brigada exterior necesita que un agente saque al preso: no probado."
+    ]
+  },
+  {
+    "id": "prision-salida",
+    "title": "Prisión: salida y pertenencias",
+    "kind": "legal",
+    "system": "Prisión",
+    "resources": [
+      "rp_prision",
+      "adminsystem"
+    ],
+    "requisitos": [
+      "Haber cumplido la condena, o un staff que excarcele.",
+      "Para la condicional: condena de 4 meses o más y buena conducta."
+    ],
+    "items": [],
+    "commands": [
+      "/releasefromjail <objetivo> [motivo] (staff Moderador)"
+    ],
+    "pasos": [
+      "Entra con /jail <#hash> 1 y quédate conectado dentro del recinto 30 minutos, o pide /releasefromjail.",
+      "Al salir, comprueba que lo de dentro se queda dentro y te devuelven tus pertenencias.",
+      "Si falta algo, pulsa E en la ventanilla y elige «Recoger pertenencias».",
+      "Con una condena larga, prueba «Pedir la condicional» en el quiosco."
+    ],
+    "esperado": "Apareces en la puerta del centro con tus objetos de antes del ingreso. Lo que conseguiste dentro desaparece.",
+    "siFalla": [
+      "El tiempo no avanza: solo cuenta conectado y dentro del recinto.",
+      "No te devuelven nada: usa «Recoger pertenencias» en la ventanilla de la comisaría o del centro."
+    ],
+    "sinVerificar": [
+      "Flujo de la condicional con un juez del DOJ: no probado."
+    ]
+  },
+  {
+    "id": "mecanico-servicio",
+    "title": "Fichar en el taller y recibir la dotación",
+    "kind": "legal",
+    "system": "Mecánico",
+    "resources": [
+      "mechanicsystem",
+      "rp_jobs",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Ser miembro de un taller (organización de tipo mecánico, p. ej. `lsc`, Los Santos Custom). Sin serlo no sale el punto de fichar.",
+      "Si tienes varias organizaciones, márcala como activa en F12 → Organizaciones.",
+      "Hueco en el inventario: la dotación pesa unos 84 kg, pero el servidor te sube la capacidad mientras dura el turno."
+    ],
+    "items": [],
+    "commands": [
+      "/setjob <#hash|id|me> <taller> [rango] (administración; p. ej. /setjob #hash lsc 0)",
+      "/factionadd <objetivo> <taller> <rango> (staff con permiso de facciones civiles)",
+      "/trabajos (administración: lista las organizaciones)",
+      "/servicio (administración: entrar o salir de servicio sin ir al punto)"
+    ],
+    "pasos": [
+      "Pide al staff que te meta en el taller con /setjob o /factionadd.",
+      "Ve al taller y pulsa E sobre el punto «Fichar».",
+      "Abre el inventario (F2) y comprueba la dotación: herramientas, tabletas, compresor, cuatro ruedas, recambios, kits y consumibles.",
+      "Deja el servicio en el mismo punto.",
+      "Vuelve a abrir el inventario: el material prestado ha desaparecido y no se duplica al fichar otra vez."
+    ],
+    "esperado": "Aviso «Has fichado: estás de servicio en …» y «Has recibido las herramientas y los consumibles del turno». Al salir, se retiran los 26 objetos prestados.",
+    "siFalla": [
+      "Si no ves «Fichar», revisa con /trabajos que perteneces al taller y que es tu organización activa en F12.",
+      "«No cabe la dotación completa»: vacía huecos del inventario y ficha de nuevo.",
+      "El material prestado no se puede tirar, dar ni guardar en la taquilla: es por diseño."
+    ],
+    "sinVerificar": [
+      "El nombre interno del taller en ZAP (`lsc` sale de las notas de prueba; confírmalo con /trabajos)."
+    ]
+  },
+  {
+    "id": "mecanico-reparacion",
+    "title": "Reparar un coche por piezas",
+    "kind": "legal",
+    "system": "Mecánico",
+    "resources": [
+      "mechanicsystem",
+      "rp_minigames",
+      "ox_target"
+    ],
+    "requisitos": [
+      "De servicio en un taller (ver «Fichar en el taller»).",
+      "Un coche dañado: motor apagado, abierto y tú a pie.",
+      "Motor crítico y chapa estructural solo se reparan dentro de un taller."
+    ],
+    "items": [
+      {
+        "name": "mechanic_tools",
+        "label": "Herramientas de mecánico",
+        "qty": 1,
+        "why": "Abre la inspección de daños. No se gasta.",
+        "verified": true
+      },
+      {
+        "name": "mechanic_engine_repair_kit",
+        "label": "Kit de reparación de motor",
+        "qty": 2,
+        "why": "Se gasta al reparar el motor",
+        "verified": true
+      },
+      {
+        "name": "mechanic_body_repair_kit",
+        "label": "Kit de reparación de carrocería",
+        "qty": 2,
+        "why": "Se gasta en chapa, puertas, parachoques y faros",
+        "verified": true
+      },
+      {
+        "name": "sparetire",
+        "label": "Rueda de repuesto",
+        "qty": 1,
+        "why": "Cambiar una rueda pinchada",
+        "verified": true
+      },
+      {
+        "name": "mechanic_glass",
+        "label": "Luna de repuesto",
+        "qty": 1,
+        "why": "Cambiar un cristal roto",
+        "verified": true
+      },
+      {
+        "name": "ducttape",
+        "label": "Cinta americana",
+        "qty": 1,
+        "why": "Apaño de motor para llegar al taller",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/vinfo (administración: diagnóstico del coche en el que vas)"
+    ],
+    "pasos": [
+      "Ficha: la dotación ya trae todo lo de la lista (el staff solo lo da con /daritem si pruebas fuera de servicio).",
+      "Rompe un coche: un golpe fuerte al motor, una luna y una rueda.",
+      "Apaga el motor, bájate y pulsa E sobre el coche → «Inspeccionar daños» (o usa las herramientas desde el inventario).",
+      "Apunta a una pieza rota y elige «Reparar <pieza>». El personaje va andando hasta ella.",
+      "Completa el minijuego sobre la pieza (tuercas en estrella, soldadura, sellado o conexiones del motor).",
+      "Repite con otra pieza y revisa que las demás averías siguen hasta que las reparas."
+    ],
+    "esperado": "Cada pieza queda arreglada y gasta su recambio una sola vez. El panel de daños se actualiza; cancelar o fallar no gasta nada.",
+    "siFalla": [
+      "«Las reparaciones críticas o estructurales se hacen dentro de un taller»: llévalo al taller.",
+      "«El vehículo está cerrado»: ábrelo antes.",
+      "Si el minijuego no responde, anota la pieza y el modelo del coche."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "kit-reparacion-civil",
+    "title": "Kit de reparación y de limpieza (sin ser mecánico)",
+    "kind": "legal",
+    "system": "Mecánico",
+    "resources": [
+      "vehiclesystem",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Cualquier jugador.",
+      "Un coche con el motor dañado y tú a pie, junto al motor (delante, o detrás si el motor va atrás)."
+    ],
+    "items": [
+      {
+        "name": "repairkit",
+        "label": "Kit de reparación",
+        "qty": 1,
+        "why": "Deja el motor como nuevo y se gasta",
+        "verified": true
+      },
+      {
+        "name": "cleaningkit",
+        "label": "Kit de limpieza",
+        "qty": 1,
+        "why": "Limpia el coche",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/fix (administración: repara el coche en el que vas)"
+    ],
+    "pasos": [
+      "Compra los kits en una ferretería (p. ej. Ferretería de Davis: 350 $ y 60 $) o pídelos al staff.",
+      "Daña el motor del coche y bájate.",
+      "Ponte junto al motor y usa el Kit de reparación desde el inventario (F2).",
+      "Espera la barra de progreso sin cancelarla.",
+      "Usa el Kit de limpieza junto al coche."
+    ],
+    "esperado": "Aviso de reparación correcta, motor al 100 % y el kit desaparece del inventario. El de limpieza deja el coche limpio.",
+    "siFalla": [
+      "«Ponte delante/detrás»: acércate al lado del motor.",
+      "Desde dentro del coche no se puede usar: bájate."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "mecanico-tuneo",
+    "title": "Tunear con presupuesto al cliente",
+    "kind": "legal",
+    "system": "Mecánico",
+    "resources": [
+      "mechanicsystem",
+      "vehiclesystem",
+      "rp_money"
+    ],
+    "requisitos": [
+      "Dos testers: un mecánico de servicio y un cliente con coche propio.",
+      "Dentro de la zona de servicio del taller.",
+      "El cliente, a menos de 8 m del coche (o ser su dueño conectado)."
+    ],
+    "items": [
+      {
+        "name": "money",
+        "label": "Efectivo",
+        "qty": 5000,
+        "why": "El cliente paga el presupuesto (solo lo da un administrador)",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "El mecánico pulsa E sobre el coche → «Personalizar».",
+      "Elige piezas, pintura o llantas. Clic derecho alterna cursor y cámara libre. Nada se monta todavía.",
+      "Pulsa «Enviar» y elige al cliente («Dueño · nombre» sale primero).",
+      "El cliente ve el aviso a la derecha: Y acepta y paga, N rechaza, K abre la factura.",
+      "Tras pagar, el mecánico pulsa E sobre el coche → la opción de montar lo pendiente y completa cada montaje.",
+      "En un coche sin dueño (de NPC), lo elegido queda pendiente y se monta pieza a pieza."
+    ],
+    "esperado": "Cobro único del presupuesto, aviso al mecánico «ya puedes montar» y las piezas quedan guardadas en el coche al sacarlo del garaje.",
+    "siFalla": [
+      "«El dueño no está conectado»: el cliente tiene que estar junto al coche.",
+      "Si se cobra dos veces, anota la hora y el número FA-… del presupuesto.",
+      "Rechazar con N no debe cobrar nada."
+    ],
+    "sinVerificar": [
+      "El texto exacto de la opción de montar tras pagar (sale de `L.quote.work`)."
+    ]
+  },
+  {
+    "id": "mecanico-grua",
+    "title": "Grúa y asistencia en carretera",
+    "kind": "legal",
+    "system": "Mecánico",
+    "resources": [
+      "mechanicsystem",
+      "rp_ui"
+    ],
+    "requisitos": [
+      "Dos testers: un cliente que pide la grúa y un mecánico de servicio.",
+      "El mecánico conduce una grúa compatible: towtruck, towtruck2, flatbed o flatbed3.",
+      "El coche remolcado, vacío."
+    ],
+    "items": [],
+    "commands": [],
+    "pasos": [
+      "El cliente abre el radial (Ctrl) → «Asistencia en carretera» → «Pedir una grúa» y escribe qué pasa.",
+      "El mecánico recibe el aviso y abre «Avisos de grúa» en el mismo radial; lo acepta (sale en el GPS).",
+      "Al volante de la grúa, «Controles de grúa» → «Enganchar vehículo apuntado».",
+      "Lleva el coche al taller y elige «Soltar vehículo».",
+      "Cierra el aviso con «Cerrar aviso atendido»."
+    ],
+    "esperado": "«Vehículo enganchado» y «Vehículo soltado». Al cerrar se cobra al cliente (500 $ más 50 $ por milla) en efectivo o, si no llega, del banco.",
+    "siFalla": [
+      "«Debes conducir una grúa compatible»: usa uno de los cuatro modelos.",
+      "«El cliente tiene que estar conectado para cobrar la grúa».",
+      "Si no llega el aviso, comprueba que el mecánico está de servicio."
+    ],
+    "sinVerificar": [
+      "Cómo se consigue la grúa (garaje del taller o /darvehiculo towtruck)."
+    ]
+  },
+  {
+    "id": "restaurante-cocina",
+    "title": "Fichar y cocinar en un restaurante",
+    "kind": "legal",
+    "system": "Restaurantes",
+    "resources": [
+      "restaurantsystem",
+      "rp_jobs",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Empleado de un restaurante creado con /restaurantes (con fichar, caja, garaje y llavero colocados; si falta algo no abre).",
+      "Ficha en el punto «Fichar o dejar el servicio».",
+      "Lávate las manos en el Lavabo antes de cocinar."
+    ],
+    "items": [
+      {
+        "name": "raw_beef_patty",
+        "label": "Beef Patties",
+        "qty": 3,
+        "why": "Ingrediente de la hamburguesa en la Parrilla",
+        "verified": true
+      },
+      {
+        "name": "beef_patty",
+        "label": "beef patty",
+        "qty": 1,
+        "why": "Lo que sale de la Parrilla (no hace falta darlo)",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/restaurantes (administración: creador de restaurantes; también en Ctrl → Creador de restaurantes)",
+      "/setjob <#hash|id|me> <organización> [rango] (administración)"
+    ],
+    "pasos": [
+      "Pide al staff que te contrate en el restaurante y te dé los ingredientes con /daritem.",
+      "Pulsa E en el punto «Fichar o dejar el servicio».",
+      "Pulsa E en el Lavabo para lavarte las manos.",
+      "Pulsa E en la Parrilla y elige la hamburguesa (beef patty). Espera unos 60 s; si te pasas, se quema.",
+      "Recoge el plato y déjalo en la Bandeja («Dejar pedido») o en el almacén.",
+      "Prueba «Limpiar esta zona» en una estación sucia."
+    ],
+    "esperado": "Los ingredientes salen de tu inventario y aparece el plato cocinado. El restaurante sale abierto en el mapa mientras haya alguien de servicio.",
+    "siFalla": [
+      "«No tienes acceso a esta estación»: ficha antes o revisa el rango.",
+      "Si al fichar sale un aviso de lo que falta (caja, garaje o llavero), avisa a administración para completarlo con el creador.",
+      "«No tienes espacio en el inventario»: libera huecos."
+    ],
+    "sinVerificar": [
+      "Los nombres de organización de los restaurantes de ZAP (en la prueba salían Vanilla_Unicorn y grovve).",
+      "Si lavarse las manos es obligatorio para cocinar o solo afecta a la higiene."
+    ]
+  },
+  {
+    "id": "restaurante-cliente",
+    "title": "Pedir y pagar en un restaurante",
+    "kind": "legal",
+    "system": "Restaurantes",
+    "resources": [
+      "restaurantsystem",
+      "rp_money",
+      "rp_bank"
+    ],
+    "requisitos": [
+      "Dos testers: un cliente y un empleado de servicio (o un cajero NPC).",
+      "La dirección ha publicado la carta (si no, sale «La dirección todavía no ha publicado la carta»)."
+    ],
+    "items": [
+      {
+        "name": "money",
+        "label": "Efectivo",
+        "qty": 500,
+        "why": "Pagar el pedido",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "El cliente pulsa E sobre la Carta o habla con el cajero NPC y elige platos.",
+      "Confirma el ticket junto a la carta o la caja; puede añadir propina.",
+      "El empleado cocina el pedido y lo deja en la bandeja de recogida.",
+      "El cliente pulsa E sobre la bandeja → «Recoger mi pedido».",
+      "Con un empleado en caja, prueba también «Cobrar pedido» apuntando al cliente."
+    ],
+    "esperado": "Cobro único del ticket, el pedido aparece en la pantalla de Pedidos y el cliente recibe sus platos en el inventario.",
+    "siFalla": [
+      "Si «Pedir» sale deshabilitado, no hay carta publicada.",
+      "Una propina negativa o un producto inexistente se rechazan: es correcto."
+    ],
+    "sinVerificar": [
+      "Los textos exactos de la ventana de la carta y del ticket."
+    ]
+  },
+  {
+    "id": "tiendas-compra",
+    "title": "Comprar en tiendas (24/7, ferretería, telefonía)",
+    "kind": "legal",
+    "system": "Tiendas",
+    "resources": [
+      "rp_inventory",
+      "rp_money",
+      "sgphone"
+    ],
+    "requisitos": [
+      "Cualquier jugador con dinero.",
+      "Ammu-Nation pide licencia de armas para las armas de fuego y la munición; las blancas, no."
+    ],
+    "items": [
+      {
+        "name": "money",
+        "label": "Efectivo",
+        "qty": 2000,
+        "why": "Pagar (los personajes nuevos empiezan con 5.000 $ en efectivo y 5.000 $ en el banco)",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/dinero (jugador: muestra tu efectivo y tu banco)"
+    ],
+    "pasos": [
+      "Ve a un 24/7 o LTD (p. ej. 24/7 Strawberry) y pulsa E → «Entrar en la tienda».",
+      "Compra una Botella de agua y una Cartera.",
+      "Ve a la Ferretería de Davis y compra un Kit de reparación.",
+      "Ve a Telefonía Legion y compra un Teléfono (750 $) y una SIM de contrato (250 $).",
+      "Escribe /dinero y comprueba que el efectivo ha bajado lo justo."
+    ],
+    "esperado": "Cada compra cobra una vez y el objeto aparece en el inventario. El teléfono y la SIM llegan ya preparados (la SIM con su número).",
+    "siFalla": [
+      "Si la tienda no abre, acércate más (unos 2 m).",
+      "Si la SIM llega sin número, anótalo: la prepara sgphone al comprarla."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "empresa-gestion",
+    "title": "Gestionar la empresa desde el móvil o el ordenador",
+    "kind": "legal",
+    "system": "Empresas",
+    "resources": [
+      "rp_bossmenu",
+      "rp_jobs",
+      "rp_bank",
+      "sgphone"
+    ],
+    "requisitos": [
+      "Ser jefe o tener rango de gestión en una organización legal (taller, restaurante, taxi…).",
+      "Móvil con SIM, o un ordenador con el que se pueda interactuar."
+    ],
+    "items": [
+      {
+        "name": "phone",
+        "label": "Teléfono",
+        "qty": 1,
+        "why": "App Empresas",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/setjob <#hash|id|me> <organización> <rango> (administración; el rango más alto es el jefe)"
+    ],
+    "pasos": [
+      "Abre el móvil (F1) y entra en la app «Empresas».",
+      "Elige tu organización y recorre Resumen, Plantilla, Caja, Sueldos y Avisos.",
+      "En Caja, ingresa y retira 10 $ y mira que el saldo y los movimientos cuadran.",
+      "Prueba también un ordenador: pulsa E → «Acceder al ordenador de la organización».",
+      "Con un rango bajo, comprueba que solo ves Resumen y Plantilla."
+    ],
+    "esperado": "Saldo y movimientos correctos. Retirar sin rango, importes absurdos (2.000.000 o -5) y organizaciones ajenas se rechazan con su aviso.",
+    "siFalla": [
+      "Si la app no lista tu organización, revisa tu pertenencia en F12 → Organizaciones.",
+      "Si un rango bajo ve la Caja, anótalo con la organización y el rango."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "empleos-publicos",
+    "title": "Buscar trabajo: ayuntamiento, oficina de empleo y taxi",
+    "kind": "legal",
+    "system": "Trabajos civiles",
+    "resources": [
+      "jobsystem",
+      "playerjob",
+      "rp_jobs",
+      "vehiclesystem"
+    ],
+    "requisitos": [
+      "No pertenecer a un organismo (policía, médicos o justicia): el ayuntamiento no te deja.",
+      "Para el taxi: estar contratado de Taxista y tenerlo como organización activa en F12."
+    ],
+    "items": [],
+    "commands": [
+      "/setjob <#hash|id|me> taxi <0-9> (administración)"
+    ],
+    "pasos": [
+      "En el ayuntamiento, pulsa E sobre el funcionario → «Buscar trabajo» → Taxista.",
+      "Ve a Downtown Cab Co. y pulsa E en «Fichar».",
+      "Habla con el empleado → «Alquilar un taxi» (nivel 1, sin coste) y recoge las llaves en el mostrador.",
+      "Sube al taxi: Ctrl abre el taxímetro y el tablón.",
+      "En la oficina de empleo, pulsa E sobre el encargado → «Elegir empleo» y contrata otro trabajo público (Maquinista, Apicultor o Granjero lechero)."
+    ],
+    "esperado": "«Ya trabajas de Taxista», «Has fichado: estás de servicio en TAXI» y el taxi te espera en la salida del depósito. El taxi vuelve solo tras 5 min sin conductor.",
+    "siFalla": [
+      "«Tienes varias organizaciones…»: márcala como activa en F12 y vuelve a fichar.",
+      "Si el taxi desaparece en segundos, anota la hora: estaba arreglado en 0.16.1."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "vivienda-entrar",
+    "title": "Entrar en tu piso inicial",
+    "kind": "legal",
+    "system": "Viviendas",
+    "resources": [
+      "housingsystem",
+      "rp_shells",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Personaje creado: recibe gratis un piso en uno de los edificios iniciales (South Rockford, Morningwood, Integrity Way o Tinsel).",
+      "Llevar la llave del piso (se entrega al crearlo)."
+    ],
+    "items": [
+      {
+        "name": "house_key",
+        "label": "Llave de vivienda",
+        "qty": 1,
+        "why": "Abre tu piso. No se puede dar con /daritem: solo la entrega el sistema.",
+        "verified": true
+      },
+      {
+        "name": "keyring",
+        "label": "Llavero",
+        "qty": 1,
+        "why": "Opcional: la llave también vale dentro del llavero",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Ve a la puerta de tu edificio y pulsa E → «Apartamentos» → tu piso → Entrar.",
+      "Dentro, abre el radial (Ctrl) → «Casa» y prueba «Abrir puerta» y «Cerrar puerta».",
+      "Mira por la mirilla desde la puerta interior (H) y sal con Retroceso.",
+      "Sal con «Salir de la vivienda».",
+      "Fuera, usa la llave desde el inventario junto a la puerta para abrir y cerrar."
+    ],
+    "esperado": "Entras en tu instancia del interior, sin caer bajo el mapa. La llave abre solo tu piso; la de otro avisa «No llevas ninguna llave de …».",
+    "siFalla": [
+      "Si apareces fuera de las paredes o en la calle, anota el edificio.",
+      "Si no sale «Apartamentos», acércate a la puerta del portal."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "vivienda-compra-alquiler",
+    "title": "Comprar o alquilar una casa",
+    "kind": "legal",
+    "system": "Viviendas",
+    "resources": [
+      "housingsystem",
+      "rp_bank",
+      "rp_money"
+    ],
+    "requisitos": [
+      "Una casa en venta o en alquiler creada por la inmobiliaria o administración.",
+      "Dinero suficiente en el banco."
+    ],
+    "items": [],
+    "commands": [
+      "/inmobiliaria (inmobiliaria de servicio o administración: crear y editar casas)",
+      "/desahuciar (administración, dentro de la zona de la casa: echa al inquilino)"
+    ],
+    "pasos": [
+      "Busca una casa con cartel de venta y pulsa E sobre la puerta → Visitar / Ver las condiciones.",
+      "Cómprala al contado o con hipoteca, o alquílala.",
+      "Entra y abre el radial → «Casa» → Administración para ver tus opciones de dueño.",
+      "Con otro tester, pon la casa en alquiler y que él la alquile.",
+      "Administración prueba /desahuciar dentro de la zona."
+    ],
+    "esperado": "Se cobra una vez, recibes la llave y la casa sale como tuya en el radial «Casa».",
+    "siFalla": [
+      "Si no hay casas libres, administración crea una con /inmobiliaria.",
+      "Si se cobra sin dar la llave, anota la casa y la hora."
+    ],
+    "sinVerificar": [
+      "Que haya casas en venta en ZAP: en la base local los carteles eran de edificios sin pisos libres.",
+      "Los textos exactos de la compra y del alquiler."
+    ]
+  },
+  {
+    "id": "vivienda-llaves",
+    "title": "Dar llaves de casa y pedir duplicados",
+    "kind": "legal",
+    "system": "Viviendas",
+    "resources": [
+      "housingsystem",
+      "mechanicsystem",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Dos testers: el titular de la vivienda y un invitado.",
+      "Para el duplicado a domicilio: un mecánico de servicio con Llave en bruto (copia) o Bombín (cambio de cerradura)."
+    ],
+    "items": [
+      {
+        "name": "key_blank",
+        "label": "Llave en bruto",
+        "qty": 1,
+        "why": "Material de la copia de llave (para el mecánico)",
+        "verified": true
+      },
+      {
+        "name": "lock_cylinder",
+        "label": "Bombín de cerradura",
+        "qty": 1,
+        "why": "Material del cambio de cerradura (para el mecánico)",
+        "verified": true
+      },
+      {
+        "name": "lockpick",
+        "label": "Ganzúa",
+        "qty": 1,
+        "why": "Opcional: forzar la puerta (exige policías conectados)",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "El titular abre el radial → «Casa» → Llaves e historial → Permisos, y da permiso al invitado.",
+      "En Llaves, pide un duplicado o entrega una llave al invitado.",
+      "El invitado usa la llave junto a la puerta y entra.",
+      "El titular quita el permiso: la llave del invitado deja de abrir.",
+      "Cerrajería a domicilio: el mecánico, junto a la puerta, pulsa E sobre el cliente → «Cerrajería a domicilio», le envía el presupuesto y completa el trabajo cuando lo paga."
+    ],
+    "esperado": "La llave nueva aparece en el inventario del invitado y abre solo esa vivienda. Tras un cambio de cerradura, las llaves viejas no abren.",
+    "siFalla": [
+      "Las llaves no se crean con /daritem: si falta una, se pide un duplicado.",
+      "«Acércate a la puerta de la vivienda del cliente»: el mecánico tiene que estar junto a ella."
+    ],
+    "sinVerificar": [
+      "Los textos exactos de los botones de Permisos y Llaves en el panel de la casa."
+    ]
+  },
+  {
+    "id": "vivienda-alijo-muebles",
+    "title": "Alijo, armario y muebles de casa",
+    "kind": "legal",
+    "system": "Viviendas",
+    "resources": [
+      "housingsystem",
+      "rp_shells",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Dentro de tu vivienda, como titular o con permiso de almacén y de decorar.",
+      "Dinero para comprar muebles del catálogo."
+    ],
+    "items": [
+      {
+        "name": "water",
+        "label": "Botella de agua",
+        "qty": 2,
+        "why": "Algo que guardar y sacar del alijo",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Dentro, pulsa E en el punto del almacén → «Abrir el almacén», guarda el agua y cierra.",
+      "Sal, vuelve a entrar y comprueba que sigue ahí.",
+      "Abre el armario y guarda un conjunto (radial «Casa» → «Conjuntos guardados»).",
+      "Radial «Casa» → Amueblar y decorar: compra un mueble de guardar (cómoda o nevera) y colócalo.",
+      "Apunta al mueble colocado: «E · Abrir el almacén» abre su propio alijo."
+    ],
+    "esperado": "El alijo conserva el contenido entre visitas. Cada mueble de guardar tiene su alijo propio. El editor no deja el ratón bloqueado.",
+    "siFalla": [
+      "Si el editor deja el foco bloqueado, pulsa Esc y anótalo.",
+      "Sin permiso de almacén no debe salir la opción del alijo."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "garaje-sacar-guardar",
+    "title": "Sacar y guardar el coche en el garaje",
+    "kind": "legal",
+    "system": "Vehículos",
+    "resources": [
+      "rp_garage",
+      "vehiclesystem",
+      "rp_money"
+    ],
+    "requisitos": [
+      "Tener un coche propio (comprado, inicial o dado con /darvehiculo).",
+      "Estar en un garaje público (p. ej. el aparcamiento de Pillbox)."
+    ],
+    "items": [],
+    "commands": [
+      "/darvehiculo <id de servidor> <modelo> (administración; el coche queda guardado en Pillbox con su llave)",
+      "/garajes [texto] (staff de mapeo: lista los garajes)"
+    ],
+    "pasos": [
+      "Junto al garaje, abre el radial (Ctrl) → Garaje → «Sacar vehículo».",
+      "Elige el coche en la lista: aparece en la salida con su matrícula.",
+      "Conduce, vuelve y, al volante y parado, pulsa E → «Guardar en …» (o radial Vehículo → Guardar).",
+      "Deja un coche en la calle y espera al reinicio: pasa al depósito.",
+      "Sácalo del depósito desde el radial → Garaje → «Sacar vehículo · Depósito …» y paga la tasa."
+    ],
+    "esperado": "«Tu vehículo está en la salida» y «Vehículo guardado.». El depósito cobra 500 $ (efectivo y, si no llega, banco) y devuelve el coche con su salud y gasolina.",
+    "siFalla": [
+      "«No hay vehículos en este garaje.»: el coche está en otro garaje o en el depósito.",
+      "Si el radial no abre tras ver la lista vacía, anótalo (estaba arreglado en 0.14.1)."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "concesionario-compra",
+    "title": "Comprar un coche en el concesionario",
+    "kind": "legal",
+    "system": "Vehículos",
+    "resources": [
+      "vehiclesystem",
+      "rp_bank",
+      "rp_money",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Dinero en el banco (tarjeta) o en efectivo.",
+      "Hueco en el inventario para la llave."
+    ],
+    "items": [
+      {
+        "name": "vehicle_key",
+        "label": "Llave de vehículo",
+        "qty": 1,
+        "why": "Llega sola con la compra. No se puede dar con /daritem.",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "En PDM, pulsa E sobre el vendedor → «Ver el catálogo».",
+      "Elige un coche barato y un color. Prueba «Prueba de conducción» y vuelve.",
+      "Paga con tarjeta o en efectivo.",
+      "Abre el inventario: tienes la Llave de vehículo.",
+      "Si no te cabía, habla con el vendedor → «Recoger llaves pendientes»."
+    ],
+    "esperado": "Cobro único al precio del servidor. El coche sale en la plaza de entrega o, sin sitio, queda en el aparcamiento de Pillbox.",
+    "siFalla": [
+      "«El banco aún no ha confirmado la compra»: pulsa Comprar otra vez; no cobra dos veces.",
+      "Si se ven dos coches en la vista previa, anota el modelo."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "llaves-vehiculo",
+    "title": "Llaves del coche: abrir, arrancar, mando y copias",
+    "kind": "legal",
+    "system": "Vehículos",
+    "resources": [
+      "vehiclesystem",
+      "mechanicsystem",
+      "rp_garage",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Un coche propio con su llave encima (en el inventario o en el llavero).",
+      "Para la copia en el taller: un mecánico de servicio con Llave en bruto."
+    ],
+    "items": [
+      {
+        "name": "vehicle_key",
+        "label": "Llave de vehículo",
+        "qty": 1,
+        "why": "Abre y arranca un coche concreto. Solo la entrega el sistema.",
+        "verified": true
+      },
+      {
+        "name": "keyring",
+        "label": "Llavero",
+        "qty": 1,
+        "why": "Probar que la llave vale dentro del llavero",
+        "verified": true
+      },
+      {
+        "name": "key_blank",
+        "label": "Llave en bruto",
+        "qty": 1,
+        "why": "Material de la copia en el taller",
+        "verified": true
+      },
+      {
+        "name": "lock_cylinder",
+        "label": "Bombín de cerradura",
+        "qty": 1,
+        "why": "Material del cambio de cerradura en el taller",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Junto al coche pulsa L para abrir y cerrar; dentro, G arranca y apaga el motor.",
+      "Usa la llave desde el inventario: se abre el mando (bloquear, abrir, maletero y localizar).",
+      "Dásela a otro tester: ahora abre él y tú ya no.",
+      "Copia en el concesionario donde lo compraste: vendedor → «Duplicado de llave» (350 $) o «Cambio de cerradura» (1.500 $).",
+      "Copia en el taller: el mecánico pulsa E sobre el coche → «Cerrajería» → Copia de llave, envía el presupuesto al cliente y completa el trabajo tras el pago."
+    ],
+    "esperado": "Sin llave el coche no arranca. Tras un cambio de cerradura, las llaves viejas dejan de abrir.",
+    "siFalla": [
+      "Si L no hace nada, comprueba que llevas la llave de ESE coche.",
+      "Si te dejaste la llave dentro del coche, pide un duplicado: no se arregla tocando la base de datos."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "combustible",
+    "title": "Repostar en la gasolinera y con bidón",
+    "kind": "legal",
+    "system": "Vehículos",
+    "resources": [
+      "vehiclesystem",
+      "rp_money",
+      "rp_bank"
+    ],
+    "requisitos": [
+      "Un coche con el depósito a medias.",
+      "Dinero: en gasolineras sin gasolinero se paga solo con tarjeta (banco)."
+    ],
+    "items": [
+      {
+        "name": "WEAPON_PETROLCAN",
+        "label": "Bidón de gasolina",
+        "qty": 1,
+        "why": "Repostar fuera de la gasolinera (solo lo da un administrador; también se compra en el surtidor)",
+        "verified": true
+      },
+      {
+        "name": "jerrycan",
+        "label": "Bidón de gasolina (antiguo)",
+        "qty": 1,
+        "why": "Solo si alguien conserva uno viejo: al usarlo se cambia por el equipable",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "En una gasolinera (p. ej. LTD Grove Street), mira bajo el surtidor y pulsa E → «Coger la manguera».",
+      "Elige el tipo de combustible (Regular, Diesel, Plus o Premium).",
+      "Pulsa E sobre el coche → «Meter la manguera» y espera a llenarlo.",
+      "Paga y comprueba que el importe del menú coincide con lo cobrado.",
+      "En el surtidor, compra un bidón (1.000 $), equípalo y, junto a otro coche, «Echar gasolina con el bidón»."
+    ],
+    "esperado": "El depósito sube y se cobra una vez el mismo importe que muestra la pantalla del surtidor.",
+    "siFalla": [
+      "Si no sale el aviso del surtidor, mira más bajo o acércate más.",
+      "«Guarda el bidón antes de repostar con el surtidor».",
+      "«Tienes que equiparte el bidón» o «Tu bidón no tiene suficiente combustible»."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "staff-vehiculos",
+    "title": "Herramientas de staff para vehículos",
+    "kind": "legal",
+    "system": "Vehículos",
+    "resources": [
+      "adminsystem",
+      "vehiclesystem",
+      "mechanicsystem"
+    ],
+    "requisitos": [
+      "Staff con permiso de vehículos (`staff.vehicles`) o administración para /darvehiculo y /fix."
+    ],
+    "items": [],
+    "commands": [
+      "/darvehiculo <id de servidor> <modelo> (administración; modelo del catálogo, p. ej. blista o sultan)",
+      "/fix (administración: repara el coche en el que vas)",
+      "/vinfo (administración: desgaste y tipo del coche en el que vas)",
+      "/ams <metros> o /ams 0 <matrícula|dueño|categoría> (staff: busca vehículos)",
+      "/amrepair <id> (staff: repara un vehículo)",
+      "/amspawn <id> (staff: saca un vehículo con dueño delante de ti)"
+    ],
+    "pasos": [
+      "Da un coche a un tester: /darvehiculo <id> blista.",
+      "El tester recibe el aviso del coche en Pillbox y la llave en el inventario.",
+      "Busca el coche con /ams 50 cuando esté fuera.",
+      "Rómpelo y repáralo con /amrepair <id> o, subido en él, /fix."
+    ],
+    "esperado": "Aviso «Tienes un … en el aparcamiento de Pillbox» y el coche sale en el garaje con su llave.",
+    "siFalla": [
+      "«Jugador sin personaje o modelo fuera del catálogo»: revisa el id de servidor y el nombre del modelo.",
+      "/darvehiculo usa el id de servidor, no el #hash."
+    ],
+    "sinVerificar": [
+      "El formato exacto del <id> de /amrepair y /amspawn (lo da el panel de /ams)."
+    ]
+  },
+  {
+    "id": "banco-sucursal",
+    "title": "Banco en la sucursal: PIN, ingresos, transferencias y tarjeta",
+    "kind": "legal",
+    "system": "Banco",
+    "resources": [
+      "rp_bank",
+      "rp_money",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Una sucursal Fleeca con cajero (Paleto usa su zona de ventanilla).",
+      "Para restablecer el PIN, llevar el DNI encima."
+    ],
+    "items": [
+      {
+        "name": "id_card",
+        "label": "DNI",
+        "qty": 1,
+        "why": "Restablecer el PIN olvidado",
+        "verified": true
+      },
+      {
+        "name": "debit_card",
+        "label": "Tarjeta de débito",
+        "qty": 1,
+        "why": "Se pide en la ventanilla; una dada con /daritem no lleva número válido",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/dinero (jugador: efectivo y banco)"
+    ],
+    "pasos": [
+      "En una Fleeca (p. ej. Legion), pulsa E sobre el cajero → «Gestionar mis cuentas».",
+      "La primera vez crea un PIN de 4 cifras (dos veces); después, ponlo para entrar.",
+      "Ingresa 100 $ en efectivo y retira 50 $.",
+      "Transfiere 10 $ al número de cuenta de otro tester con un concepto.",
+      "Pide la tarjeta de débito: llega a tu inventario.",
+      "Prueba tres PIN malos seguidos: la cuenta se bloquea 10 minutos."
+    ],
+    "esperado": "Saldo y movimientos correctos, con el nombre de quien hizo cada uno. El otro tester ve la transferencia. Pedir tarjeta anula la anterior.",
+    "siFalla": [
+      "«Estás demasiado lejos de la ventanilla»: acércate.",
+      "«No existe ninguna cuenta con ese número»: revisa el número.",
+      "«Trae tu DNI para cambiar el PIN»."
+    ],
+    "sinVerificar": [
+      "El texto exacto del botón de pedir tarjeta en la app del banco."
+    ]
+  },
+  {
+    "id": "banco-cajero",
+    "title": "Retirar en el cajero con tarjeta",
+    "kind": "legal",
+    "system": "Banco",
+    "resources": [
+      "rp_bank",
+      "rp_money",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Llevar la tarjeta de débito pedida en la sucursal (vale dentro de la cartera).",
+      "Conocer el PIN de la cuenta de esa tarjeta."
+    ],
+    "items": [
+      {
+        "name": "debit_card",
+        "label": "Tarjeta de débito",
+        "qty": 1,
+        "why": "El cajero la exige",
+        "verified": true
+      },
+      {
+        "name": "wallet",
+        "label": "Cartera",
+        "qty": 1,
+        "why": "Probar la tarjeta guardada dentro",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Pulsa E sobre un cajero → «Usar el cajero».",
+      "Elige la tarjeta y pon el PIN.",
+      "Retira 20 $ y consulta el saldo.",
+      "Intenta ingresar: el cajero no lo permite.",
+      "Guarda la tarjeta en la cartera y repite: debe seguir funcionando."
+    ],
+    "esperado": "Retirada correcta con su movimiento. Tope de 100.000 $ por tarjeta y día.",
+    "siFalla": [
+      "«Necesitas una tarjeta de débito. Pídela en una sucursal.»",
+      "«Tarjeta anulada. Pide otra en una sucursal.»: pediste otra después.",
+      "«En el cajero solo se puede retirar.» es lo esperado al ingresar."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "efectivo-cartera",
+    "title": "Efectivo y cartera",
+    "kind": "legal",
+    "system": "Banco",
+    "resources": [
+      "rp_money",
+      "rp_inventory",
+      "socialsystem"
+    ],
+    "requisitos": [
+      "Cualquier jugador."
+    ],
+    "items": [
+      {
+        "name": "money",
+        "label": "Efectivo",
+        "qty": 1000,
+        "why": "El efectivo es un objeto del inventario (solo lo da un administrador)",
+        "verified": true
+      },
+      {
+        "name": "wallet",
+        "label": "Cartera",
+        "qty": 1,
+        "why": "Guarda DNI, carné, licencias y tarjeta",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/dinero (jugador)"
+    ],
+    "pasos": [
+      "Abre el inventario (F2) y mira el Efectivo.",
+      "Dale 100 $ a otro tester desde el inventario.",
+      "Usa la Cartera: sale a la mano y el clic izquierdo abre lo que lleva dentro.",
+      "Mete el efectivo en la cartera y paga algo (una compra o un cobro): el efectivo de la cartera también vale.",
+      "Escribe /dinero y comprueba las cifras."
+    ],
+    "esperado": "Las cantidades cuadran entre los dos testers y con /dinero.",
+    "siFalla": [
+      "Si un cobro no ve el efectivo de la cartera, anótalo: se arregló el 05/12/2026."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "movil-abrir",
+    "title": "Conseguir y abrir el móvil",
+    "kind": "legal",
+    "system": "Móvil",
+    "resources": [
+      "sgphone",
+      "sgphone_prop",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Un Teléfono con SIM con línea. Un teléfono sin SIM no abre («Sin SIM.»)."
+    ],
+    "items": [
+      {
+        "name": "phone",
+        "label": "Teléfono",
+        "qty": 1,
+        "why": "El móvil. Cómpralo en Telefonía (con /daritem llega sin SIM)",
+        "verified": true
+      },
+      {
+        "name": "sim",
+        "label": "Tarjeta SIM",
+        "qty": 1,
+        "why": "La línea vive aquí. Cómprala en Telefonía: una dada con /daritem no tiene línea",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/phone <número> (staff: dice de quién es un número)"
+    ],
+    "pasos": [
+      "Compra en Telefonía Legion el Teléfono y la SIM de contrato.",
+      "Si el teléfono no trae la línea, usa la SIM desde el inventario y elige el teléfono.",
+      "Pulsa F1: el móvil sale en la mano con la pantalla encendida.",
+      "Desbloquéalo y abre Ajustes y Servicios.",
+      "Usa el teléfono desde el inventario → «Sacar la SIM» y vuelve a meterla.",
+      "Súbete a un coche: la batería se carga (empieza tras abrir el móvil una vez)."
+    ],
+    "esperado": "«Línea <número>» al meter la SIM. F1 abre y cierra el móvil. Sin SIM no abre.",
+    "siFalla": [
+      "«Esa SIM no tiene línea»: no vale una SIM de /daritem; cómprala.",
+      "Con el móvil a 0 %, pulsa F1 una vez y súbete a un coche para cargarlo."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "movil-llamadas-mensajes",
+    "title": "Llamadas y mensajes entre dos testers",
+    "kind": "legal",
+    "system": "Móvil",
+    "resources": [
+      "sgphone",
+      "pma-voice"
+    ],
+    "requisitos": [
+      "Dos testers, cada uno con móvil y SIM con línea."
+    ],
+    "items": [
+      {
+        "name": "phone",
+        "label": "Teléfono",
+        "qty": 1,
+        "why": "Uno por tester",
+        "verified": true
+      },
+      {
+        "name": "sim",
+        "label": "Tarjeta SIM",
+        "qty": 1,
+        "why": "Una por tester, comprada en Telefonía",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Junto al otro tester, pulsa E sobre él → «Intercambiar números de teléfono».",
+      "El otro pulsa E para aceptar (W rechaza).",
+      "Abre la app Teléfono, busca el contacto y llámale; el otro descuelga.",
+      "Habláis por voz y colgáis.",
+      "Abre Mensajes y enviaos un texto en cada sentido."
+    ],
+    "esperado": "Los dos quedan en la agenda del otro con su nombre. La llamada se oye por voz y los mensajes llegan al momento.",
+    "siFalla": [
+      "Si no hay audio, revisa pma-voice y la tecla de voz.",
+      "Si el contacto no se guarda, repite el intercambio."
+    ],
+    "sinVerificar": [
+      "La llamada y los mensajes no se han probado con dos clientes (solo en solitario)."
+    ]
+  },
+  {
+    "id": "casino-caja",
+    "title": "Casino: comprar y cambiar fichas en la caja",
+    "kind": "legal",
+    "system": "Casino",
+    "resources": [
+      "casinosystem",
+      "rp_inventory",
+      "rp_bank"
+    ],
+    "requisitos": [
+      "Personaje vivo, sin esposas y dentro del Diamond Casino de Vinewood.",
+      "Dinero en efectivo suelto o saldo en el banco (lo que falte del efectivo se cobra con tarjeta).",
+      "No ir demasiado bebido: la cajera no atiende."
+    ],
+    "items": [
+      {
+        "name": "casino_chips",
+        "label": "Fichas del casino",
+        "qty": 500,
+        "why": "Para jugar o probar «Cambiar fichas» sin comprar antes",
+        "verified": true
+      },
+      {
+        "name": "money",
+        "label": "Dinero en efectivo",
+        "qty": 2000,
+        "why": "Para probar «Comprar fichas» (solo lo da un administrador)",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Entra en el casino y ve a la caja.",
+      "Pulsa E sobre la cajera, Marisol Ugarte («Hablar»). Se abre la conversación.",
+      "Elige «Comprar fichas» y escribe la cantidad. Se compran de una en una, sin tope de casino.",
+      "Elige «Cambiar fichas» y escribe una cantidad múltiplo de 10. Cambia 1 ficha por 1 $.",
+      "Prueba «Bonificación diaria»: da 100 fichas una vez al día.",
+      "Prueba «Recoger premios»: entrega lo que no te cupo en el inventario (por ejemplo, un premio de la rueda)."
+    ],
+    "esperado": "Las fichas aparecen en el inventario como el objeto apilable casino_chips. Al cambiar, recibes efectivo y bajan las fichas. La cajera responde con lo que confirma el servidor; un rechazo no cierra la caja.",
+    "siFalla": [
+      "Si sale «Termina antes lo que estás haciendo en el casino», cierra la actividad abierta (barra, mesa) o aléjate 3 m.",
+      "Si «Cambiar fichas» se rechaza, la cuenta de la empresa del casino puede no tener fondos: anota el aviso exacto.",
+      "Pidiendo más fichas de las que llevas sale «Solo llevas N fichas».",
+      "Anota cualquier línea «[casinosystem] … falló» de la consola del servidor."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "casino-juegos",
+    "title": "Casino: mesas, tragaperras y carreras",
+    "kind": "legal",
+    "system": "Casino",
+    "resources": [
+      "casinosystem"
+    ],
+    "requisitos": [
+      "Dentro del Diamond Casino.",
+      "Fichas en el inventario (casino_chips)."
+    ],
+    "items": [
+      {
+        "name": "casino_chips",
+        "label": "Fichas del casino",
+        "qty": 1000,
+        "why": "Se apuestan en todos los juegos",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Ve a una mesa con crupier: blackjack, póquer o ruleta. Las mesas VIP admiten a cualquiera (no hay pase VIP).",
+      "Pulsa E sobre la mesa para sentarte. Apuesta desde el panel del juego.",
+      "Prueba una tragaperras: pulsa E sobre la máquina, gira y sal de ella.",
+      "Prueba las carreras de caballos (Inside Track), local y principal.",
+      "Gana algo con el inventario lleno: el premio queda guardado y se recoge en la caja con «Recoger premios»."
+    ],
+    "esperado": "Todas las mesas tienen crupier. La apuesta se descuenta de las fichas y el premio se suma. Al salir de la tragaperras recuperas el control y el inventario.",
+    "siFalla": [
+      "Mesa sin crupier: aléjate unos 25 m y vuelve (el casino vuelve a escanear las mesas).",
+      "Pulsa F8 y anota cualquier SCRIPT ERROR de casinosystem.",
+      "Si la apuesta no se cobra o el premio no llega, anota juego, mesa e importe."
+    ],
+    "sinVerificar": [
+      "El texto exacto de la opción de E en cada mesa y tragaperras."
+    ]
+  },
+  {
+    "id": "casino-rueda-barra",
+    "title": "Casino: rueda de la suerte y barra",
+    "kind": "legal",
+    "system": "Casino",
+    "resources": [
+      "casinosystem",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Dentro del Diamond Casino.",
+      "La rueda es gratis una vez cada 24 h por personaje.",
+      "Para la barra, efectivo suelto (no el de la cartera)."
+    ],
+    "items": [
+      {
+        "name": "money",
+        "label": "Dinero en efectivo",
+        "qty": 1000,
+        "why": "Para pagar bebidas en la barra (solo lo da un administrador)",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Acércate a la Rueda de la Suerte. Pulsa E para empezar a girar.",
+      "Vuelve a pulsar E para elegir la fuerza del giro y espera a que pare (4, 7 o 10 s según la fuerza).",
+      "Si te tocan fichas, mira el inventario. Si no caben, recógelas en la caja con «Recoger premios».",
+      "Ve a la barra y pulsa E sobre la camarera, Yesenia Calvo. Elige «Pedir algo» y compra una bebida de la carta.",
+      "Abre el inventario (F2) y usa la bebida."
+    ],
+    "esperado": "La rueda da un premio (efectivo, fichas u otro) y no deja volver a girar hasta pasadas 24 h. La bebida llega al inventario como objeto (p. ej. casino_gold_lager) y al usarla sube el alcohol y las necesidades.",
+    "siFalla": [
+      "Si la rueda dice que esperes, ese personaje ya giró hoy.",
+      "Premio de fichas que no llega: pide «Recoger premios» en la caja y anota la respuesta de la cajera.",
+      "Si la barra cobra y no entrega, anota el aviso; sin sitio en la mochila no debe cobrar."
+    ],
+    "sinVerificar": [
+      "El pase VIP no existe: se retiró y todo el mundo cuenta como VIP (mesas, barra y zonas)."
+    ]
+  },
+  {
+    "id": "deporte-golf",
+    "title": "Golf en Los Santos Golf Club",
+    "kind": "legal",
+    "system": "Deportes",
+    "resources": [
+      "rp_golf"
+    ],
+    "requisitos": [
+      "A pie y dentro del campo (fairway, rough o green), no en las aceras de alrededor.",
+      "No hace falta equipo ni permiso."
+    ],
+    "items": [],
+    "commands": [],
+    "pasos": [
+      "Ve al Los Santos Golf Club (sale en el mapa) y entra a pie en el campo.",
+      "Abre el radial (Ctrl) → Golf → Empezar partida y elige el hoyo de salida.",
+      "En el panel elige rivales de la máquina (0–3), su nivel y el formato (9 hoyos, 3 hoyos o un hoyo). Pulsa Empezar.",
+      "En tu turno: Q/E cambia de palo, A/D o el ratón apuntan, W/S cambian la fuerza, C mueve la cámara al aro de caída.",
+      "Pulsa Espacio para golpear. En el green solo vale el putter.",
+      "Retroceso deja la vuelta; Esc cierra el panel."
+    ],
+    "esperado": "Te lleva a tu bola, la cámara sigue el golpe y sale un aviso con el resultado. Al acabar, la tarjeta dice quién gana.",
+    "siFalla": [
+      "Si el radial no ofrece Golf, entra más en el campo (a 30 m o menos de la línea de un hoyo).",
+      "Si el panel no abre, anota el aviso: el servidor rechaza si alguien del grupo no está a pie en el campo."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "deporte-baloncesto",
+    "title": "Baloncesto en las canchas del mapa",
+    "kind": "legal",
+    "system": "Deportes",
+    "resources": [
+      "rp_basketball"
+    ],
+    "requisitos": [
+      "Estar dentro de una cancha (p. ej. Vespucci Beach; salen en el mapa con icono de baloncesto).",
+      "No hace falta balón: lo da el juego."
+    ],
+    "items": [],
+    "commands": [
+      "/cancha (administradores: menú o editor de pistas)",
+      "/nbdebug (diagnóstico en F8)"
+    ],
+    "pasos": [
+      "Entra en una cancha. Sale el TextUI «E · Jugar al baloncesto».",
+      "Pulsa E. Dentro del juego, el menú está en el radial (Ctrl → Baloncesto).",
+      "Elige «Práctica libre» para tener tu propio balón.",
+      "Tira: mantén clic izquierdo, apunta la marca al aro y suelta. Q pasa, E coge o roba, R regatea.",
+      "Con más gente, «Organizar partido» abre el lobby; «Partida de prueba» arranca un partido contigo solo."
+    ],
+    "esperado": "Aparece el balón en tus manos, el tiro sigue una trayectoria y el marcador cuenta las canastas.",
+    "siFalla": [
+      "Si no sale el TextUI, ponte bien dentro de la zona de la pista y a su altura.",
+      "Usa /nbdebug y anota lo que sale en F8 (balón, pista más cercana)."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "deporte-tenis",
+    "title": "Tenis en las pistas del mapa",
+    "kind": "legal",
+    "system": "Deportes",
+    "resources": [
+      "rp_tennis"
+    ],
+    "requisitos": [
+      "A pie dentro de una pista (32 pistas: Vespucci, Rockford Hills, Pacific Bluffs…).",
+      "No hace falta raqueta."
+    ],
+    "items": [],
+    "commands": [],
+    "pasos": [
+      "Entra en una pista. Sale el TextUI «E · Jugar al tenis».",
+      "Pulsa E (o radial Ctrl). Elige Rival (máquina u otro jugador), Nivel, Formato y Ritmo de la bola.",
+      "Saca: mantén clic izquierdo y suelta en la fuerza que quieras.",
+      "Muévete con WASD y apunta con el ratón. 1–5 o la rueda eligen el golpe; el golpe sale solo al llegar a la bola.",
+      "C cambia la cámara. Retroceso abandona el partido."
+    ],
+    "esperado": "El marcador sale arriba a la izquierda y cuenta puntos, juegos y sets. Los avisos dicen falta, ace, fuera o red.",
+    "siFalla": [
+      "Contra otro jugador, el rival debe abrir la pista desde la otra mitad.",
+      "Dentro de un vehículo no se ofrece."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "deporte-bolos",
+    "title": "Bolos en la bolera de Del Perro",
+    "kind": "legal",
+    "system": "Deportes",
+    "resources": [
+      "rp_bowling",
+      "rp_maps"
+    ],
+    "requisitos": [
+      "Dentro de la bolera de Del Perro, ante uno de los seis carriles.",
+      "No hace falta bola: la pone el juego."
+    ],
+    "items": [],
+    "commands": [],
+    "pasos": [
+      "Ponte en la zona de carrera de un carril. Sale «E · Jugar a los bolos».",
+      "Pulsa E (o radial Ctrl → Jugar a los bolos · Carril N).",
+      "Elige rivales de la máquina (0–3), su nivel y la partida (10 o 5 marcos). Empieza.",
+      "En tu turno: A/D mueven tu sitio, el ratón apunta, Q/E o la rueda dan efecto, W/S la fuerza.",
+      "Espacio tira, R repite el último tiro, Retroceso deja la partida."
+    ],
+    "esperado": "La cámara sigue la bola, caen los bolos y la hoja de la partida suma la puntuación.",
+    "siFalla": [
+      "Si no ves los bolos, sal y vuelve a entrar: el interior debe estar cargado.",
+      "Tienes 60 s para tirar; si no, cuenta como fallo."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "deporte-gimnasio",
+    "title": "Gimnasio y Muscle Beach",
+    "kind": "legal",
+    "system": "Deportes",
+    "resources": [
+      "rp_gym",
+      "rp_health"
+    ],
+    "requisitos": [
+      "Una máquina o colchoneta de gimnasio: gimnasios de Vinewood, Chumash, Grove Street, Sandy Shores o Muscle Beach.",
+      "Sin membresía ni objetos."
+    ],
+    "items": [],
+    "commands": [],
+    "pasos": [
+      "Ve a un gimnasio (icono de brazo en el mapa).",
+      "Apunta a una máquina y pulsa E: elige la rutina (press de banca, dominadas, correr, pedalear, saco, yoga…).",
+      "Sale una banda abajo con flechas. Pulsa la flecha del teclado correcta cuando llegue a su diana.",
+      "Cada acierto es una repetición. Tras cada serie hay un descanso.",
+      "Pulsa X para dejar de entrenar."
+    ],
+    "esperado": "El personaje hace el ejercicio sobre la máquina y suben fuerza, resistencia o pulmones (rp_health) según los aciertos.",
+    "siFalla": [
+      "Si sale «Ahora no puedes entrenar aquí», la máquina la usa otro o estás lejos (más de 3 m).",
+      "Quedarse quieto sin acertar flechas no entrena."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "personaje-creacion",
+    "title": "Creación de personaje",
+    "kind": "legal",
+    "system": "Personaje",
+    "resources": [
+      "rp_characters",
+      "rp_appearance",
+      "rp_identity",
+      "rp_backstory",
+      "rp_spawn"
+    ],
+    "requisitos": [
+      "Cuenta en whitelist con un hueco de personaje libre."
+    ],
+    "items": [],
+    "commands": [
+      "/personajes (vuelve al selector de personajes)"
+    ],
+    "pasos": [
+      "Entra al servidor o escribe /personajes. Se abre el selector.",
+      "Crea un personaje nuevo: nombre, apellido, fecha de nacimiento, nacionalidad.",
+      "Elige la vivienda inicial.",
+      "En el editor de apariencia elige cara, pelo, cuerpo y ropa inicial, y confirma.",
+      "Hazte el selfie del DNI con la cámara (puedes repetirlo antes de confirmar).",
+      "Rellena y firma la Historia del personaje. Sin firmarla no se entra; al cerrarla sin firmar vuelves al selector con el borrador guardado.",
+      "Apareces dentro de tu vivienda."
+    ],
+    "esperado": "El personaje entra con la ropa elegida y lleva un DNI con su foto en el inventario (el primero es gratis).",
+    "siFalla": [
+      "Si la foto falla, debe ofrecer «Continuar sin foto»; luego se hace en el ayuntamiento.",
+      "Anota en qué paso se queda y cualquier SCRIPT ERROR de F8."
+    ],
+    "sinVerificar": [
+      "Que el primer DNI se entregue en la creación y no solo en el ayuntamiento.",
+      "No existe comando de staff para abrir el creador de personaje a otro jugador."
+    ]
+  },
+  {
+    "id": "ropa-tiendas-barberia",
+    "title": "Tiendas de ropa y barberías",
+    "kind": "legal",
+    "system": "Personaje",
+    "resources": [
+      "rp_appearance",
+      "rp_inventory",
+      "rp_money"
+    ],
+    "requisitos": [
+      "Dinero para pagar la ropa.",
+      "Estar dentro de la tienda (Binco, Suburban, Ponsonbys, Discount Store) o de la barbería (Herr Kutz, Bob Mulét, O'Sheas…)."
+    ],
+    "items": [
+      {
+        "name": "money",
+        "label": "Dinero en efectivo",
+        "qty": 2000,
+        "why": "Para pagar las prendas (solo lo da un administrador)",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Entra en una tienda de ropa. Apunta al mostrador, una pared o la ropa: sale «E · <nombre de la tienda>».",
+      "Pulsa E. Se abre el probador. Prueba prendas.",
+      "Confirma la compra. Lo que cambiaste se cobra.",
+      "Abre el inventario (F2): las prendas compradas están en el inventario y puestas en el panel Ropa.",
+      "En el panel Ropa quítate una prenda y vuelve a ponértela.",
+      "Repite en una barbería para cambiar el pelo, la barba o el maquillaje."
+    ],
+    "esperado": "Las prendas compradas son objetos del inventario y se ponen y quitan desde el panel Ropa. Quitarse algo nunca se cobra.",
+    "siFalla": [
+      "Si el panel enseña prendas que no se pueden poner ni quitar, el catálogo de ropa puede estar vacío: avisa a un administrador (/catalogoropa estado).",
+      "Si no cabe en el inventario (ranuras o peso), no se cobra.",
+      "Las prendas VIP se ven pero no se compran sin Clothes VIP."
+    ],
+    "sinVerificar": [
+      "Si la barbería cobra igual que la tienda de ropa."
+    ]
+  },
+  {
+    "id": "tatuajes",
+    "title": "Estudio de tatuajes",
+    "kind": "legal",
+    "system": "Personaje",
+    "resources": [
+      "rp_tattosystem",
+      "rp_appearance"
+    ],
+    "requisitos": [
+      "Estar en un estudio de autoservicio: Vespucci, El Burro, Vinewood o Chumash.",
+      "Efectivo o saldo en el banco."
+    ],
+    "items": [
+      {
+        "name": "money",
+        "label": "Dinero en efectivo",
+        "qty": 2000,
+        "why": "Para pagar el ticket del tatuaje (solo lo da un administrador)",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/admintatto (staff: panel de administración de tatuajes; ACE rp.cap.tattoo.admin, de group.admin)"
+    ],
+    "pasos": [
+      "Ve a un estudio de tatuajes y pulsa E en el punto: «Elegir un tatuaje».",
+      "Elige la zona del cuerpo. La ropa de esa zona se quita mientras dura.",
+      "Elige un diseño. Prueba la opacidad (1–5 capas) y la henna (temporal, más cara).",
+      "Confirma: se abre un ticket. Págalo en efectivo o con tarjeta.",
+      "Prueba la retirada: en tus tatuajes, quita uno por etapas (cada etapa se paga y exige esperar 24 h)."
+    ],
+    "esperado": "El tatuaje se ve en tu personaje y otros jugadores lo ven. Al cerrar el estudio vuelve tu ropa.",
+    "siFalla": [
+      "Si no llega el dinero, el ticket queda sin pagar y no se pone nada.",
+      "El estudio de Sandy Shores (con tatuador) está desactivado hasta que administración le asigne negocio."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "apariencia-staff",
+    "title": "Ropa: herramientas de staff",
+    "kind": "legal",
+    "system": "Personaje",
+    "resources": [
+      "rp_appearance",
+      "adminsystem"
+    ],
+    "requisitos": [
+      "Colaborador o superior para /verequip, /vercosmetic y /takecosmetic (staff.wardrobe).",
+      "Administrador para /catalogoropa y /ropavip."
+    ],
+    "items": [],
+    "commands": [
+      "/verequip <objetivo> (ver lo que lleva puesto)",
+      "/vercosmetic <objetivo> (lo puesto, prendas del inventario y días de Clothes VIP)",
+      "/takecosmetic <objetivo> [prenda] [motivo] (retira una prenda puesta a custodia del staff)",
+      "/catalogoropa estado | recargar | capturar | aprobar <id> | descartar <id> (capacidad clothing.catalog)",
+      "/ropavip <id> <días> (Clothes VIP; 0 lo revoca; capacidad clothing.vip)"
+    ],
+    "pasos": [
+      "Usa /catalogoropa estado y comprueba que hay un catálogo activo y listo.",
+      "Pide a un tester que se ponga una prenda comprada.",
+      "Usa /verequip con su #hash o Nombre_Apellido y comprueba la lista.",
+      "Usa /takecosmetic sobre esa prenda: debe quitársela y quedar en custodia del staff.",
+      "Devuélvesela con /returnitem."
+    ],
+    "esperado": "El staff ve lo puesto sin tocarlo, y la prenda retirada desaparece del personaje y queda en custodia.",
+    "siFalla": [
+      "Si /catalogoropa estado dice «NO listo», la ropa por objetos está apagada: usa /catalogoropa recargar.",
+      "Un uniforme de servicio no se retira como ropa civil."
+    ],
+    "sinVerificar": [
+      "No hay comando de staff para abrir el creador de personaje o el editor de apariencia a otro jugador."
+    ]
+  },
+  {
+    "id": "documentos-dni-carne",
+    "title": "DNI y carné de conducir en el ayuntamiento",
+    "kind": "legal",
+    "system": "Documentos",
+    "resources": [
+      "jobsystem",
+      "rp_identity",
+      "rp_mdt"
+    ],
+    "requisitos": [
+      "Ir al Ayuntamiento (sale en el mapa) y hablar con el funcionario.",
+      "100 $ por documento (efectivo y, si falta, banco).",
+      "Para el carné, tener la licencia de conducir en el MDT (la concede la policía) y la foto del DNI hecha."
+    ],
+    "items": [
+      {
+        "name": "id_card",
+        "label": "DNI",
+        "qty": 1,
+        "why": "Se recibe en la ventanilla; se usa para verlo",
+        "verified": true
+      },
+      {
+        "name": "driver_license",
+        "label": "Carné de conducir",
+        "qty": 1,
+        "why": "Se recibe en la ventanilla si tienes la licencia en el MDT",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Ve al ayuntamiento y pulsa E sobre el funcionario. Elige «Documentos».",
+      "Pide el DNI. Si el personaje no tiene foto, se abre la cámara: hazte la foto y el primer DNI sale gratis.",
+      "Pide el carné de conducir (exige la licencia en el MDT).",
+      "Abre el inventario (F2) y usa el DNI: se abre tu tarjeta con foto y datos.",
+      "Apunta a otro jugador, pulsa E → «Mostrar documento» y elige cuál enseñar."
+    ],
+    "esperado": "La tarjeta muestra foto, nombre, número de ciudadano y fecha de nacimiento. El otro jugador la ve en su pantalla mientras tú la sostienes.",
+    "siFalla": [
+      "«Hazte antes la foto del DNI»: pide primero el DNI.",
+      "Si el carné se rechaza, falta la licencia en el MDT: pide a la policía que la conceda.",
+      "Para enseñarlo, los dos tenéis que estar en la misma instancia."
+    ],
+    "sinVerificar": [
+      "Un DNI dado con /daritem no lleva los datos ni la foto del titular: para probar la tarjeta, pídelo en el ayuntamiento."
+    ]
+  },
+  {
+    "id": "documentos-licencia-armas",
+    "title": "Licencia de armas (la entrega la policía)",
+    "kind": "legal",
+    "system": "Documentos",
+    "resources": [
+      "rp_identity",
+      "rp_mdt",
+      "policesystem"
+    ],
+    "requisitos": [
+      "Un policía de servicio con la capacidad mdt.licenses.manage.",
+      "El ciudadano a 3 m o menos, con la licencia «weapons» válida en el MDT."
+    ],
+    "items": [
+      {
+        "name": "weaponlicense",
+        "label": "Licencia de armas",
+        "qty": 1,
+        "why": "Se recibe del policía; se usa para verla o enseñarla",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "El policía concede la licencia en el MDT: Ciudadanos → Licencias.",
+      "El policía apunta al ciudadano y pulsa E → «Entregar licencia de armas».",
+      "El ciudadano abre el inventario (F2) y usa la licencia.",
+      "El ciudadano la enseña a otro jugador con E → «Mostrar documento»."
+    ],
+    "esperado": "El ciudadano recibe la tarjeta granate con el agente como emisor y el sello de validez del MDT.",
+    "siFalla": [
+      "Si la opción no sale, el policía no está de servicio o no tiene el permiso.",
+      "Si el servidor rechaza, la licencia no está válida en el MDT."
+    ],
+    "sinVerificar": [
+      "El texto exacto de las opciones «Entregar licencia de armas» y «Mostrar documento» (sale de los textos del recurso)."
+    ]
+  },
+  {
+    "id": "documentos-legales",
+    "title": "Documentos legales (fiscalía y juzgado)",
+    "kind": "legal",
+    "system": "Documentos",
+    "resources": [
+      "rp_documents",
+      "rp_jobs"
+    ],
+    "requisitos": [
+      "De servicio en Justicia: rango 2 (fiscal) para emitir y rango 6 (juez) para firmar."
+    ],
+    "items": [
+      {
+        "name": "legal_form",
+        "label": "Formulario en blanco",
+        "qty": 1,
+        "why": "Se rellena y se convierte en documento",
+        "verified": true
+      },
+      {
+        "name": "legal_document",
+        "label": "Documento legal",
+        "qty": 1,
+        "why": "Se entrega al juez para que lo firme",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "El fiscal abre el radial (Ctrl) → Documentos → Pedir formulario y elige plantilla (orden de arresto, allanamiento o solicitud general).",
+      "Usa el formulario desde el inventario, rellénalo y emítelo: pasa a ser un documento pendiente de firma.",
+      "Da el documento al juez.",
+      "El juez lo usa desde el inventario y lo firma (Concedido o Denegado).",
+      "Desde el radial → Archivo, pide una copia."
+    ],
+    "esperado": "El documento queda sellado y archivado con número del tipo SIGLAS-AÑO-000000.",
+    "siFalla": [
+      "Sin servicio o sin rango el radial no aparece y el servidor rechaza.",
+      "Anota el código de error que salga (p. ej. required:campo)."
+    ],
+    "sinVerificar": [
+      "Solo hay 3 plantillas portadas; el resto del flujo no se ha probado en el juego."
+    ]
+  },
+  {
+    "id": "trabajo-taxi",
+    "title": "Taxista: alquiler, tablón y taxímetro",
+    "kind": "legal",
+    "system": "Trabajos civiles",
+    "resources": [
+      "jobsystem",
+      "rp_jobs",
+      "vehiclesystem"
+    ],
+    "requisitos": [
+      "Trabajo de taxi: en el ayuntamiento, funcionario → «Buscar trabajo» → Taxista (o un administrador con /setjob).",
+      "Fichar de servicio en el depósito de Downtown Cab Co. (Downtown Vinewood)."
+    ],
+    "items": [],
+    "commands": [
+      "/setjob <objetivo> taxi <0-9> (administrador)"
+    ],
+    "pasos": [
+      "Hazte taxista en el ayuntamiento.",
+      "Ve al depósito de Downtown Cab Co. y ficha de servicio junto al empleado.",
+      "Pulsa E sobre el empleado → «Alquilar un taxi» y elige un modelo de tu nivel. Recoge las llaves en el mostrador.",
+      "Al volante, abre el radial (Ctrl) → Taxi → «Tablón de carreras» y toma una carrera.",
+      "Ve a la recogida y para cerca: el pasajero sube solo y se enciende el taxímetro.",
+      "Para a 10 m o menos del destino: el pasajero baja y cobras.",
+      "Devuelve el taxi con E → «Devolver el taxi» en el aparcamiento del depósito."
+    ],
+    "esperado": "El taxímetro (arriba a la derecha) marca OCUPADO y el importe. Al terminar cobras la comisión en el banco, quizá una propina en efectivo, y sumas experiencia.",
+    "siFalla": [
+      "«Tienes que ir en tu taxi»: usa el taxi alquilado.",
+      "Si el taxi desaparece, vuelve al depósito tras 10 min sin carreras o 5 min sin conductor.",
+      "Viajes demasiado rápidos (más de 144 km/h de media) se anulan."
+    ],
+    "sinVerificar": [
+      "Si alquilar exige carné de conducir."
+    ]
+  },
+  {
+    "id": "trabajo-taxi-pasajero",
+    "title": "Pedir un taxi desde el móvil",
+    "kind": "legal",
+    "system": "Trabajos civiles",
+    "resources": [
+      "jobsystem",
+      "sgphone"
+    ],
+    "requisitos": [
+      "Dinero en el banco (el precio se cobra al pedir y se devuelve si se cancela).",
+      "Un taxista de servicio para probar la carrera entre jugadores."
+    ],
+    "items": [],
+    "commands": [],
+    "pasos": [
+      "Abre el móvil (F5) y la app «Taxi». Elige destino (entre 50 m y 6 km).",
+      "El taxista lo ve en su tablón y lo toma.",
+      "Cuando el taxi esté a 30 m, apúntalo y pulsa E → «Subir al taxi».",
+      "Al llegar, el taxista cierra la carrera."
+    ],
+    "esperado": "Se cobra al pedir y se reparte al cerrar. Si cancelas antes de subir o nadie lo toma en 120 s, se devuelve el dinero.",
+    "siFalla": [
+      "«Espera un momento antes de pedir otro taxi»: hay 30 s entre avisos.",
+      "Anota si el dinero no vuelve tras cancelar."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "trabajos-oficina-empleo",
+    "title": "Oficina de empleo: trenes, apicultura y lechería",
+    "kind": "legal",
+    "system": "Trabajos civiles",
+    "resources": [
+      "playerjob",
+      "risk-dairy",
+      "rp_inventory",
+      "rp_money"
+    ],
+    "requisitos": [
+      "Ir a la Oficina de empleo (ayuntamiento de Del Perro; sale en el mapa).",
+      "Vivo, sin esposas y fuera de servicio de otra organización."
+    ],
+    "items": [],
+    "commands": [],
+    "pasos": [
+      "En la oficina, pulsa E sobre el encargado → «Elegir empleo» y elige uno. Basurero, Camionero y Minero salen como «Próximamente».",
+      "Maquinista de trenes: ve a «Inicio de turno · Metro» o «· Mercancías», E → «Empezar turno». W acelera, S frena; para en cada parada y atiéndela desde el radial.",
+      "Apicultor: compra en la tienda apícola (colmena, abejas, cuadros, ahumador, traje…), coloca la colmena en una zona del mapa del colmenar, cosecha y procesa en la sala de extracción. Vende la miel al comprador.",
+      "Granjero lechero: en la lechería de Grapeseed compra cubo, sal y cuajo al tendero, ordeña las vacas y pasa por separadora, mantequera y prensa. Vende en la máquina de leche.",
+      "Repartidor de combustible: se elige en el ayuntamiento («Buscar trabajo») y se ficha como cualquier trabajo."
+    ],
+    "esperado": "El selector muestra «Tu empleo actual». Cada trabajo paga en efectivo al completar paradas o al vender.",
+    "siFalla": [
+      "Sin el empleo elegido no salen los puntos de trabajo y el servidor rechaza (not_employed).",
+      "Para cambiar de empleo cierra antes el turno activo."
+    ],
+    "sinVerificar": [
+      "Los objetos de apicultura y lechería se compran en sus tiendas; sus nombres internos no se han revisado para esta ficha.",
+      "La caza (rp_hunting) está desactivada en la configuración y no está en el perfil de pruebas."
+    ]
+  },
+  {
+    "id": "mascotas",
+    "title": "Mascotas: comprar, cuidar y dar órdenes",
+    "kind": "legal",
+    "system": "Mascotas",
+    "resources": [
+      "rp_pets",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Ir a la Tienda de mascotas de Legion Square.",
+      "Dinero para la mascota (1.200–3.000 $). Máximo 3 por personaje; solo una fuera a la vez."
+    ],
+    "items": [
+      {
+        "name": "pet_food",
+        "label": "Pienso para mascotas",
+        "qty": 3,
+        "why": "Darle de comer",
+        "verified": true
+      },
+      {
+        "name": "pet_treat",
+        "label": "Premio para mascotas",
+        "qty": 3,
+        "why": "Subir lealtad y felicidad",
+        "verified": true
+      },
+      {
+        "name": "pet_leash",
+        "label": "Correa",
+        "qty": 1,
+        "why": "Pasear con correa (no se gasta)",
+        "verified": true
+      },
+      {
+        "name": "water",
+        "label": "Agua",
+        "qty": 2,
+        "why": "Darle de beber",
+        "verified": true
+      },
+      {
+        "name": "pet_acc_cap",
+        "label": "Gorra blanca para perro",
+        "qty": 1,
+        "why": "Probar la ropa (solo perros)",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Pulsa E sobre la dependienta, Noelia Barrantes. «Ver mascotas» para comprar una; «Comida y accesorios» para pienso, premios, correa y agua.",
+      "Saca la mascota: radial (Ctrl) → Mascota → Sacar.",
+      "Apunta a la mascota y pulsa E: Ficha, Acariciar, Dar pienso, Dar agua, Dar un premio, Jugar a la pelota, Poner la correa.",
+      "Radial → Mascota → Órdenes: Sentarse, Descansar, Ladrar, Ve allí, Necesidades. También Seguir/Esperar, En casa y Guardar.",
+      "Súbela a un coche: desde fuera, E sobre el vehículo → «Subir la mascota».",
+      "Ponle ropa: radial → Mascota → Ropa."
+    ],
+    "esperado": "La mascota te sigue, la ficha y el indicador muestran sus necesidades y obedece si tiene lealtad.",
+    "siFalla": [
+      "No obedece con lealtad menor de 10, estrés mayor de 90 o vida menor de 15: dale premios.",
+      "Si murió, sale «Recuperándose» y no se puede sacar durante 15 min.",
+      "Sin correa en el inventario no se le puede poner."
+    ],
+    "sinVerificar": []
+  },
+  {
+    "id": "staff-hora-clima",
+    "title": "Hora y clima del mundo (staff)",
+    "kind": "legal",
+    "system": "Staff",
+    "resources": [
+      "rp_world"
+    ],
+    "requisitos": [
+      "Administrador (ACE command.hora y command.clima, de group.admin)."
+    ],
+    "items": [],
+    "commands": [
+      "/hora (sin parámetros: muestra hora y clima)",
+      "/hora <HH o HH:MM> [fija] (p. ej. /hora 21:30, /hora 12 fija)",
+      "/hora libre",
+      "/clima <tipo> (soleado, despejado, nublado, cubierto, niebla, lluvia, tormenta, nieve, ventisca, navidad, halloween…)",
+      "/clima libre"
+    ],
+    "pasos": [
+      "Escribe /hora 22:00 fija: se hace de noche para todos y el reloj se para.",
+      "Escribe /clima lluvia: llueve para todos (cambia en unos segundos).",
+      "Pide a un tester que entre y salga de una casa: deben volver la hora y el clima fijados.",
+      "Pide a alguien que se conecte después: debe ver lo mismo.",
+      "Suelta los dos con /hora libre y /clima libre."
+    ],
+    "esperado": "Todos los jugadores ven la misma hora y clima. Con «libre» cada uno vuelve a su reloj y su clima.",
+    "siFalla": [
+      "«Hora no válida»: usa HH o HH:MM.",
+      "Si alguien pierde la hora o el clima tras el selector, la creación de personaje o una casa, anota la escena: el servidor debe volver a aplicarlos."
+    ],
+    "sinVerificar": [
+      "Al salir de una casa, housingsystem puede borrar la hora y el clima fijados; el arreglo está pendiente."
+    ]
+  }
+]

@@ -14,6 +14,10 @@ El inventario público del 3 de diciembre de 2026 contiene 97 recursos del perfi
 
 Al actualizar la guía, compara el perfil activo y los manifiestos con las configuraciones y las acciones que se cargan en el cliente. Comprueba los controles reemplazados por el radial y los valores que sobreescribe el perfil. Una observación en FiveM documenta el paso concreto, la fecha o la revisión y las limitaciones de esa prueba. Para una prueba pendiente, deja sin rellenar el campo opcional `evidence`.
 
+## Pruebas e ítems
+
+`data/pruebas.json` alimenta las páginas «Cómo probar cada sistema» (`#/pruebas`) y «Ítems de prueba» (`#/objetos`). Cada prueba lleva requisitos, ítems con su nombre interno, pasos, resultado esperado, qué revisar si falla y los puntos sin verificar. Los nombres de ítems y comandos salen del código del servidor del 5 de diciembre de 2026; un ítem con `verified: false` no se ha confirmado. La tabla de ítems y los comandos `/daritem` se generan a partir de esas pruebas. `npm run check` valida el formato, los recursos y que no haya datos privados.
+
 ## Discord
 
 Cada plantilla conserva el Markdown al copiarse. El reporte de fallo pide vídeo accesible, minuto y segundo, contexto, frecuencia e impacto. El vídeo de la ventanilla es una simulación didáctica con el incidente en 00:08. Un reporte real requiere la grabación del fallo que comunica el jugador.
