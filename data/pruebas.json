@@ -408,7 +408,8 @@
       "Fuera de servicio de cualquier organismo del gobierno (policía, EMS, justicia).",
       "Un Trap Phone en el inventario (cualquiera de los cuatro).",
       "Droga envasada (cortada); con producto sin cortar no deja vender.",
-      "A pie y lejos de comisarías y hospitales. No hace falta banda."
+      "A pie y lejos de comisarías y hospitales. No hace falta banda.",
+      "Para ver el delito: otro peatón a la vista o una cámara, y un policía de servicio cerca con «Reconocer»."
     ],
     "items": [
       {
@@ -455,29 +456,34 @@
       }
     ],
     "commands": [
-      "/bandas (ficha del vendedor: subir reputación y ventas para probar tiers; requiere group.admin)"
+      "/bandas (ficha del vendedor: subir reputación y ventas para probar tiers; requiere group.admin)",
+      "/quitarbusqueda [id] (group.admin): limpiar las estrellas entre pruebas"
     ],
     "pasos": [
       "Sin Trap Phone, comprueba que el radial (Ctrl) no tiene «Venta de droga».",
       "Con el teléfono: radial → «Venta de droga» → «A pie» (o usa un paquete desde el inventario). Empiezan 15 minutos de búsqueda.",
       "Acércate a un peatón y pulsa E «Hablar»: se abre la conversación de venta; elige producto y cantidad y pulsa «Vender» (o «Regatear» / «Cancelar»).",
-      "Intenta venderle otra vez al mismo peatón.",
-      "Sube a un vehículo o usa «Dejar de vender» en el radial para cortar la búsqueda.",
+      "Hazlo con otro peatón o una cámara a la vista (novedad 06/12): el comprador, un transeúnte o la cámara cuentan como testigo y ganas una estrella.",
+      "El policía de servicio mira en «Reconocer» o en «Cámara y testigos»: la incidencia lleva SAHS 11352. El aviso ciudadano de siempre sigue, y la centralita junta los dos en uno.",
+      "Intenta venderle otra vez al mismo peatón. Sube a un vehículo o usa «Dejar de vender» en el radial para cortar la búsqueda.",
       "Si el comprador huye sin pagar, derríbalo a golpes antes de 120 s y pulsa E «Recuperar lo tuyo».",
-      "Con banda: radial de banda «Montar una esquina» (compradores de uno en uno) y «Vender desde el coche» (al volante, parado, copiloto libre).",
-      "Con `trap_phone_t3`, nivel 3 y 75 ventas: Trap Phone → Vender → «Venta al por mayor» en un coche parado."
+      "Con banda: «Montar una esquina», «Vender desde el coche» (al volante, parado) y, con `trap_phone_t3`, nivel 3 y 75 ventas, «Venta al por mayor»: todas dan el mismo delito."
     ],
-    "esperado": "La venta cobra en efectivo solo las unidades elegidas. Ese peatón: «Ya has tratado con esta persona.». Al subir a un coche: «Te has subido a un vehículo: dejas de vender.». La policía de servicio puede recibir «Posible venta de drogas»; si un peatón rechaza y denuncia, «Denuncia: venta de drogas» y sube el Heat; si era un agente de paisano, «¡Era un policía de paisano!…». En Trap Phone → Perfil ves reputación, Heat y ventas.",
+    "esperado": "La venta cobra en efectivo solo las unidades elegidas. Con testigo o cámara, el vendedor gana una estrella y la incidencia lleva SAHS 11352 (venta a pie, esquina, coche, teléfono y esquinas de los encargos). Ese peatón: «Ya has tratado con esta persona.». Al subir a un coche: «Te has subido a un vehículo: dejas de vender.». La policía de servicio puede recibir «Posible venta de drogas»; si un peatón rechaza y denuncia, «Denuncia: venta de drogas» y sube el Heat; si era un agente de paisano, «¡Era un policía de paisano!…». En Trap Phone → Perfil ves reputación, Heat y ventas.",
     "siFalla": [
       "«Para vender en la calle necesitas un Trap Phone.»: falta el teléfono en el inventario.",
       "«No llevas mercancía para vender.»: solo llevas producto sin cortar o nada.",
       "«Esa persona no compra.»: prueba con otro peatón.",
+      "Sin estrella ni artículo: nadie lo ha visto; repite con otro peatón a la vista o delante de una cámara.",
       "Si no puedes vender estando de servicio en policía o EMS, es lo esperado: ficha fuera."
     ],
     "sinVerificar": [
       "Texto exacto del aviso al policía de paisano (cambió con la conversación de venta 0.11.0).",
-      "La conversación de venta «E · Hablar» es nueva (drugsystem 0.11.0) y no consta probada en el juego."
-    ]
+      "La conversación de venta «E · Hablar» es nueva (drugsystem 0.11.0) y no consta probada en el juego.",
+      "Con cuántos peatones o a qué distancia cuenta el transeúnte como testigo: no lo he medido."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "06/12/2026"
   },
   {
     "id": "bandas-crear",
@@ -2660,11 +2666,12 @@
       "Pulsa F6 dentro del coche patrulla, o a pie con la tablet encima.",
       "Abre Ciudadanos y busca a una persona por su nombre: mira su ficha.",
       "Abre Vehículos y busca una matrícula.",
-      "Abre el programa de multas, elige artículos del código penal y aplica la multa a la persona.",
+      "Abre el programa de multas, elige artículos del código penal y aplica la multa a la persona. Comprueba que existe SAPC 466 (posesión de herramientas de robo, 2 meses y 1.000 $).",
+      "Con alguien esposado, abre su ficha de arresto: es la misma que abrió esposar. Con una pendiente de ingreso, la MDT no deja hacer otra; sin cambios en 24 h caduca.",
       "Abre el programa de órdenes y pide una orden de busca. Queda pendiente hasta que la apruebe la justicia (DOJ).",
       "Bájate del coche con el portátil abierto: la sesión se corta."
     ],
-    "esperado": "Se abre el MDT en la pantalla del portátil o de la tablet. La multa queda en la ficha y la orden sale como pendiente.",
+    "esperado": "Se abre el MDT en la pantalla del portátil o de la tablet. La multa queda en la ficha y la orden sale como pendiente. La ficha de arresto de esposar es única por detenido.",
     "siFalla": [
       "No abre: comprueba que estás fichado y en un asiento delantero de un vehículo de emergencias, o que llevas la tablet.",
       "Muerto o caído no se abre.",
@@ -2674,7 +2681,9 @@
       "Nombres exactos en pantalla de los programas de multas y órdenes.",
       "Cómo se cobra la multa al ciudadano (banco o deuda).",
       "Cómo consigue el staff un coche patrulla: salen de la flota de la organización en rp_garage; no hay comando de staff verificado para sacarlo."
-    ]
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "06/12/2026"
   },
   {
     "id": "policia-detencion",
@@ -2684,19 +2693,21 @@
     "resources": [
       "policesystem",
       "rp_inventory",
-      "adminsystem"
+      "adminsystem",
+      "rp_mdt"
     ],
     "requisitos": [
       "Dos jugadores: un policía fichado y un detenido.",
       "Grilletes o bridas encima.",
-      "Un vehículo cerca para meterlo."
+      "Un vehículo cerca para meterlo.",
+      "Para ver la ficha de arresto: el policía de servicio de una agencia de policía (lspd, lssd, sahp)."
     ],
     "items": [
       {
         "name": "handcuffs",
         "label": "Grilletes",
         "qty": 1,
-        "why": "Esposar",
+        "why": "Esposar al detenido",
         "verified": true
       },
       {
@@ -2704,6 +2715,13 @@
         "label": "Bridas",
         "qty": 2,
         "why": "Esposar con brida",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_PISTOL",
+        "label": "Pistola",
+        "qty": 1,
+        "why": "Arma corta sin licencia (SAPC 25400 al incautarla). Solo lo da un administrador con /daritem.",
         "verified": true
       }
     ],
@@ -2713,22 +2731,25 @@
       "/unarrest <objetivo> (staff Moderador: quita esposas y escolta)"
     ],
     "pasos": [
-      "Pulsa E sobre el otro jugador y elige «Esposar».",
-      "Con él esposado, elige «Cachear»: se abre su inventario.",
-      "Elige «Identificar»: sale su nombre y su identificador.",
+      "Pulsa E sobre el otro jugador y elige «Esposar». Se abre su ficha de arresto en la agencia (o se reutiliza la abierta) y sale «Encarcelar · expediente #N»; si entran cargos, llega el aviso con el número.",
+      "Con él esposado, elige «Cachear»: se abre su inventario. Lo que te lleves a tu inventario se anota en su ficha con su artículo sugerido (ficha «Lo que quitas al cachear va a la ficha»).",
+      "Elige «Identificar»: sale su nombre y su identificador. «Reconocer» (3 m) lista sus antecedentes de 48 h sin detenerlo.",
       "Elige «Escoltar» y camina: te sigue.",
-      "Escoltándolo, pulsa E sobre un vehículo y elige «Meter en el vehículo».",
+      "Escoltándolo, pulsa E sobre un vehículo: sale una opción por plaza libre («Meter delante», «Meter detrás a la izquierda», «Meter detrás a la derecha» y, en los grandes, «Meter en la plaza N»). Elige una; si ya no está libre al llegar, entra en la primera libre.",
       "Pulsa E sobre el vehículo y elige «Sacar del vehículo». Después «Soltar» y «Quitar las esposas»."
     ],
-    "esperado": "Cada acción sale solo cuando toca (esposado, escoltado, sentado). El cacheo abre su inventario y puedes coger objetos.",
+    "esperado": "Cada acción sale solo cuando toca (esposado, escoltado, sentado). Esposar abre su ficha de arresto única; el cacheo abre su inventario y lo que te llevas se anota en ella.",
     "siFalla": [
       "«No llevas grilletes ni bridas.»: sácalos de la armería.",
       "No sale la opción: no estás fichado o el detenido no está en el estado que pide.",
       "Se queda bloqueado esposado: el staff usa /unarrest."
     ],
     "sinVerificar": [
-      "Rango mínimo exacto de cada acción (con rango 10 están todas)."
-    ]
+      "Rango mínimo exacto de cada acción (con rango 10 están todas).",
+      "«Quitar la máscara» tiene su propia ficha, aún «en pruebas»."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "06/12/2026"
   },
   {
     "id": "policia-alcoholimetro-drugwipe",
@@ -3011,21 +3032,26 @@
       "Hazte daño: salta desde un tejado (fractura) o choca con un coche a velocidad.",
       "Abre el inventario y mira las heridas, con su parte del cuerpo.",
       "Usa una venda y un botiquín.",
-      "Deja que la vida llegue a 0: primero «HERIDO» (puedes arrastrarte con W y S), luego «ESTÁS CAÍDO».",
-      "Caído, mantén G: llama a EMS. Sin sanitarios de servicio llega una ambulancia PNJ.",
-      "Otra vez caído, mantén E: reapareces en una cama del hospital.",
-      "Herido sin caer, pulsa E en «Mostrador» → «Registrarse: tratar heridas».",
-      "Para seguir probando, usa /curar o /revivir."
+      "Deja que la vida llegue a 0: primero «HERIDO» (puedes arrastrarte con W, S, A y D), luego «ESTÁS CAÍDO». Mira el panel negro del lateral derecho: franja naranja si estás herido, salmón si estás muerto y gris si estás noqueado.",
+      "Caído, responde las preguntas de respiración y pulso con 1 o 2 (la respuesta elegida queda en amarillo). Mantén G: la tecla se llena de amarillo y llama a EMS (si ya estás estabilizado lo dice en amarillo). Sin sanitarios de servicio llega una ambulancia PNJ.",
+      "Otra vez caído, mantén E: la tecla se llena de blanco y reapareces en una cama del hospital al acabar el tiempo.",
+      "Noqueado (un puñetazo, 20–25 s): comprueba que la pantalla se oscurece sin rojo y que sale la franja gris.",
+      "Herido sin caer, pulsa E en «Mostrador» → «Registrarse: tratar heridas». Para seguir probando, usa /curar o /revivir."
     ],
-    "esperado": "Las heridas salen en español. La ambulancia PNJ te lleva al hospital y cobra 800. Reaparecer vacía el inventario (salvo llaves) y cobra 500. El mostrador cobra 350.",
+    "esperado": "Las heridas salen en español. La pantalla de caído es un panel negro en el lateral derecho (Manrope, contador en monoespaciada), sin resplandores ni viñeta roja: la viñeta es negra. La ambulancia PNJ te lleva al hospital y cobra 800. Reaparecer vacía el inventario (salvo llaves) y cobra 500. El mostrador cobra 350.",
     "siFalla": [
       "No sale la pantalla de caído: estás en una zona PvP.",
-      "Los puñetazos solo noquean 20-25 s: usa una caída.",
-      "/revivir falla: necesitas Moderador y estar de servicio de staff."
+      "Los puñetazos solo noquean 20–25 s: usa una caída.",
+      "/revivir falla: necesitas Moderador y estar de servicio de staff.",
+      "Si el panel sale abajo en el centro o con resplandor rojo, anota la resolución de pantalla."
     ],
     "sinVerificar": [
-      "Importes de la ambulancia PNJ y del mostrador (de la guía de LSFD del 01/11, no releídos en el código)."
-    ]
+      "Importes de la ambulancia PNJ y del mostrador (de la guía de LSFD del 01/11, no releídos en el código).",
+      "El nuevo aspecto de la pantalla solo se ha comprobado en una maqueta del navegador a 1600×900, 2560×1080 y 800×600; falta verlo en el juego (caer herido, morir y quedar noqueado).",
+      "Las teclas 1 y 2 para las preguntas salen del registro de cambios, no de una lectura del código de la pantalla."
+    ],
+    "estado": "en pruebas",
+    "novedad": "05/12/2026"
   },
   {
     "id": "ems-atender-paciente",
@@ -3229,7 +3255,14 @@
         "name": "police_tablet",
         "label": "Tablet policial",
         "qty": 1,
-        "why": "Hacer la ficha a pie",
+        "why": "Abrir el MDT a pie",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_PISTOL",
+        "label": "Pistola",
+        "qty": 1,
+        "why": "Arma corta sin licencia (SAPC 25400 al incautarla). Solo lo da un administrador con /daritem.",
         "verified": true
       }
     ],
@@ -3238,20 +3271,26 @@
       "/releasefromjail <objetivo> [motivo] (staff Moderador; vale desconectado)"
     ],
     "pasos": [
-      "Esposa al detenido.",
-      "Abre el MDT → Ciudadanos → su ficha → «Nueva ficha de arresto». Pon cargos con meses de prisión y fírmala.",
-      "Pulsa E sobre el detenido y elige «Encarcelar · expediente #N».",
-      "Revisa el resumen (meses, tiempo real y centro) y confirma.",
+      "Esposa al detenido: ya se abre su ficha de arresto (borrador) con los delitos atribuibles.",
+      "Si hace falta, abre el MDT → Ciudadanos → su ficha → «Nueva ficha de arresto» y pon cargos con meses de prisión. Con una pendiente de ingreso no deja hacer otra.",
+      "Pulsa E sobre el detenido y elige «Encarcelar · expediente #N». Sale ya desde el borrador y al encarcelar se firma con su número.",
+      "El diálogo enseña los cargos sugeridos por lo incautado que aún no están, cada uno con «Añadir el cargo» marcado; los marcados se suman con sus meses y su multa.",
+      "Revisa el resumen (meses, tiempo real y centro) y confirma. Sin ningún cargo no deja encarcelar.",
       "Vía staff: escribe /jail <#hash> 1 prueba."
     ],
-    "esperado": "Se cobra la multa de la ficha y el detenido entra en County Jail o en Bolingbroke: delitos violentos o condenas de 36 meses o más van a Bolingbroke. Sus pertenencias quedan guardadas.",
+    "esperado": "Se cobra la multa de la ficha y el detenido entra en County Jail o en Bolingbroke: delitos violentos o condenas de 36 meses o más van a Bolingbroke. Lo ilegal que aún lleve se incauta y queda en la ficha; el resto de sus pertenencias queda guardado.",
     "siFalla": [
-      "«No tiene ficha de arresto pendiente.»: crea y firma la ficha en el MDT.",
+      "«No tiene ficha de arresto pendiente.»: esposa al detenido o crea la ficha en el MDT.",
+      "«La ficha no tiene cargos: añádelos en la MDT.»: añade un cargo con meses.",
       "«La ficha de arresto solo lleva multas»: añade un cargo con meses.",
       "«Acércate al detenido.»: ponte a su lado.",
       "«Solo la policía encarcela.»: LSFD y DOJ no pueden."
     ],
-    "sinVerificar": []
+    "sinVerificar": [
+      "Los textos de dos errores («solo lleva multas», «Solo la policía encarcela») vienen de la ficha anterior; no los he vuelto a comprobar."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "06/12/2026"
   },
   {
     "id": "prision-vida-trabajos",
@@ -3313,30 +3352,45 @@
     "system": "Prisión",
     "resources": [
       "rp_prision",
-      "adminsystem"
+      "adminsystem",
+      "policesystem"
     ],
     "requisitos": [
       "Haber cumplido la condena, o un staff que excarcele.",
-      "Para la condicional: condena de 4 meses o más y buena conducta."
+      "Para la condicional: condena de 4 meses o más y buena conducta.",
+      "Para comprobar la incautación: haber ingresado con ficha llevando algo ilegal."
     ],
-    "items": [],
+    "items": [
+      {
+        "name": "WEAPON_PISTOL",
+        "label": "Pistola",
+        "qty": 1,
+        "why": "Arma corta sin licencia (SAPC 25400 al incautarla). Solo lo da un administrador con /daritem.",
+        "verified": true
+      }
+    ],
     "commands": [
       "/releasefromjail <objetivo> [motivo] (staff Moderador)"
     ],
     "pasos": [
-      "Entra con /jail <#hash> 1 y quédate conectado dentro del recinto 30 minutos, o pide /releasefromjail.",
-      "Al salir, comprueba que lo de dentro se queda dentro y te devuelven tus pertenencias.",
-      "Si falta algo, pulsa E en la ventanilla y elige «Recoger pertenencias».",
+      "Entra con una ficha de arresto llevando una pistola y quédate conectado dentro del recinto, o pide /releasefromjail.",
+      "Al salir, comprueba que lo de dentro se queda dentro y te devuelven tus pertenencias normales.",
+      "Lo ilegal que llevabas al ingresar (la pistola, la droga) no te vuelve: se incautó y quedó en la ficha. Antes volvía al salir.",
+      "Si falta algo normal, pulsa E en la ventanilla y elige «Recoger pertenencias».",
       "Con una condena larga, prueba «Pedir la condicional» en el quiosco."
     ],
-    "esperado": "Apareces en la puerta del centro con tus objetos de antes del ingreso. Lo que conseguiste dentro desaparece.",
+    "esperado": "Apareces en la puerta del centro con tus objetos de antes del ingreso, salvo lo ilegal que se incautó. Lo que conseguiste dentro desaparece.",
     "siFalla": [
       "El tiempo no avanza: solo cuenta conectado y dentro del recinto.",
-      "No te devuelven nada: usa «Recoger pertenencias» en la ventanilla de la comisaría o del centro."
+      "No te devuelven nada: usa «Recoger pertenencias» en la ventanilla de la comisaría o del centro.",
+      "Te vuelve el arma: el ingreso fue por /jail de staff sin ficha de arresto; la incautación solo funciona con ficha."
     ],
     "sinVerificar": [
-      "Flujo de la condicional con un juez del DOJ: no probado."
-    ]
+      "Flujo de la condicional con un juez del DOJ: no probado.",
+      "No he comprobado si /jail de staff sin ficha incauta algo: en código solo lo hace el ingreso con ficha."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "06/12/2026"
   },
   {
     "id": "mecanico-servicio",
@@ -3388,9 +3442,10 @@
       "ox_target"
     ],
     "requisitos": [
-      "De servicio en un taller (ver «Fichar en el taller»).",
+      "De servicio en un taller (ver «Fichar en el taller y recibir la dotación»).",
       "Un coche dañado: motor apagado, abierto y tú a pie.",
-      "Motor crítico y chapa estructural solo se reparan dentro de un taller."
+      "Motor crítico y chapa estructural solo se reparan dentro de un taller.",
+      "Para probar los daños por maltrato, un coche que haya saltado o golpeado una rueda (ver «Conducción realista: saltos, bordillos, campo y golpes»)."
     ],
     "items": [
       {
@@ -3418,7 +3473,14 @@
         "name": "sparetire",
         "label": "Rueda de repuesto",
         "qty": 1,
-        "why": "Cambiar una rueda pinchada",
+        "why": "Cambiar una rueda pinchada o que pierde aire",
+        "verified": true
+      },
+      {
+        "name": "air_compressor",
+        "label": "Compresor de aire",
+        "qty": 1,
+        "why": "Infla la rueda, pero no quita la fuga",
         "verified": true
       },
       {
@@ -3445,15 +3507,22 @@
       "Apaga el motor, bájate y pulsa E sobre el coche → «Inspeccionar daños» (o usa las herramientas desde el inventario).",
       "Apunta a una pieza rota y elige «Reparar <pieza>». El personaje va andando hasta ella.",
       "Completa el minijuego sobre la pieza (tuercas en estrella, soldadura, sellado o conexiones del motor).",
+      "Con una rueda que pierde aire por un bordillo: infla con el compresor (vuelve a bajar) y luego cámbiala con la rueda de repuesto: la fuga desaparece.",
+      "Con un cárter tocado («Revisar mantenimiento» → «Maltrato»): repara el motor. El cárter vuelve a 0.",
       "Repite con otra pieza y revisa que las demás averías siguen hasta que las reparas."
     ],
-    "esperado": "Cada pieza queda arreglada y gasta su recambio una sola vez. El panel de daños se actualiza; cancelar o fallar no gasta nada.",
+    "esperado": "Cada pieza queda arreglada y gasta su recambio una sola vez. El panel de daños se actualiza; cancelar o fallar no gasta nada. La rueda cambiada deja de perder aire y reparar el motor quita el cárter tocado.",
     "siFalla": [
       "«Las reparaciones críticas o estructurales se hacen dentro de un taller»: llévalo al taller.",
       "«El vehículo está cerrado»: ábrelo antes.",
-      "Si el minijuego no responde, anota la pieza y el modelo del coche."
+      "Si el minijuego no responde, anota la pieza y el modelo del coche.",
+      "Si la rueda sigue perdiendo aire tras cambiarla, anota la matrícula."
     ],
-    "sinVerificar": []
+    "sinVerificar": [
+      "Nada de la fuga de rueda ni del cárter se ha probado en el juego: solo pasó pruebas automáticas."
+    ],
+    "estado": "en pruebas",
+    "novedad": "06/12/2026"
   },
   {
     "id": "kit-reparacion-civil",
@@ -3579,7 +3648,7 @@
   },
   {
     "id": "restaurante-cocina",
-    "title": "Fichar y cocinar en un restaurante",
+    "title": "Fichar, cocinar y comer en un restaurante",
     "kind": "legal",
     "system": "Restaurantes",
     "resources": [
@@ -3590,7 +3659,8 @@
     "requisitos": [
       "Empleado de un restaurante creado con /restaurantes (con fichar, caja, garaje y llavero colocados; si falta algo no abre).",
       "Ficha en el punto «Fichar o dejar el servicio».",
-      "Lávate las manos en el Lavabo antes de cocinar."
+      "Lávate las manos en el Lavabo antes de cocinar.",
+      "Para ver el plato en la mano, un segundo tester cerca."
     ],
     "items": [
       {
@@ -3604,7 +3674,14 @@
         "name": "beef_patty",
         "label": "beef patty",
         "qty": 1,
-        "why": "Lo que sale de la Parrilla (no hace falta darlo)",
+        "why": "Lo que sale de la Parrilla; se puede comer (no hace falta darlo)",
+        "verified": true
+      },
+      {
+        "name": "burger",
+        "label": "burger",
+        "qty": 1,
+        "why": "Plato que se come desde el inventario",
         "verified": true
       }
     ],
@@ -3618,18 +3695,23 @@
       "Pulsa E en el Lavabo para lavarte las manos.",
       "Pulsa E en la Parrilla y elige la hamburguesa (beef patty). Espera unos 60 s; si te pasas, se quema.",
       "Recoge el plato y déjalo en la Bandeja («Dejar pedido») o en el almacén.",
-      "Prueba «Limpiar esta zona» en una estación sucia."
+      "Prueba «Limpiar esta zona» en una estación sucia.",
+      "Come un plato desde el inventario (F2 → Usar): sale el plato en la mano y das el bocado con la animación de tercera persona. El segundo tester ve el plato en tu mano."
     ],
-    "esperado": "Los ingredientes salen de tu inventario y aparece el plato cocinado. El restaurante sale abierto en el mapa mientras haya alguien de servicio.",
+    "esperado": "Los ingredientes salen de tu inventario y aparece el plato cocinado. El restaurante sale abierto en el mapa mientras haya alguien de servicio. Al comer, el bocado se ve completo en tercera persona y los demás ven el plato.",
     "siFalla": [
       "«No tienes acceso a esta estación»: ficha antes o revisa el rango.",
       "Si al fichar sale un aviso de lo que falta (caja, garaje o llavero), avisa a administración para completarlo con el creador.",
-      "«No tienes espacio en el inventario»: libera huecos."
+      "«No tienes espacio en el inventario»: libera huecos.",
+      "Si el plato no se ve en la mano del otro tester o la mano queda baja al comer, anota el plato y la cámara."
     ],
     "sinVerificar": [
       "Los nombres de organización de los restaurantes de ZAP (en la prueba salían Vanilla_Unicorn y grovve).",
-      "Si lavarse las manos es obligatorio para cocinar o solo afecta a la higiene."
-    ]
+      "Si lavarse las manos es obligatorio para cocinar o solo afecta a la higiene.",
+      "Que el plato que sale de la Parrilla (beef patty) se coma con la misma animación que la hamburguesa (burger): el código usa el mismo gesto para ambos."
+    ],
+    "estado": "en pruebas",
+    "novedad": "05/12/2026"
   },
   {
     "id": "restaurante-cliente",
@@ -3787,7 +3869,7 @@
   },
   {
     "id": "vivienda-entrar",
-    "title": "Entrar en tu piso inicial",
+    "title": "Entrar en tu apartamento, salir y recibir visitas",
     "kind": "legal",
     "system": "Viviendas",
     "resources": [
@@ -3796,8 +3878,9 @@
       "rp_inventory"
     ],
     "requisitos": [
-      "Personaje creado: recibe gratis un piso en uno de los edificios iniciales (South Rockford, Morningwood, Integrity Way o Tinsel).",
-      "Llevar la llave del piso (se entrega al crearlo)."
+      "Un apartamento tuyo: el piso inicial gratis de tu personaje (South Rockford, Morningwood, Integrity Way o Tinsel) o uno comprado en Dynasty 8 (ver «Dynasty 8: la app del móvil para comprar vivienda»).",
+      "Llevar la llave del piso encima (se entrega al crearlo o al comprarlo).",
+      "Para el timbre: un segundo tester sin llave de tu piso."
     ],
     "items": [
       {
@@ -3817,54 +3900,88 @@
     ],
     "commands": [],
     "pasos": [
-      "Ve a la puerta de tu edificio y pulsa E → «Apartamentos» → tu piso → Entrar.",
-      "Dentro, abre el radial (Ctrl) → «Casa» y prueba «Abrir puerta» y «Cerrar puerta».",
-      "Mira por la mirilla desde la puerta interior (H) y sal con Retroceso.",
-      "Sal con «Salir de la vivienda».",
-      "Fuera, usa la llave desde el inventario junto a la puerta para abrir y cerrar."
+      "Ve a la puerta del edificio y pulsa E (ox_target, a 3 m) → «Entrar».",
+      "Elige «Mis apartamentos». Con un solo piso se abre directo su menú «Apartamento N».",
+      "Elige «Entrar al apartamento»: la cámara enseña la puerta desde la calle mientras tu personaje la cruza, hay un fundido y apareces dentro, mirando hacia el interior.",
+      "Dentro, junto a la puerta, pulsa E: «Salir a la calle» (sales andando por la puerta) o «Salir al garaje» (solo si el edificio tiene garaje; ver «Garaje del edificio de apartamentos»).",
+      "Con el segundo tester fuera: él pulsa E → «Entrar» → «Llamar al timbre» (solo sale si hay alguien dentro). Tú pulsas «Abrir a quien llama» en la puerta o en el radial (Ctrl → Casa).",
+      "Con él dentro, abre el radial (Ctrl) → «Casa» → «Echar a las visitas». Solo el titular o quien gestiona las llaves puede.",
+      "Fuera, usa la llave desde el inventario junto a la puerta para cerrar y abrir (también «Abrir con llave» en el menú del piso)."
     ],
-    "esperado": "Entras en tu instancia del interior, sin caer bajo el mapa. La llave abre solo tu piso; la de otro avisa «No llevas ninguna llave de …».",
+    "esperado": "Entras en tu instancia del interior, sin caer bajo el mapa ni quedarte con la pantalla negra. El visitante echado ve «Te han pedido que salgas de la vivienda.» y tú, «Han salido N visitas.».",
     "siFalla": [
-      "Si apareces fuera de las paredes o en la calle, anota el edificio.",
-      "Si no sale «Apartamentos», acércate a la puerta del portal."
+      "Si apareces fuera de las paredes, en la calle o con la cámara colgada, anota el edificio.",
+      "Si «Entrar al apartamento» sale gris: «Cerrado y no llevas su llave». Pide «Duplicado para ti» en «Gestionar mi acceso y la vivienda».",
+      "Si no sale «Entrar», acércate a la puerta del portal."
     ],
-    "sinVerificar": []
+    "sinVerificar": [
+      "Que el piso inicial use la misma cámara de entrada que los apartamentos comprados (el código la aplica a todo apartamento con interior de mapa).",
+      "Si «Llamar al timbre» y «Echar a las visitas» funcionan igual con el piso inicial.",
+      "Las puertas y los puntos interiores de los edificios nuevos están marcados «a calibrar en el juego» en las notas."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "05/12/2026"
   },
   {
     "id": "vivienda-compra-alquiler",
-    "title": "Comprar o alquilar una casa",
+    "title": "Comprar o alquilar una casa o un apartamento",
     "kind": "legal",
     "system": "Viviendas",
     "resources": [
       "housingsystem",
       "rp_bank",
-      "rp_money"
+      "rp_money",
+      "sgphone"
     ],
     "requisitos": [
-      "Una casa en venta o en alquiler creada por la inmobiliaria o administración.",
-      "Dinero suficiente en el banco."
+      "Una vivienda en venta o en alquiler: un apartamento de los edificios de GTA Online o una casa creada por la inmobiliaria.",
+      "Dinero en el banco para el total (precio + corretaje 5 % + banco 10 % + impuestos 5 %, es decir, el 120 %) o, con hipoteca, para la entrada del 30 %.",
+      "Tener menos de 15 viviendas.",
+      "Un móvil con SIM para comprar desde Dynasty 8 (ver su ficha)."
     ],
-    "items": [],
+    "items": [
+      {
+        "name": "money",
+        "label": "Efectivo",
+        "qty": 1000,
+        "why": "Para ingresar en el banco. /daritem da como mucho 1.000 por orden y solo lo da un administrador.",
+        "verified": true
+      },
+      {
+        "name": "house_key",
+        "label": "Llave de vivienda",
+        "qty": 1,
+        "why": "Llega sola al comprar. No se da con /daritem.",
+        "verified": true
+      }
+    ],
     "commands": [
       "/inmobiliaria (inmobiliaria de servicio o administración: crear y editar casas)",
       "/desahuciar (administración, dentro de la zona de la casa: echa al inquilino)"
     ],
     "pasos": [
-      "Busca una casa con cartel de venta y pulsa E sobre la puerta → Visitar / Ver las condiciones.",
-      "Cómprala al contado o con hipoteca, o alquílala.",
-      "Entra y abre el radial → «Casa» → Administración para ver tus opciones de dueño.",
-      "Con otro tester, pon la casa en alquiler y que él la alquile.",
-      "Administración prueba /desahuciar dentro de la zona."
+      "Apartamento: pulsa E en la puerta del edificio → «Entrar» → «En venta o alquiler». Sale un único piso libre: elige «Comprar en Dynasty 8». Se abre el móvil en su ficha.",
+      "En la ficha mira el desglose (Precio, Corretaje, Banco, Impuestos, Total) y pulsa «Comprar». Activa «Con hipoteca» para pagar ahora solo la entrada.",
+      "Casa de la inmobiliaria: pulsa E sobre la puerta → «Visitar la vivienda» o «Ver las condiciones». También se compra desde Dynasty 8 (filtro «Casas»).",
+      "Tras la compra recibes la llave y el aviso «Enhorabuena: la casa es tuya». El piso sale en Dynasty 8 → «Mis propiedades» como «Propietario».",
+      "Alquiler: se sigue haciendo en la puerta («Consultar alquiler» en un apartamento). Con otro tester, pon tu casa en alquiler desde el radial «Casa» → Administración y que la alquile él.",
+      "Administración prueba /desahuciar dentro de la zona de la casa alquilada."
     ],
-    "esperado": "Se cobra una vez, recibes la llave y la casa sale como tuya en el radial «Casa».",
+    "esperado": "Se cobra una vez del banco, recibes la llave y la vivienda sale como tuya en Dynasty 8 y en el radial «Casa». Si la operación falla, se devuelve el importe.",
     "siFalla": [
-      "Si no hay casas libres, administración crea una con /inmobiliaria.",
-      "Si se cobra sin dar la llave, anota la casa y la hora."
+      "«No tienes dinero suficiente» o, con hipoteca, «No te llega para la entrada de la hipoteca»: ingresa más en el banco.",
+      "«Ya tienes el máximo de casas permitido»: tienes 15.",
+      "«La operación no se completó: se te ha devuelto el importe»: anota la vivienda y la hora.",
+      "Si no hay casas en venta, administración crea una con /inmobiliaria."
     ],
     "sinVerificar": [
-      "Que haya casas en venta en ZAP: en la base local los carteles eran de edificios sin pisos libres.",
-      "Los textos exactos de la compra y del alquiler."
-    ]
+      "Cómo meter 30.000-100.000 $ en el banco de un tester: /daritem da 1.000 por orden y no encontré un comando que ingrese en la cuenta; hay que dar el efectivo e ingresarlo en una sucursal.",
+      "Que haya casas de la inmobiliaria en venta en ZAP.",
+      "Los textos exactos de las pantallas de compra y alquiler de la puerta de una casa.",
+      "Cada cuánto se cobran las cuotas de la hipoteca (sale de la configuración del servidor, no la leí)."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "05/12/2026"
   },
   {
     "id": "vivienda-llaves",
@@ -3899,7 +4016,7 @@
         "name": "lockpick",
         "label": "Ganzúa",
         "qty": 1,
-        "why": "Opcional: forzar la puerta (exige policías conectados)",
+        "why": "Opcional: forzar la puerta",
         "verified": true
       }
     ],
@@ -3922,7 +4039,7 @@
   },
   {
     "id": "vivienda-alijo-muebles",
-    "title": "Alijo, armario y muebles de casa",
+    "title": "Alijo, armario, cama y muebles de casa",
     "kind": "legal",
     "system": "Viviendas",
     "resources": [
@@ -3932,7 +4049,8 @@
     ],
     "requisitos": [
       "Dentro de tu vivienda, como titular o con permiso de almacén y de decorar.",
-      "Dinero para comprar muebles del catálogo."
+      "Dinero para comprar muebles del catálogo.",
+      "En un apartamento de GTA Online, el armario y el almacén ya vienen con el interior: no hay que colocarlos."
     ],
     "items": [
       {
@@ -3948,15 +4066,21 @@
       "Dentro, pulsa E en el punto del almacén → «Abrir el almacén», guarda el agua y cierra.",
       "Sal, vuelve a entrar y comprueba que sigue ahí.",
       "Abre el armario y guarda un conjunto (radial «Casa» → «Conjuntos guardados»).",
+      "Junto a la cama, pulsa E → «Cambiar de personaje» (cierra la sesión del personaje y vuelves a la selección).",
       "Radial «Casa» → Amueblar y decorar: compra un mueble de guardar (cómoda o nevera) y colócalo.",
       "Apunta al mueble colocado: «E · Abrir el almacén» abre su propio alijo."
     ],
-    "esperado": "El alijo conserva el contenido entre visitas. Cada mueble de guardar tiene su alijo propio. El editor no deja el ratón bloqueado.",
+    "esperado": "El alijo conserva el contenido entre visitas. Cada mueble de guardar tiene su alijo propio. El editor no deja el ratón bloqueado. La cama te lleva a la selección de personaje.",
     "siFalla": [
       "Si el editor deja el foco bloqueado, pulsa Esc y anótalo.",
-      "Sin permiso de almacén no debe salir la opción del alijo."
+      "Sin permiso de almacén no debe salir la opción del alijo.",
+      "Si en un apartamento nuevo el armario o el almacén no salen donde están dibujados, anota el edificio y apunta la posición con /map4 (staff de mapeo)."
     ],
-    "sinVerificar": []
+    "sinVerificar": [
+      "Los puntos de almacén y armario de los interiores nuevos están marcados «a calibrar en el juego»."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "05/12/2026"
   },
   {
     "id": "garaje-sacar-guardar",
@@ -4102,7 +4226,8 @@
     ],
     "requisitos": [
       "Un coche con el depósito a medias.",
-      "Dinero: en gasolineras sin gasolinero se paga solo con tarjeta (banco)."
+      "Dinero: en gasolineras sin gasolinero se paga solo con tarjeta (banco); con gasolinero, la estación deja elegir.",
+      "Para la conversación con el gasolinero, una estación antigua con gasolinero (LTD Grove Street no lo tiene)."
     ],
     "items": [
       {
@@ -4122,19 +4247,27 @@
     ],
     "commands": [],
     "pasos": [
-      "En una gasolinera (p. ej. LTD Grove Street), mira bajo el surtidor y pulsa E → «Coger la manguera».",
+      "En una gasolinera sin gasolinero (p. ej. LTD Grove Street), mira bajo el surtidor y pulsa E → «Coger la manguera».",
       "Elige el tipo de combustible (Regular, Diesel, Plus o Premium).",
       "Pulsa E sobre el coche → «Meter la manguera» y espera a llenarlo.",
       "Paga y comprueba que el importe del menú coincide con lo cobrado.",
+      "En una estación con gasolinero, pulsa E sobre él: abre una conversación con su nombre. Elige «Llenar el depósito», «Elegir un importe» o «Lléname un bidón». Cada opción cierra la conversación y hace lo de siempre.",
+      "Prueba una negativa (sin coche cerca o sin dinero): el gasolinero la contesta en la propia conversación.",
       "En el surtidor, compra un bidón (1.000 $), equípalo y, junto a otro coche, «Echar gasolina con el bidón»."
     ],
-    "esperado": "El depósito sube y se cobra una vez el mismo importe que muestra la pantalla del surtidor.",
+    "esperado": "El depósito sube y se cobra una vez el mismo importe que muestra la pantalla del surtidor o el gasolinero. No salen avisos «E» flotantes sobre el gasolinero.",
     "siFalla": [
       "Si no sale el aviso del surtidor, mira más bajo o acércate más.",
       "«Guarda el bidón antes de repostar con el surtidor».",
-      "«Tienes que equiparte el bidón» o «Tu bidón no tiene suficiente combustible»."
+      "«Tienes que equiparte el bidón» o «Tu bidón no tiene suficiente combustible».",
+      "Si E sobre el gasolinero no abre nada, anota la estación."
     ],
-    "sinVerificar": []
+    "sinVerificar": [
+      "Qué estaciones del mapa tienen gasolinero (LTD Grove Street no; las demás las he visto solo por la configuración de nombres).",
+      "El texto del gasolinero con efectivo o con tarjeta en cada estación."
+    ],
+    "estado": "en pruebas",
+    "novedad": "05/12/2026"
   },
   {
     "id": "staff-vehiculos",
@@ -4602,27 +4735,44 @@
     "kind": "legal",
     "system": "Deportes",
     "resources": [
-      "rp_tennis"
+      "rp_tennis",
+      "rp_ui"
     ],
     "requisitos": [
-      "A pie dentro de una pista (32 pistas: Vespucci, Rockford Hills, Pacific Bluffs…).",
-      "No hace falta raqueta."
+      "A pie dentro de una pista (32 pistas: Vespucci, Rockford Hills, Pacific Bluffs…). Basta con pisar la pista, sus pasillos o el fondo.",
+      "No hace falta raqueta. Para jugar contra otra persona, el rival debe entrar desde la otra mitad.",
+      "Un tercer jugador cerca (hasta 26 m) para ver el marcador desde fuera."
     ],
     "items": [],
-    "commands": [],
-    "pasos": [
-      "Entra en una pista. Sale el TextUI «E · Jugar al tenis».",
-      "Pulsa E (o radial Ctrl). Elige Rival (máquina u otro jugador), Nivel, Formato y Ritmo de la bola.",
-      "Saca: mantén clic izquierdo y suelta en la fuerza que quieras.",
-      "Muévete con WASD y apunta con el ratón. 1–5 o la rueda eligen el golpe; el golpe sale solo al llegar a la bola.",
-      "C cambia la cámara. Retroceso abandona el partido."
+    "commands": [
+      "/rp_tennis_camara (tecla C: cambia la cámara baja y la alta)",
+      "/rp_tennis_salir (tecla Retroceso: abandona el partido)",
+      "/tenis_lineas (administrador: dibuja 60 s las líneas de la pista donde estás, para comprobar las medidas)"
     ],
-    "esperado": "El marcador sale arriba a la izquierda y cuenta puntos, juegos y sets. Los avisos dicen falta, ace, fuera o red.",
+    "pasos": [
+      "Entra en una pista y mira a donde quieras. Sale el TextUI «E · Jugar al tenis»; con Ctrl lo ofrece también el radial. En un vehículo no se ofrece.",
+      "Pulsa E. Elige Rival (máquina u otro jugador), Nivel (solo con máquina), Formato y Ritmo de la bola, y empieza.",
+      "Saca: mantén el clic izquierdo (la barra de fuerza sube y baja), A/D mueve la diana dentro del cuadro y suelta para sacar.",
+      "En el peloteo el personaje corre solo a la bola. Con WASD eliges adónde va (A/D a un lado, W al fondo, S corta) y pulsas el golpe a tiempo: clic izquierdo liftado, clic derecho cortado, Mayús + clic izquierdo plano, Mayús + clic derecho dejada, Espacio globo. Un anillo marca el momento justo.",
+      "Comprueba el anillo: «¡Perfecto!» en el momento justo, «Pronto» o «Tarde» desvían la bola. Una bola a la que llegas apurado sale más floja.",
+      "Pulsa C para cambiar de cámara baja a alta. Mientras juegas intenta abrir el inventario (TAB y 1–5), el móvil, sacar un arma o apuntar con ox_target: no debe pasar nada.",
+      "Juega hasta un cambio de campo (cada juego impar y cada 6 puntos del tie-break): sale un aviso y un fundido.",
+      "Abandona con Retroceso o con Ctrl → «Abandonar el partido»: vuelven el inventario, el móvil y las armas."
+    ],
+    "esperado": "El marcador sale arriba a la izquierda con quién saca, sets, juegos y puntos, y los avisos salen debajo (falta, ace, fuera, red, cambio de campo). Quien mira desde 26 m o menos lo ve. El inventario, sus atajos 1–5, el móvil, las armas y ox_target quedan bloqueados mientras juegas y vuelven al salir.",
     "siFalla": [
       "Contra otro jugador, el rival debe abrir la pista desde la otra mitad.",
-      "Dentro de un vehículo no se ofrece."
+      "Dentro de un vehículo no se ofrece.",
+      "Si el inventario o los atajos 1–5 siguen sacando objetos mientras juegas, anota la pista y el momento.",
+      "«No llegas» o «Va fuera: déjala»: no pulses el golpe.",
+      "Teclas cambiadas: C y Retroceso se reasignan en Ajustes → Teclas → FiveM."
     ],
-    "sinVerificar": []
+    "sinVerificar": [
+      "Todo el tenis rehecho (golpe a tiempo, cámara baja, bloqueo del inventario y cambio de campo) solo ha pasado pruebas automáticas; el guion de 18 pasos está pendiente en ZAP.",
+      "Que /tenis_lineas pida administrador exacto: el código usa la capacidad «admin» de RP.can."
+    ],
+    "estado": "en pruebas",
+    "novedad": "06/12/2026"
   },
   {
     "id": "deporte-bolos",
@@ -4772,7 +4922,7 @@
       "rp_appearance"
     ],
     "requisitos": [
-      "Estar en un estudio de autoservicio: Vespucci, El Burro, Vinewood o Chumash.",
+      "Estar dentro de un estudio de autoservicio: Vespucci, El Burro, Vinewood o Chumash.",
       "Efectivo o saldo en el banco."
     ],
     "items": [
@@ -4788,18 +4938,26 @@
       "/admintatto (staff: panel de administración de tatuajes; ACE rp.cap.tattoo.admin, de group.admin)"
     ],
     "pasos": [
-      "Ve a un estudio de tatuajes y pulsa E en el punto: «Elegir un tatuaje».",
-      "Elige la zona del cuerpo. La ropa de esa zona se quita mientras dura.",
+      "Entra en el estudio y apunta al mostrador, a una pared o al suelo, a donde quieras dentro del local. Sale «E · Elegir un tatuaje» a 3 m de lo que apuntas.",
+      "Sal a la calle y apunta al estudio desde la acera: el aviso no debe salir desde fuera.",
+      "Vuelve a entrar y pulsa E. Elige la zona del cuerpo: la ropa de esa zona se quita mientras dura.",
       "Elige un diseño. Prueba la opacidad (1–5 capas) y la henna (temporal, más cara).",
       "Confirma: se abre un ticket. Págalo en efectivo o con tarjeta.",
-      "Prueba la retirada: en tus tatuajes, quita uno por etapas (cada etapa se paga y exige esperar 24 h)."
+      "Prueba la retirada: en tus tatuajes, quita uno por etapas (cada etapa se paga y exige esperar 24 h).",
+      "Repite la comprobación de la E en otro estudio de la lista."
     ],
-    "esperado": "El tatuaje se ve en tu personaje y otros jugadores lo ven. Al cerrar el estudio vuelve tu ropa.",
+    "esperado": "La E sale en todo el estudio, mires a donde mires dentro del local, y no desde la calle. El tatuaje se ve en tu personaje y otros jugadores lo ven. Al cerrar el estudio vuelve tu ropa.",
     "siFalla": [
+      "Si no sale la E en un estudio, anota cuál y dónde estabas (mostrador, pared, suelo, puerta) y a qué distancia del punto.",
       "Si no llega el dinero, el ticket queda sin pagar y no se pone nada.",
       "El estudio de Sandy Shores (con tatuador) está desactivado hasta que administración le asigne negocio."
     ],
-    "sinVerificar": []
+    "sinVerificar": [
+      "Que la E salga en los cuatro estudios: el arreglo (0.7.1) solo ha pasado pruebas automáticas y no se ha probado en el juego.",
+      "Que no salga desde la calle en los cuatro estudios (12 m alrededor del punto, solo dentro del mismo interior)."
+    ],
+    "estado": "en pruebas",
+    "novedad": "05/12/2026"
   },
   {
     "id": "apariencia-staff",
@@ -5066,8 +5224,7 @@
       "Para cambiar de empleo cierra antes el turno activo."
     ],
     "sinVerificar": [
-      "Los objetos de apicultura y lechería se compran en sus tiendas; sus nombres internos no se han revisado para esta ficha.",
-      "La caza (rp_hunting) está desactivada en la configuración y no está en el perfil de pruebas."
+      "Los objetos de apicultura y lechería se compran en sus tiendas; sus nombres internos no se han revisado para esta ficha."
     ]
   },
   {
@@ -5171,5 +5328,1975 @@
     "sinVerificar": [
       "Al salir de una casa, housingsystem puede borrar la hora y el clima fijados; el arreglo está pendiente."
     ]
+  },
+  {
+    "id": "pesca",
+    "title": "Pesca: caña, cebo, cubeta y lonja",
+    "kind": "legal",
+    "system": "Caza y pesca",
+    "resources": [
+      "rp_hunting",
+      "rp_inventory",
+      "rp_props",
+      "rp_ui"
+    ],
+    "requisitos": [
+      "Sin trabajo ni servicio: la pesca es libre.",
+      "A pie y fuera de un vehículo («Baja del vehículo para pescar»).",
+      "Una orilla con agua abierta: río y lagos (Land Act), Alamo Sea, la costa (p. ej. el muelle de Del Perro) o, para altura, un barco.",
+      "Para vender y filetear: una lonja (muelle de Del Perro, Paleto o el Alamo)."
+    ],
+    "items": [
+      {
+        "name": "fishingrod",
+        "label": "Caña de pescar",
+        "qty": 1,
+        "why": "Agua dulce, Alamo Sea y costa (150 $ en la tienda de pesca)",
+        "verified": true
+      },
+      {
+        "name": "fishingrod_surf",
+        "label": "Caña de surfcasting",
+        "qty": 1,
+        "why": "Opcional: lanza más lejos (450 $)",
+        "verified": true
+      },
+      {
+        "name": "fishingrod_biggame",
+        "label": "Caña de altura",
+        "qty": 1,
+        "why": "Opcional: costa y altura, solo desde un barco (1800 $)",
+        "verified": true
+      },
+      {
+        "name": "fishbait",
+        "label": "Cebo",
+        "qty": 10,
+        "why": "Se gasta en cada lance (25 $)",
+        "verified": true
+      },
+      {
+        "name": "fishbait_live",
+        "label": "Cebo vivo",
+        "qty": 5,
+        "why": "Atrae peces más grandes; se gasta (60 $)",
+        "verified": true
+      },
+      {
+        "name": "fishing_lure",
+        "label": "Señuelo",
+        "qty": 1,
+        "why": "Para depredadores; solo se pierde si se rompe el sedal (120 $)",
+        "verified": true
+      },
+      {
+        "name": "fishing_bucket",
+        "label": "Cubeta de pesca",
+        "qty": 1,
+        "why": "El pez solo vive dentro de ella (80 $)",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_KNIFE",
+        "label": "Cuchillo",
+        "qty": 1,
+        "why": "Para filetear el pescado muerto en la lonja (solo lo da un administrador)",
+        "verified": true
+      },
+      {
+        "name": "fish",
+        "label": "Pescado",
+        "qty": 1,
+        "why": "Es lo que sale al pescar: único, con especie, peso y talla en la ficha. No se da con /daritem",
+        "verified": true
+      },
+      {
+        "name": "raw_fish",
+        "label": "White Fish",
+        "qty": 1,
+        "why": "Ración que da el fileteado para los restaurantes (también raw_salmon, raw_tuna, raw_lobster y crab_meat según la especie)",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/daritem <Nombre_Apellido o #hash> fishingrod 1 (staff, Moderador o superior; igual con fishbait, fishbait_live, fishing_lure y fishing_bucket)"
+    ],
+    "pasos": [
+      "Consigue el material en una tienda «Pesca y buceo» (muelle de Del Perro, muelle de Paleto o el Alamo, cerca de Sandy Shores) o pídelo al staff con /daritem.",
+      "Ve a la orilla. Abre el inventario y usa la caña: sale «Caña lista». Con la caña en la mano, el radial (Ctrl) elige el cebo y, si llevas cubeta, «Dejar la cubeta» en el suelo.",
+      "Lanza: mantén el clic izquierdo (la barra de fuerza sube y baja) y suelta apuntando al agua. El clic derecho cancela. Sin agua abierta no se lanza.",
+      "Espera los tirones falsos. Cuando se hunda el flotador («¡Clava!»), pulsa clic izquierdo. Antes de tiempo espanta al pez; tarde se lleva el cebo.",
+      "Pelea con el HUD de tensión: clic izquierdo recoge; suelta cuando el pez corre; A/D inclina la caña contra su carrera; S baja la punta cuando salta o se clava al fondo. Mantén la tensión en la zona verde.",
+      "Cuando el pez cuelga del sedal y luego está en tu mano, apunta a la cubeta del suelo (E → «Echar el pez») o usa el radial: «Echar a la cubeta», «Soltar al agua» o «Guardar (se muere)».",
+      "Ve a la lonja y pulsa E: «Vender pescado» (vivo vale más), «Filetear el pescado muerto» (con cuchillo) o «Récords de la semana».",
+      "Repite en otra agua (dulce, Alamo, costa; altura desde un barco) y con otro cebo para ver otras especies."
+    ],
+    "esperado": "Aparece la caña en tu mano, con sedal y flotador. Otro jugador cercano ve la caña, el sedal, el flotador y el pez. La captura trae su ficha (especie, peso, talla, rareza). Las especies protegidas y los trofeos se sueltan solos y la basura se tira. El pez vive solo en la cubeta (60 min); fuera de ella muere. La lonja paga en efectivo y el fileteado da raciones para los restaurantes.",
+    "siFalla": [
+      "«No llevas la caña en la mano» o «No tienes cebo ni señuelo»: usa la caña desde el inventario y revisa el cebo.",
+      "«Esta caña no sirve para esta agua»: la normal y la de surfcasting no sirven en altura; la de altura no sirve en agua dulce ni en el Alamo.",
+      "«El sedal no llega tan lejos»: acércate al agua.",
+      "Con tensión al máximo se rompe el sedal y se pierde el señuelo; con 3 s flojo sin que el pez tire, lo suelta.",
+      "«Necesitas un cuchillo para filetear» o «No llevas pescado muerto que se pueda filetear»: filetear solo vale con pescado muerto.",
+      "Anota la lonja o la tienda si no están en su sitio o el icono del mapa falta."
+    ],
+    "sinVerificar": [
+      "La pesca solo ha pasado pruebas automáticas; nada está probado en el juego.",
+      "La migración de las capturas (récords personales y tablón semanal) todavía no está aplicada en ZAP: hasta entonces pueden fallar los récords.",
+      "Posiciones de las lonjas y de las tiendas de Paleto y Sandy Shores (provisionales), enganches de la caña y del pez en la mano (sin calibrar) y el icono del pulpo (genérico).",
+      "Que el cuchillo de despiezar sirva también de navaja automática, daga, machete o hacha para filetear: la lista sale del código, no se ha probado cada arma."
+    ],
+    "estado": "en pruebas",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "caza",
+    "title": "Caza: abatir, despiezar, cargar y vender en la carnicería",
+    "kind": "legal",
+    "system": "Caza y pesca",
+    "resources": [
+      "rp_hunting",
+      "rp_fauna",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Sin trabajo ni servicio de otra facción: la caza es libre.",
+      "Un arma de caza con munición (o cualquier arma, con peor calidad) y un cuchillo o hacha para despiezar.",
+      "Campo o monte con animales: la fauna aparece alrededor de cada jugador por todo el mapa.",
+      "Para cargar presas: un vehículo de caja abierta o una furgoneta. Para vender: la carnicería de Cypress Flats."
+    ],
+    "items": [
+      {
+        "name": "WEAPON_MUSKET",
+        "label": "Mosquete",
+        "qty": 1,
+        "why": "Arma de caza (solo la da un administrador)",
+        "verified": true
+      },
+      {
+        "name": "ammo-musket",
+        "label": "Munición .50",
+        "qty": 20,
+        "why": "Munición del mosquete (solo la da un administrador)",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_SNIPERRIFLE",
+        "label": "Fusil de francotirador",
+        "qty": 1,
+        "why": "Alternativa de caza a distancia (solo la da un administrador)",
+        "verified": true
+      },
+      {
+        "name": "ammo-sniper",
+        "label": "Munición 7,62×51",
+        "qty": 20,
+        "why": "Munición del francotirador (solo la da un administrador)",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_KNIFE",
+        "label": "Cuchillo",
+        "qty": 1,
+        "why": "Despiezar (también sirven daga, machete, navaja automática y hachas)",
+        "verified": true
+      },
+      {
+        "name": "hunting_meat_game",
+        "label": "Carne de caza",
+        "qty": 1,
+        "why": "Resultado de despiezar un mamífero; se vende (60 $ con calidad buena)",
+        "verified": true
+      },
+      {
+        "name": "hunting_pelt_generic",
+        "label": "Piel de caza",
+        "qty": 1,
+        "why": "Resultado de despiezar; se vende (150 $, más con calidad excelente)",
+        "verified": true
+      },
+      {
+        "name": "hunting_meat_bird",
+        "label": "Carne de ave",
+        "qty": 1,
+        "why": "Al despiezar un ave (40 $)",
+        "verified": true
+      },
+      {
+        "name": "hunting_feathers",
+        "label": "Plumas",
+        "qty": 1,
+        "why": "Al despiezar un ave (15 $)",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/daritem <Nombre_Apellido o #hash> WEAPON_MUSKET 1 (administrador; las armas y la munición no las da un moderador)",
+      "/curar <objetivo> (staff Moderador: cura y levanta tras un ataque de un depredador)"
+    ],
+    "pasos": [
+      "Equipa el arma y camina por el campo o el monte hasta ver un animal (ciervo, jabalí, coyote, conejo, aves…). Los animales addon de rp_fauna también cuentan.",
+      "Abátelo. Con arma de caza la calidad es buena (★★); un tiro a la cabeza la deja excelente (★★★) y la piel intacta; sin arma de caza es mala (★). Las aves abatidas en vuelo caen.",
+      "Apunta al cadáver (ox_target, E a 3 m). Sale «Recoger presa entera» (3 s, no vale en animales enormes) y «Despiezar» (de rodillas; exige cuchillo o hacha salvo en aves).",
+      "Con la presa a cuestas no puedes correr, saltar, disparar ni subir a un vehículo. Radial (Ctrl) → «Dejar la presa» la deja delante; vuelves a apuntarla para recogerla o despiezarla.",
+      "Apunta a un pickup o a una furgoneta cerca de ti: «Cargar presa» y «Descargar presa» (2,5 s). Una presa que nadie recoge se pudre a los 30 min.",
+      "Despiézala: carne, pieles y plumas llegan al inventario con su especie y su calidad.",
+      "Ve a la carnicería de Cypress Flats y pulsa E: «Vender carne, pieles y plumas». Cobras en efectivo, según la calidad.",
+      "Depredadores (pumas, lobos, felinos y osos): quédate a más de 5 m sin herirlos y no te atacan. Si les disparas o te acercas a menos de 5 m, van a por ti; si caes, te dejan en paz 5 minutos."
+    ],
+    "esperado": "Los animales aparecen por todo el mapa. La presa se recoge o se despieza y los productos llevan especie y calidad. La carnicería los paga en efectivo. Los depredadores no te persiguen por verte a 35 m: solo atacan si los hieres o te acercas, y no vuelven a por ti mientras estás caído.",
+    "siFalla": [
+      "«Necesitas un cuchillo o un hacha para despiezar»: equípate el arma blanca (no hace falta en aves).",
+      "«Es demasiado grande para llevarla: despiézala aquí»: los animales enormes (vacas, ballenas…) no se cargan; despiézalos en el sitio.",
+      "«No te cabe en el inventario»: libera hueco o peso.",
+      "«Ese vehículo no puede llevar presas» o «no cabe en este vehículo»: usa un pickup de caja o una furgoneta.",
+      "Si no sale ninguna opción, ese animal no está en el catálogo: anota qué animal era.",
+      "Si un depredador te ataca sin motivo, anota la especie y la distancia."
+    ],
+    "sinVerificar": [
+      "El recorrido completo con un ciervo y con un animal addon (un oso) sigue pendiente de probar en el juego.",
+      "Que el mosquete y el francotirador sean las armas de caza que cuentan para la calidad en el perfil de ZAP (la lista sale del código).",
+      "Si la opción de recoger sale con E o con Alt: la documentación del recurso habla de Alt; el aviso con E es el de ox_target del servidor."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "caza-licencia",
+    "title": "Licencia de caza: la da la policía y cambia el delito",
+    "kind": "legal",
+    "system": "Caza y pesca",
+    "resources": [
+      "rp_hunting",
+      "rp_mdt",
+      "govsystem",
+      "policesystem"
+    ],
+    "requisitos": [
+      "Tres jugadores: un cazador, un policía de servicio con la capacidad mdt.licenses.manage y un testigo con vista al cazador.",
+      "El cazador con arma y munición de caza (ver la ficha «Caza»)."
+    ],
+    "items": [
+      {
+        "name": "WEAPON_MUSKET",
+        "label": "Mosquete",
+        "qty": 1,
+        "why": "Disparar al animal (solo lo da un administrador)",
+        "verified": true
+      },
+      {
+        "name": "ammo-musket",
+        "label": "Munición .50",
+        "qty": 10,
+        "why": "Munición (solo la da un administrador)",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Sin licencia: el cazador dispara a un animal con el testigo mirando. Se denuncia SAFG 3007, «Cazar sin licencia de caza», con una estrella. Como mucho sale un hecho cada 2 minutos por cazador, y nunca cuenta además como disparos.",
+      "El policía abre el MDT, busca al cazador en Ciudadanos → Licencias y concede la licencia «hunting» (de caza).",
+      "Espera hasta un minuto (el servidor recuerda la licencia 60 s) y repite el disparo con el testigo mirando: no hay hecho ni estrellas.",
+      "El policía suspende o revoca la licencia con su motivo. Pasado un minuto, otro disparo vuelve a ser SAFG 3007."
+    ],
+    "esperado": "Sin licencia vigente, disparar a un animal a la vista de un testigo es una infracción con estrella. Con ella no es delito. Disparar a un animal nunca avisa a la policía como «disparos» y un animal no es testigo.",
+    "siFalla": [
+      "Si no hay denuncia sin licencia, comprueba que alguien lo ve y que han pasado 2 minutos desde el último hecho.",
+      "Si la licencia no cambia nada, espera un minuto: la comprobación se guarda 60 s.",
+      "Si el policía no ve la opción de licencias, le falta la capacidad mdt.licenses.manage."
+    ],
+    "sinVerificar": [
+      "El texto exacto de la licencia de caza en la pestaña Licencias del MDT (el tipo interno es hunting).",
+      "No existe objeto de licencia de caza en el inventario: es solo un registro del MDT.",
+      "El delito sin licencia (delitos visibles P5) solo ha pasado pruebas automáticas; no consta publicado en ZAP."
+    ],
+    "estado": "en pruebas",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "maletero-3d",
+    "title": "Maletero 3D: meter, colocar, esconderse y forzarlo",
+    "kind": "legal",
+    "system": "Vehículos",
+    "resources": [
+      "vehiclesystem",
+      "rp_inventory",
+      "rp_minigames",
+      "rp_ui",
+      "ox_target"
+    ],
+    "requisitos": [
+      "Un coche con maletero (no una moto), parado y al que puedas abrir (llave o coche abierto).",
+      "Un segundo tester para ver lo mismo y sacar a quien se esconda.",
+      "Para forzar: un coche aparcado que no sea tuyo, con la tapa cerrada."
+    ],
+    "items": [
+      {
+        "name": "bandage",
+        "label": "Venda",
+        "qty": 5,
+        "why": "Algo que meter y ver con su modelo",
+        "verified": true
+      },
+      {
+        "name": "medkit",
+        "label": "Botiquín médico",
+        "qty": 2,
+        "why": "Algo más grande que apoyar o apilar",
+        "verified": true
+      },
+      {
+        "name": "money",
+        "label": "Dinero en efectivo",
+        "qty": 1000,
+        "why": "El dinero se ve según la cantidad (solo lo da un administrador)",
+        "verified": true
+      },
+      {
+        "name": "lockpick",
+        "label": "Ganzúa",
+        "qty": 2,
+        "why": "Forzar la cerradura del maletero",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/daritem <Nombre_Apellido o #hash> bandage 5 (staff, Moderador o superior)"
+    ],
+    "pasos": [
+      "Ponte junto al maletero del coche, apunta a la tapa y pulsa E en «Maletero». Se abre una vista 3D con la cámara encajada en el maletero, y un panel de peso y huecos.",
+      "Pulsa «Meter»: sale lo que llevas. El objeto sigue al ratón y se apoya en el suelo o encima de otro; R lo gira. Suéltalo con el clic.",
+      "Clic derecho en un objeto: «Sacar», «Recolocar» o «Mover». Comprueba que cada uno se ve con su modelo y pegado al coche, y que dinero y munición cambian con la cantidad.",
+      "Cierra la vista y pide a otro tester que abra el mismo maletero: debe ver lo mismo. Mueve algo desde el inventario de siempre: también se ve.",
+      "Esconderse: con la tapa abierta (abre antes el maletero) y nadie dentro, apunta a la tapa (ox_target) y pulsa E en «Esconderse en el maletero». Dentro sale «En el maletero · Escondido»; con el radial (Ctrl) tienes «Salir del maletero» y «Entreabrir la tapa».",
+      "Desde fuera, quien pueda abrir el maletero ve «Sacar del maletero» sobre la tapa. Al abrirlo con alguien dentro sale el aviso «Hay alguien dentro del maletero».",
+      "Forzar: con la ganzúa en el inventario y un coche aparcado ajeno con la tapa cerrada, apunta a la tapa y elige «Forzar el maletero». Acertar el minijuego físico deja la tapa abierta 10 minutos, sin llaves, y avisa a la policía."
+    ],
+    "esperado": "Cada objeto se ve dentro del maletero con su modelo, para todos los que miran. Esconderse y salir funciona, y forzar con éxito deja la tapa abierta 10 minutos y genera aviso de tentativa de robo.",
+    "siFalla": [
+      "Si no abre la vista 3D, se abre el inventario de siempre: anota el coche y el modelo.",
+      "Si el objeto flota o queda fuera del coche, anota el modelo del vehículo y el objeto.",
+      "«Esconderse» solo sale con la tapa abierta, sin nadie dentro y a pie.",
+      "Anota la altura de la cerradura y la postura del escondido: son valores por ajustar."
+    ],
+    "sinVerificar": [
+      "Todo sigue sin probar en el juego, aunque los recursos ya están en ZAP (migración de la distribución del maletero aplicada a mano).",
+      "Capó delantero y furgonetas, atuendos en el maletero, lona de las cajas abiertas y panel de staff por modelo: pendientes, no se prueban.",
+      "El nombre exacto de la opción que abre la vista: el registro de cambios la llama «Maletero»."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "05/12/2026"
+  },
+  {
+    "id": "estanterias-colocables",
+    "title": "Estanterías que enseñan lo que guardan",
+    "kind": "legal",
+    "system": "Objetos colocables",
+    "resources": [
+      "rp_utilities",
+      "rp_inventory",
+      "rp_ui",
+      "ox_target"
+    ],
+    "requisitos": [
+      "Una ferretería (Davis, YouTool Senora o Paleto Bay) para comprar, o /daritem.",
+      "Un sitio donde puedas colocar objetos (no se han comprobado restricciones de lugar).",
+      "Un segundo tester para ver la estantería llena."
+    ],
+    "items": [
+      {
+        "name": "shelf_rack",
+        "label": "Estantería metálica",
+        "qty": 1,
+        "why": "4 baldas, 20 huecos (600 $, precio provisional)",
+        "verified": true
+      },
+      {
+        "name": "shelf_wall",
+        "label": "Balda de pared",
+        "qty": 1,
+        "why": "1 balda, 6 huecos (250 $)",
+        "verified": true
+      },
+      {
+        "name": "shelf_bench",
+        "label": "Mesa de trabajo",
+        "qty": 1,
+        "why": "1 balda, 12 huecos (900 $)",
+        "verified": true
+      },
+      {
+        "name": "shelf_store",
+        "label": "Estantería de tienda",
+        "qty": 1,
+        "why": "4 baldas, 24 huecos (750 $)",
+        "verified": true
+      },
+      {
+        "name": "bandage",
+        "label": "Venda",
+        "qty": 5,
+        "why": "Algo que guardar y ver en las baldas",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/daritem <Nombre_Apellido o #hash> shelf_rack 1 (staff, Moderador o superior; igual con shelf_wall, shelf_bench y shelf_store)"
+    ],
+    "pasos": [
+      "Compra o pide una estantería. Abre el inventario y usa el objeto: se abre el editor de colocar.",
+      "Colócala dentro de 6 m y a más de 1 m de otra estantería. Confirma.",
+      "Apúntala y pulsa E en «Abrir estantería» (a 2,5 m). Mete vendas y otros objetos: se ven en sus baldas.",
+      "Pide a otro tester que se acerque: debe ver los mismos objetos en la estantería.",
+      "Coloca estanterías hasta llegar a cinco. La sexta debe avisar «Ya tienes 5 estanterías colocadas».",
+      "Intenta «Recoger» con la estantería llena: «Vacía la estantería antes de recogerla». Vacíala y recógela.",
+      "Comprueba que otro jugador no ve la opción «Recoger»: solo el dueño la tiene."
+    ],
+    "esperado": "La estantería guarda como un alijo y enseña en sus baldas lo que tiene dentro. El máximo es de 5 por personaje y solo su dueño la recoge, y vacía.",
+    "siFalla": [
+      "Si los objetos flotan o no se apoyan en la balda, anota el tipo de estantería: el número de baldas está estimado.",
+      "«Hay otra estantería demasiado cerca»: sepárala 1 m.",
+      "Si el editor no se abre, anota el aviso."
+    ],
+    "sinVerificar": [
+      "Todo sigue sin probar en el juego, aunque los recursos ya están en ZAP.",
+      "Los precios son provisionales y los iconos de las estanterías en el inventario son prestados de otros objetos.",
+      "El número de baldas de cada modelo es una estimación sin calibrar en el juego.",
+      "Dónde se puede colocar (interior o exterior y qué permisos exige) no se ha revisado."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "05/12/2026"
+  },
+  {
+    "id": "policia-quitar-mascara",
+    "title": "Policía: quitar la máscara a un detenido",
+    "kind": "legal",
+    "system": "Policía",
+    "resources": [
+      "policesystem",
+      "rp_appearance",
+      "govsystem"
+    ],
+    "requisitos": [
+      "Un policía de servicio (lspd, lssd o sahp): da el trabajo y ficha como en la ficha «Policía: dar el trabajo, fichar y armería».",
+      "Un segundo tester para hacer de sospechoso o detenido.",
+      "El detenido esposado y con algo en la cara o la cabeza (máscara o casco integral).",
+      "Un delito hecho antes con la máscara puesta y otro visto sin ella, para comprobar «Cámara y testigos»."
+    ],
+    "items": [
+      {
+        "name": "clothing_mask",
+        "label": "Máscara",
+        "qty": 1,
+        "why": "La lleva puesta el detenido (prenda de ropa)",
+        "verified": true
+      },
+      {
+        "name": "handcuffs",
+        "label": "Grilletes",
+        "qty": 1,
+        "why": "Esposar al detenido",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Esposa al detenido con la máscara puesta (E ▸ «Esposar»).",
+      "Pulsa E sobre él, a 2 m: sale «Quitar la máscara» (solo con algo en la cara o la cabeza).",
+      "Elígela. Con la ropa por objetos, la máscara y el casco integral van a su inventario; si no, solo dejan de verse.",
+      "Abre Ctrl ▸ Policía ▸ «Cámara y testigos»: ahora salen también los delitos en que le vieron sin máscara.",
+      "Intenta que el detenido se la vuelva a poner mientras siga esposado: no puede."
+    ],
+    "esperado": "Con la cara destapada, «Cámara y testigos» le ve la cara y le salen los delitos hechos sin máscara. Mientras esté esposado no puede volver a taparse. Antes solo podía quitársela el propio detenido.",
+    "siFalla": [
+      "No sale «Quitar la máscara»: el detenido no está esposado, no lleva nada que quitar o estás a más de 2 m.",
+      "Sale un error al elegirla: lo que lleva no cuenta como máscara ni casco integral."
+    ],
+    "sinVerificar": [
+      "Cómo conseguir una máscara concreta: clothing_mask es una prenda con metadatos de diseño; no he comprobado que /daritem la cree utilizable.",
+      "Texto exacto del aviso al agente al quitarla.",
+      "El CHANGELOG no dice que esté publicado en ZAP: «en pruebas»."
+    ],
+    "estado": "en pruebas",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "staff-coordenadas",
+    "title": "Staff: copiar la coordenada con /map y /map4",
+    "kind": "legal",
+    "system": "Staff",
+    "resources": [
+      "socialsystem",
+      "adminsystem"
+    ],
+    "requisitos": [
+      "Staff con la capacidad staff.mapping (Colaborador o superior) y de servicio de staff (/duty)."
+    ],
+    "items": [],
+    "commands": [
+      "/duty (poner o quitar el servicio de staff)",
+      "/map (copia vector3(x, y, z) al portapapeles)",
+      "/map4 (copia vector4(x, y, z, h) con el rumbo)"
+    ],
+    "pasos": [
+      "Ponte de servicio de staff con /duty.",
+      "Escribe /map en el chat. Sale un aviso «Coordenada copiada» y el valor aparece en el chat.",
+      "Pega con Ctrl+V fuera del juego y comprueba que es vector3(x, y, z).",
+      "Repite con /map4: debe pegar vector4(x, y, z, h).",
+      "Escribe /map o /map4 directamente en la consola F8: copia igual.",
+      "Quita el servicio y repite: debe rechazarlo con un aviso."
+    ],
+    "esperado": "Con el servicio puesto, /map y /map4 copian la posición, desde el chat y desde F8. Sin servicio o sin capacidad avisan y no copian.",
+    "siFalla": [
+      "Si avisa de que hace falta estar de servicio, usa /duty.",
+      "Si no copia, anota si lo escribiste en el chat o en F8."
+    ],
+    "sinVerificar": [
+      "El pegado con Ctrl+V fuera de FiveM (el registro de cambios lo deja por comprobar).",
+      "Que Colaborador II y administrador hereden staff.mapping de Colaborador (el código lo declara por herencia)."
+    ],
+    "estado": "en pruebas",
+    "novedad": "05/12/2026"
+  },
+  {
+    "id": "vivienda-dynasty8",
+    "title": "Dynasty 8: la app del móvil para comprar vivienda",
+    "kind": "legal",
+    "system": "Viviendas",
+    "resources": [
+      "housingsystem",
+      "sgphone",
+      "rp_bank"
+    ],
+    "requisitos": [
+      "Un Teléfono con SIM con línea (ver «Conseguir y abrir el móvil»).",
+      "Dinero en el banco: el estudio más barato cuesta 85.000 $ y se paga el 120 % (102.000 $); con hipoteca, la entrada es el 30 % (30.600 $).",
+      "Un personaje con menos de 15 viviendas."
+    ],
+    "items": [
+      {
+        "name": "phone",
+        "label": "Teléfono",
+        "qty": 1,
+        "why": "Abre la app. Cómpralo en Telefonía (con /daritem llega sin SIM).",
+        "verified": true
+      },
+      {
+        "name": "sim",
+        "label": "Tarjeta SIM",
+        "qty": 1,
+        "why": "La línea vive aquí. Cómprala en Telefonía.",
+        "verified": true
+      },
+      {
+        "name": "money",
+        "label": "Efectivo",
+        "qty": 1000,
+        "why": "Para ingresar en el banco (solo lo da un administrador, 1.000 por orden)",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Pulsa F1 para sacar el móvil y abre la app «Dynasty 8» («Casas y apartamentos en venta y en alquiler»).",
+      "En «En venta» prueba la búsqueda («Buscar por nombre o dirección»), los filtros Todos, Bajo, Medio, Alto, Ático y Casas, el precio máximo, la zona y el orden por precio.",
+      "Abre una ficha: ves Detalles (precio, tipo, nivel, garaje, unidades disponibles), la descripción y el desglose con corretaje, banco, impuestos y total. En un edificio, «Elige apartamento».",
+      "Pulsa «Ver en el mapa»: sale «Ruta marcada en el GPS.».",
+      "Pulsa «Comprar»: sale «¿Comprar la propiedad?» con el interruptor «Con hipoteca». Confirma.",
+      "Sale «Solicitud enviada. Te llegará la confirmación.» y, enseguida, el aviso del juego «Enhorabuena: la casa es tuya». Mira la llave en el inventario.",
+      "Abre la pestaña «Mis propiedades»: el piso sale con tu papel (Propietario, Inquilino o Llave) y «Ver en el mapa».",
+      "Desde la puerta del edificio, «En venta o alquiler» → «Comprar en Dynasty 8» abre el móvil directamente en la ficha de ese piso."
+    ],
+    "esperado": "Se cobra una vez del banco (o la entrada, con hipoteca), la llave llega al inventario y el piso pasa de «En venta» a «Mis propiedades». Desde el móvil no hace falta estar en la puerta.",
+    "siFalla": [
+      "«No se ha podido conectar con el servidor.»: pulsa «Reintentar».",
+      "«Esta vivienda ya no está a la venta.»: la compró otro mientras mirabas.",
+      "«No tienes dinero suficiente» o «No te llega para la entrada de la hipoteca»: ingresa en el banco.",
+      "Si la app no sale en el móvil, anota si el teléfono tiene SIM."
+    ],
+    "sinVerificar": [
+      "Si el selector «Elige apartamento» enseña todas las unidades libres del edificio o solo una (la puerta enseña una sola; en la app no lo comprobé).",
+      "Que la app venga instalada de serie en todos los teléfonos (el registro la marca como app por defecto).",
+      "El alquiler no se paga desde la app: la ficha dice «Se alquila en la puerta»."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "05/12/2026"
+  },
+  {
+    "id": "vivienda-visita-apartamento",
+    "title": "Visitar un apartamento antes de comprarlo",
+    "kind": "legal",
+    "system": "Viviendas",
+    "resources": [
+      "housingsystem",
+      "rp_instances"
+    ],
+    "requisitos": [
+      "Un edificio de GTA Online con un piso libre (South Rockford Drive, Power Street, San Andreas Avenue, 4 Integrity Way, Del Perro Heights, Richards Majestic, Weazel Plaza, 3 Alta Street o Eclipse Towers).",
+      "Para comprobar el aislamiento, dos testers a la vez en el mismo edificio."
+    ],
+    "items": [],
+    "commands": [],
+    "pasos": [
+      "Ve a la puerta del edificio y pulsa E → «Entrar» → «En venta o alquiler».",
+      "Elige el piso libre (sale uno solo): el menú ofrece «Visitar el apartamento» y «Comprar en Dynasty 8».",
+      "Pulsa «Visitar el apartamento»: entras sin comprar, con la cámara y el fundido de siempre.",
+      "Con un segundo tester, que haga lo mismo mientras tú sigues dentro: no os veis dentro del piso.",
+      "Sal por la puerta del piso (E → «Salir a la calle»). Tu visita se cierra.",
+      "Vuelve a la puerta y elige «Comprar en Dynasty 8»: se abre el móvil en la ficha de ese piso."
+    ],
+    "esperado": "Cada visitante entra en su propia instancia del mismo piso: nadie se cruza con otro que mira el mismo piso. Visitar no cobra ni da llave. Al salir, la instancia de la visita se destruye.",
+    "siFalla": [
+      "«Estás en otra instancia: sal de ella antes de entrar.»: sal del piso donde estés.",
+      "«Ya estás dentro de una vivienda: sal por su puerta antes de entrar en otra.»",
+      "Si ves al otro visitante dentro, anota el edificio y la hora: es el fallo que esto debía evitar."
+    ],
+    "sinVerificar": [
+      "Qué puedes usar dentro de una visita (almacén, armario o cama): no lo comprobé en código.",
+      "Que dos visitantes que entran a la vez no se vean: el código da una instancia distinta por visitante, pero no se ha probado con dos clientes."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "05/12/2026"
+  },
+  {
+    "id": "vivienda-mismo-piso",
+    "title": "El mismo apartamento para varios jugadores",
+    "kind": "legal",
+    "system": "Viviendas",
+    "resources": [
+      "housingsystem",
+      "rp_instances",
+      "rp_bank"
+    ],
+    "requisitos": [
+      "Dos testers con dinero en el banco (el estudio de 0112 South Rockford Drive cuesta 102.000 $ con gastos; con hipoteca, 30.600 $ de entrada).",
+      "Un edificio de GTA Online con pisos libres."
+    ],
+    "items": [
+      {
+        "name": "money",
+        "label": "Efectivo",
+        "qty": 1000,
+        "why": "Para ingresar en el banco (solo lo da un administrador, 1.000 por orden)",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "El tester A compra un piso del edificio en Dynasty 8 (ver su ficha). Anota su número («Apto. N»).",
+      "El tester B va a la puerta: E → «Entrar» → «En venta o alquiler». Sigue habiendo un piso libre, con otro número.",
+      "B lo compra. Ahora cada uno tiene su piso y su llave.",
+      "A y B entran a la vez con «Mis apartamentos» → «Entrar al apartamento». Dentro no se ven: cada piso es su instancia.",
+      "B intenta abrir el piso de A con su llave: no abre. A, con su llave, solo abre el suyo.",
+      "Para ver la unidad de repuesto: compra todos los pisos libres de un edificio (6 en South Rockford Drive). Al venderse el último se crea otro piso libre (Apto. N+1)."
+    ],
+    "esperado": "Mientras se venda uno, siempre queda otro libre en el edificio. Cada comprador tiene instancia y llaves propias; nadie entra en el piso de otro sin llave ni timbre.",
+    "siFalla": [
+      "Si el edificio se queda sin pisos libres tras vender el último, anota el edificio y la hora.",
+      "Si dos jugadores se ven dentro del mismo piso comprado por uno, anota quién estaba dentro."
+    ],
+    "sinVerificar": [
+      "La unidad de repuesto exige comprar todos los pisos libres de un edificio; no hay comando de staff para forzarlo (el tope es de 200 por edificio).",
+      "Cuántos pisos libres quedan en cada edificio de ZAP."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "05/12/2026"
+  },
+  {
+    "id": "vivienda-garaje-edificio",
+    "title": "Garaje del edificio de apartamentos",
+    "kind": "legal",
+    "system": "Viviendas",
+    "resources": [
+      "housingsystem",
+      "rp_garage",
+      "vehiclesystem"
+    ],
+    "requisitos": [
+      "Un apartamento comprado en 4 Integrity Way, Del Perro Heights, Richards Majestic o Eclipse Towers: son los edificios que tienen punto de garaje.",
+      "Un coche propio: pide a un administrador /darvehiculo y sácalo del aparcamiento de Pillbox (ver «Sacar y guardar el coche en el garaje»).",
+      "Permiso de equipamiento en el piso (el titular lo tiene)."
+    ],
+    "items": [],
+    "commands": [
+      "/darvehiculo <id de servidor> <modelo> (administración; p. ej. blista o sultan)",
+      "/garajes [texto] (staff de mapeo: lista los garajes)"
+    ],
+    "pasos": [
+      "Conduce hasta el garaje del edificio, en la acera junto a su puerta.",
+      "Al volante, junto al punto, pulsa E (ox_target) → «Entrar al garaje»: el coche se guarda y entras en el interior del garaje.",
+      "Dentro, elige un coche: «Sacar este vehículo · plaza N». Sales ya sentado al volante en la calle, sin pantalla negra.",
+      "Vuelve a entrar. Dentro, usa «Subir al apartamento» (ascensor): con varios pisos, elige «Apartamento N».",
+      "Ya en el piso, pulsa E en la puerta → «Salir al garaje»: apareces dentro del garaje con sus coches.",
+      "Pulsa «Salir del garaje» para volver a la calle a pie.",
+      "Con otro tester sin piso en el edificio, comprueba que no puede usar el garaje."
+    ],
+    "esperado": "Guardas y sacas coches sin perder el control ni la cámara. El ascensor lleva a tu piso. Quien no tiene piso en el edificio no entra: «No puedes usar el garaje de este edificio.».",
+    "siFalla": [
+      "«No tienes ningún apartamento en este edificio.» en el ascensor: no tienes piso ahí.",
+      "Si la pantalla se queda negra o la cámara colgada, anota el edificio.",
+      "Si el garaje queda lejos de la acera, anota el edificio: los puntos están «a calibrar en el juego»."
+    ],
+    "sinVerificar": [
+      "«A la azotea» no existe todavía: falta calibrar el helipuerto de cada edificio.",
+      "Los edificios bajos y medios (South Rockford, Power Street, San Andreas, Weazel Plaza, 3 Alta Street) no traen punto de garaje hasta que administración lo coloque.",
+      "El texto exacto de «Entrar al garaje» con el coche en marcha y a qué velocidad deja entrar."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "05/12/2026"
+  },
+  {
+    "id": "conduccion-realista-jugador",
+    "title": "Conducción realista: saltos, bordillos, campo y golpes",
+    "kind": "legal",
+    "system": "Mecánico",
+    "resources": [
+      "mechanicsystem",
+      "vehiclesystem"
+    ],
+    "requisitos": [
+      "Un coche propio con registro (dado con /darvehiculo y sacado del garaje). Un coche de NPC también recibe daño, pero lo pierde con el coche.",
+      "Un coche de calle (Comet, Sultan) y un todoterreno (Sandking XL) para comparar.",
+      "Una rampa o salto (p. ej. la rampa del puerto) y un bordillo alto."
+    ],
+    "items": [],
+    "commands": [
+      "/darvehiculo <id de servidor> <modelo> (administración; p. ej. comet2, sultan o sandking)"
+    ],
+    "pasos": [
+      "Con el Comet (o el Sultan) sal de la carretera por tierra o hierba: resbala mucho más que el Sandking en el mismo sitio. Acelera desde parado: los coches modernos queman menos rueda.",
+      "Salta con el Comet desde la rampa e intenta inclinarlo en el aire (A, D, W, S): no se deja; aterrizas como despegaste. Con una moto sí puedes.",
+      "Tras un aterrizaje duro sale un aviso («Golpe seco: la suspensión lo ha notado.») con un sonido de golpe. Diez saltos seguidos dan como mucho un aviso cada 10 s.",
+      "Sube un bordillo a 50-60 km/h con una rueda delantera: sale «La rueda … pierde aire.» y la presión baja poco a poco hasta reventar tras unos kilómetros.",
+      "Golpea una rueda contra un muro: sale «El coche tira hacia la izquierda/derecha.». Suelta el volante por encima de unos 11 km/h: se va hacia ese lado. Al girar responde como siempre.",
+      "Tras varios golpes sale «La dirección ha quedado tocada: gira menos.»: el coche gira menos que antes. Un golpe muy fuerte puede dar «Huele a aceite quemado: el cárter pierde.».",
+      "Repite tres saltos con el Sandking: aguanta mucho más que el Comet.",
+      "Guarda el coche en el garaje, sal del juego, vuelve a entrar y sácalo: los daños siguen.",
+      "Para ver el diagnóstico, ve al taller: junto al coche pulsa E → «Revisar mantenimiento» y busca la sección «Maltrato»."
+    ],
+    "esperado": "Saltar, subir bordillos deprisa, golpear una rueda o ir por el campo con un coche de calle gasta suspensión, transmisión y motor, desalinea el coche, daña la dirección o toca el cárter. Un todoterreno aguanta mucho más que un deportivo; policía y EMS, con tolerancia 0,7. El anillo de revisión del HUD se enciende con los daños.",
+    "siFalla": [
+      "Si el coche se inclina en el aire, anota el modelo y el salto.",
+      "Si no sale ningún aviso tras un golpe fuerte, anota el modelo y la velocidad: el aviso se limita a uno cada 10 s.",
+      "Si los daños desaparecen al guardar o reconectar con un coche propio, anota la matrícula.",
+      "Si el coche tira solo con las manos en el volante, anótalo: solo debe tirar con las manos fuera."
+    ],
+    "sinVerificar": [
+      "Los números de daño, el agarre por clase y el sonido del aviso son provisionales: se calibran en ZAP.",
+      "Que el cambio del giro máximo con la dirección dañada se note al momento (si el juego lo lee solo al subir al coche, se nota al volver a subir).",
+      "El «mojado» (lluvia) no está hecho todavía: depende de una medida pendiente.",
+      "Nada de esto se ha probado en el juego: solo pasó pruebas automáticas."
+    ],
+    "estado": "en pruebas",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "mecanico-diagnostico-alineacion",
+    "title": "Mecánico: diagnóstico de maltrato y alineación",
+    "kind": "legal",
+    "system": "Mecánico",
+    "resources": [
+      "mechanicsystem",
+      "rp_minigames",
+      "rp_ui",
+      "ox_target",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "De servicio en un taller y dentro de su zona (ver «Fichar en el taller y recibir la dotación»), con un rango que permita «Mantenimiento y reparación de vehículos».",
+      "Un coche que tire hacia un lado o con la dirección tocada (ver «Conducción realista: saltos, bordillos, campo y golpes»). Tú a pie, junto a él.",
+      "Las herramientas de mecánico en el inventario (no se gastan)."
+    ],
+    "items": [
+      {
+        "name": "mechanic_tools",
+        "label": "Herramientas de mecánico",
+        "qty": 1,
+        "why": "Hace falta para alinear. No se gasta. La dotación del turno ya la trae.",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Apunta al coche dañado y pulsa E → «Revisar mantenimiento». Se abre la tarjeta del coche.",
+      "Busca la sección «Maltrato»: «Tira a la izquierda N %» o «a la derecha», «Dirección tocada N %», «Cárter tocado: pierde aceite» y «Rueda …: N PSI y pierde aire». Amarillo hasta el 50 %, rojo desde ahí y siempre en el cárter.",
+      "Pulsa E → «Mantenimiento» → «Alineación y dirección». Solo sale si estás de servicio en el taller, llevas las herramientas y el coche tira o tiene la dirección tocada.",
+      "Mira la animación («Alineando el coche y ajustando la dirección…», 12 s) y completa los tornillos en 2D que salen en el lateral del coche.",
+      "Sale «Coche alineado y dirección ajustada.». Vuelve a «Revisar mantenimiento»: ya no hay «Tira…» ni «Dirección tocada».",
+      "Prueba a conducirlo: ya no tira con las manos fuera y la dirección gira entera.",
+      "Cambia con la rueda de repuesto una rueda que perdía aire: desaparece su fuga. Repara el motor: desaparece «Cárter tocado».",
+      "Sal del taller y mira el coche: «Alineación y dirección» ya no debe salir fuera de la zona."
+    ],
+    "esperado": "La revisión enseña lo que el coche ha sufrido. La alineación lleva 12 s más los tornillos; deja alineación y dirección a cero. El servidor no acepta el final antes de los 12 s.",
+    "siFalla": [
+      "«Este coche no tira ni tiene la dirección tocada.»: no hay nada que alinear.",
+      "«Los tornillos no han quedado bien: vuelve a intentarlo.»: falló el minijuego; no gasta nada.",
+      "Cancelar la animación avisa «Cancelado.» sin fallo.",
+      "Si la opción no sale, comprueba que estás de servicio dentro de la zona del taller y que llevas las herramientas."
+    ],
+    "sinVerificar": [
+      "Qué rango exacto del taller da «Mantenimiento y reparación de vehículos».",
+      "Si la alineación cobra algo al cliente: el código no lo hace.",
+      "Nada de esto se ha probado en el juego: solo pasó pruebas automáticas."
+    ],
+    "estado": "en pruebas",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "staff-conduccion-medidor",
+    "title": "Staff: medidor de conducción /mechmedir y diagnóstico",
+    "kind": "legal",
+    "system": "Mecánico",
+    "resources": [
+      "mechanicsystem",
+      "vehiclesystem",
+      "adminsystem"
+    ],
+    "requisitos": [
+      "El servidor con el modo de desarrollo (el modo de desarrollo) activado: sin él, /mechmedir y /mechwear no hacen nada. Lo activa el propietario.",
+      "Administración para /darvehiculo y /vinfo. /mechmedir y /mechwear no piden rango; solo rp:dev.",
+      "Coches de comparación: comet2, sultan y sandking."
+    ],
+    "items": [],
+    "commands": [
+      "/mechmedir (con el modo de desarrollo: empieza o termina la medición del coche en el que vas; escribe en F8)",
+      "/mechmedir tiron <-1..1> (prueba el tirón de una mala alineación; 0 lo quita)",
+      "/mechmedir sonido <nombre> <conjunto> (prueba un sonido del juego sobre el coche)",
+      "/mechwear <parte> <vida 0-1> (con el modo de desarrollo: fija la vida de una pieza del coche en el que vas; partes: oil, coolant, brakeFluid, pads, clutch, suspension, engine)",
+      "/vinfo (administración: diagnóstico del coche en el que vas)",
+      "/darvehiculo <id de servidor> <modelo> (administración)"
+    ],
+    "pasos": [
+      "Da un comet2, un sultan y un sandking a un tester con /darvehiculo y sácalos de Pillbox.",
+      "Sube a uno y escribe /mechmedir. Abre F8: sale la clase del coche, las ruedas y la lluvia. Conduce: 0-100 km/h, frenada desde 100 km/h, aceleración lateral cada 10 s, caídas, bordillos y el material bajo cada rueda. Acaba solo a los 3 min, al bajarte o con otro /mechmedir.",
+      "Con las manos fuera del volante escribe /mechmedir tiron 0.3: el coche tira hacia un lado (la nota de pruebas espera la izquierda); con -0.3, al contrario. /mechmedir tiron 0 lo quita.",
+      "Prueba un sonido: /mechmedir sonido Drill_Pin_Break DLC_HEIST_FLEECA_SOUNDSET.",
+      "Salta y sube un bordillo a 50 km/h: F8 escribe [impacto] land, [impacto] kerb (con la rueda) y [impacto] hit al golpear una rueda.",
+      "Escribe /vinfo: da tipo, registro, vida de cada pieza y la ventana en curso con los m fuera de asfalto (dosis, 0 en un aparcamiento) y los golpes.",
+      "Con /mechwear suspension 0.3 y luego 0.6 compara cómo bota el coche: al 60 % igual que nuevo, al 30 % ya bota y se balancea.",
+      "Anota los resultados de F8 para calibrar el agarre y la frenada por clase."
+    ],
+    "esperado": "F8 recibe líneas [medir] e [impacto]; /vinfo enseña el diagnóstico. El Sandking resbala menos que el Sultan en tierra. Con esto se calibran los números provisionales (pieza C11).",
+    "siFalla": [
+      "Si /mechmedir no escribe nada en F8, rp:dev no está a 1 o no vas al volante.",
+      "Si /vinfo dice «Sube a un vehículo para ver su diagnóstico.», no estás en un coche.",
+      "«Sin registro de desgaste todavía»: conduce un rato como conductor.",
+      "Si /mechwear dice «Uso: mechwear oil|coolant|…», el nombre de la pieza o la vida no son válidos."
+    ],
+    "sinVerificar": [
+      "Que rp:dev esté a 1 en ZAP.",
+      "Que la tabla de materiales de /mechmedir coincida con la real: es provisional y se verifica con esta prueba.",
+      "Hacia qué lado tira /mechmedir tiron con valor positivo: lo dice la nota del plan, no una prueba."
+    ],
+    "estado": "en pruebas",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "peatones-encanonar-robar",
+    "title": "Encañonar y robar a un peatón",
+    "kind": "ilegal",
+    "system": "Atracos",
+    "resources": [
+      "crimesystem",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Sin trabajo ni policía mínima.",
+      "A pie, fuera de un vehículo, con la pistola en la mano.",
+      "Un peatón normal de la calle: no vale un policía, un animal, un peatón de encargo, de atraco o de Petty Crimes.",
+      "Hueco en el inventario para el botín.",
+      "Cada personaje espera 10 s entre dos encañonamientos y un mismo peatón no se puede volver a encañonar en 10 min: usa peatones distintos."
+    ],
+    "items": [
+      {
+        "name": "WEAPON_PISTOL",
+        "label": "Pistola",
+        "qty": 1,
+        "why": "Arma de fuego para encañonar; cualquiera con munición propia vale. Un bate no sirve",
+        "verified": true
+      },
+      {
+        "name": "ammo-9",
+        "label": "Munición 9 mm",
+        "qty": 30,
+        "why": "Munición de la pistola",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/daritem <objetivo> <objeto> [cantidad] (staff.items; WEAPON_* y ammo-* solo los da un administrador)",
+      "/hash Nombre_Apellido (muestra el #hash del personaje)"
+    ],
+    "pasos": [
+      "Saca la pistola desde el inventario (TAB) y ponla en la mano.",
+      "Acércate a un peatón a 10 m o menos y apúntale con el botón derecho (apuntar con precisión).",
+      "Si no se defiende, levanta las manos y sale el menú de teclas junto a él: X Robar y E Cerrar. Y Secuestrar solo sale con bridas encima; G Tomar de rehén solo con una pistola.",
+      "Primera prueba: pulsa E (Cerrar) o deja de apuntarle 3 s: el peatón huye. Lo mismo si te alejas 15 m.",
+      "Segunda prueba, con otro peatón: acércate a 3 m o menos, apúntale y pulsa X. Te quedas 3 s cacheándole con él con las manos arriba.",
+      "Abre el inventario (TAB): tienes entre 20 y 150 $ en efectivo y, un 10 % de las veces, un objeto (anillo, reloj de lujo, tarjeta en blanco, ganzúa o venda). Después el peatón huye.",
+      "Defensa: repite con varios peatones. Cerca de 1 de cada 7 saca una pistola, avisa «¡Va armado!», vacía un cargador de 12 balas contra ti y huye desarmado. Sin menú. Pruébalo con tu vida llena o con un sanitario cerca."
+    ],
+    "esperado": "Con la pistola en la mano, apuntar a un peatón lo deja con las manos arriba y abre el menú de teclas. Robar tarda 3 s, paga una sola vez y el peatón huye. El 15 % de los peatones se defiende a tiros.",
+    "siFalla": [
+      "«Necesitas un arma de fuego en la mano.»: un bate o un arma blanca no encañona; saca la pistola.",
+      "«Espera un momento.»: han pasado menos de 10 s desde el último encañonamiento.",
+      "No sale el menú: apunta de verdad (botón derecho) a un peatón de a pie a 10 m o menos y fuera de un coche. Si ya le encañonaste hace menos de 10 min, prueba con otro.",
+      "«Estás demasiado lejos.» al robar: acércate a 3 m.",
+      "«No te cabe en el inventario.»: libera hueco."
+    ],
+    "sinVerificar": [
+      "Pieza S3 a S5 con pruebas automáticas; no probada en el juego.",
+      "Si hace falta munición cargada para encañonar: el servidor solo comprueba que el arma es de fuego y está en la mano.",
+      "Tiempo exacto de la huida del peatón y calibración del menú de teclas junto al ped."
+    ],
+    "estado": "en pruebas",
+    "novedad": "05/12/2026"
+  },
+  {
+    "id": "peatones-secuestro-escolta-vehiculo",
+    "title": "Secuestrar a un peatón: bridas, escolta y meterlo en un vehículo",
+    "kind": "ilegal",
+    "system": "Atracos",
+    "resources": [
+      "crimesystem",
+      "rp_inventory",
+      "ox_target"
+    ],
+    "requisitos": [
+      "Sin trabajo ni policía mínima.",
+      "Pistola en la mano y bridas en el inventario para secuestrar.",
+      "Un peatón normal de la calle (mismas reglas que en «Encañonar y robar a un peatón»).",
+      "Un vehículo con plazas libres a 5 m o menos."
+    ],
+    "items": [
+      {
+        "name": "WEAPON_PISTOL",
+        "label": "Pistola",
+        "qty": 1,
+        "why": "Arma de fuego en la mano para encañonar y poner las bridas",
+        "verified": true
+      },
+      {
+        "name": "ammo-9",
+        "label": "Munición 9 mm",
+        "qty": 30,
+        "why": "Munición de la pistola",
+        "verified": true
+      },
+      {
+        "name": "ziptie",
+        "label": "Bridas",
+        "qty": 2,
+        "why": "Se gasta una al secuestrar",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/daritem <objetivo> <objeto> [cantidad] (staff.items; WEAPON_* y ammo-* solo los da un administrador)",
+      "/hash Nombre_Apellido (muestra el #hash del personaje)"
+    ],
+    "pasos": [
+      "Encañona a un peatón con la pistola (ver «Encañonar y robar a un peatón»). Con bridas encima, el menú trae Y Secuestrar.",
+      "Pulsa Y: 2,5 s poniéndole las bridas. Pierdes una brida y el peatón queda quieto, esposado, y ya no sale el menú.",
+      "Pulsa E sobre él (ox_target): «Escoltar» (puedes hacerlo sin arma, a pie), «Dejar de escoltar» y «Cortar las bridas». Elige «Escoltar»: te sigue agarrado del brazo.",
+      "Llévalo hasta un vehículo y pulsa E sobre el vehículo: sale una opción por plaza libre («Meter delante», «Meter detrás a la izquierda», «Meter detrás a la derecha» y, en los grandes, «Meter en la plaza N»).",
+      "Elige «Meter detrás a la derecha»: el peatón sube andando y se sienta en esa plaza.",
+      "Pulsa E sobre el vehículo, a pie, y elige «Sacar al secuestrado» (vale cualquiera, también un compañero): baja y sigue cautivo y esposado.",
+      "Escóltalo otra vez y aléjate más de 5 m o súbete a un vehículo: se suelta solo. Déjalo atado 10 min sin nadie cerca y también se suelta.",
+      "Cierra con E → «Cortar las bridas» (también vale un compañero o la policía): el peatón huye."
+    ],
+    "esperado": "El peatón queda cautivo con las bridas, te sigue del brazo y se sienta en la plaza que elijas. Se puede sacar del coche y cortarle las bridas. Cada opción aparece solo cuando toca.",
+    "siFalla": [
+      "No sale Y Secuestrar: no llevas bridas («Necesitas unas bridas.»).",
+      "No sale «Escoltar»: el peatón no está cautivo o ya lo lleva otro (uno a la vez).",
+      "No salen las plazas: ve a pie, escoltándolo, a 5 m o menos del vehículo. Mientras el menú de teclas está abierto, ox_target no funciona.",
+      "«Esa plaza no está libre.»: elige otra.",
+      "Si el modelo no tiene la plaza pedida, el peatón sube a la última libre."
+    ],
+    "sinVerificar": [
+      "Piezas S6 y S7 con pruebas automáticas; no probadas en el juego.",
+      "El cautivo escoltado va enganchado como el detenido de la policía; no anda con animación de pasos.",
+      "Cuántas plazas muestra cada modelo de vehículo en el juego."
+    ],
+    "estado": "en pruebas",
+    "novedad": "05/12/2026"
+  },
+  {
+    "id": "peatones-rehen",
+    "title": "Tomar de rehén a un peatón o a un jugador esposado",
+    "kind": "ilegal",
+    "system": "Atracos",
+    "resources": [
+      "crimesystem",
+      "rp_inventory",
+      "ox_target"
+    ],
+    "requisitos": [
+      "Una pistola en la mano: solo valen pistolas y revólveres (WEAPON_PISTOL, WEAPON_COMBATPISTOL, WEAPON_REVOLVER…); un fusil solo encañona.",
+      "Para un jugador: dos testers. El rehén tiene que ir esposado (grilletes o bridas) o caído, nunca de pie y libre.",
+      "A pie, sin llevar ya a otro rehén."
+    ],
+    "items": [
+      {
+        "name": "WEAPON_PISTOL",
+        "label": "Pistola",
+        "qty": 1,
+        "why": "Pistola en la mano del captor",
+        "verified": true
+      },
+      {
+        "name": "ammo-9",
+        "label": "Munición 9 mm",
+        "qty": 30,
+        "why": "Munición; ejecutar es un disparo real",
+        "verified": true
+      },
+      {
+        "name": "ziptie",
+        "label": "Bridas",
+        "qty": 2,
+        "why": "Dejar al peatón cautivo o esposar al otro tester",
+        "verified": true
+      },
+      {
+        "name": "handcuffs",
+        "label": "Grilletes",
+        "qty": 1,
+        "why": "Esposar al otro tester (alternativa a las bridas)",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/daritem <objetivo> <objeto> [cantidad] (staff.items; WEAPON_* y ammo-* solo los da un administrador)",
+      "/hash Nombre_Apellido (muestra el #hash del personaje)",
+      "/unarrest <objetivo> (staff Moderador: quita esposas y escolta si el rehén se queda bloqueado)"
+    ],
+    "pasos": [
+      "Peatón encañonado: apúntale a 10 m o menos y pulsa G «Tomar de rehén». Te acercas solo hasta 1,5 m y queda enganchado delante de ti con la postura de rehén.",
+      "Peatón cautivo con bridas: con la pistola en la mano, pulsa E sobre él → «Tomar de rehén».",
+      "Mientras dura, solo andas y apuntas: no disparas, no corres, no saltas, no te cubres y no subes a un vehículo. El menú de teclas se queda junto al rehén: X Soltar, Y Ejecutar. E no lo cierra.",
+      "Pulsa X «Soltar»: un empujón. Un peatón que solo estaba encañonado queda libre y huye; uno con bridas sigue cautivo.",
+      "Repite y pulsa Y «Ejecutar»: disparo real a la cabeza. El daño, la muerte y los avisos de disparos y homicidio son los del juego.",
+      "Jugador: el otro tester va esposado (E sobre él → «Esposar» con grilletes o bridas) o caído. Con la pistola en la mano, pulsa E sobre él → «Tomar de rehén». Él solo puede mover la cámara, hablar y escribir.",
+      "Se suelta solo si guardas la pistola, te alejas, caes, mueres, te esposan o te desconectas."
+    ],
+    "esperado": "El rehén queda enganchado delante del captor. Soltar lo empuja y ejecutar es un disparo real. Un jugador de pie y libre no sale como rehén. Cada toma avisa a la policía como «Toma de rehén en curso».",
+    "siFalla": [
+      "«Necesitas una pistola en la mano.»: el arma que llevas no es una pistola de la lista.",
+      "«Solo puedes tomar de rehén a alguien esposado o caído.»: esposa o derriba al otro tester.",
+      "«Ya está retenido por otra persona.»: lo lleva otro captor.",
+      "No sale «Tomar de rehén» en E: saca la pistola; las opciones solo existen con ella en la mano.",
+      "El rehén jugador se queda bloqueado: el staff usa /unarrest.",
+      "No ejecutes a un jugador sin avisarle: el disparo es real y le mata o le deja caído."
+    ],
+    "sinVerificar": [
+      "Pieza S9 con 27 pruebas automáticas; no probada en el juego con dos clientes.",
+      "El enganche del rehén jugador esposado o caído, con sus propias animaciones, está sin calibrar.",
+      "Las animaciones y el enganche vienen de TakeHostage; el aspecto exacto de la postura no está confirmado en el juego."
+    ],
+    "estado": "en pruebas",
+    "novedad": "05/12/2026"
+  },
+  {
+    "id": "peatones-aviso-denuncia",
+    "title": "Aviso a la policía y denuncia del peatón",
+    "kind": "ilegal",
+    "system": "Atracos",
+    "resources": [
+      "crimesystem",
+      "govsystem",
+      "policesystem",
+      "rp_mdt"
+    ],
+    "requisitos": [
+      "Dos testers: un criminal con pistola y un agente de policía fichado de servicio (fuera de servicio no recibe avisos).",
+      "Para la prueba con testigos: otro peatón a la vista del criminal; sin ellos, un callejón.",
+      "Un vehículo de emergencias cerca del criminal detenido, para «Cámara y testigos» (o estar a 5 m o menos de uno).",
+      "Alta y fichaje del policía en «Policía: dar el trabajo, fichar y armería»; esposar en «Policía: esposar, cachear, escoltar y meter en el vehículo»."
+    ],
+    "items": [
+      {
+        "name": "WEAPON_PISTOL",
+        "label": "Pistola",
+        "qty": 1,
+        "why": "El criminal encañona y roba",
+        "verified": true
+      },
+      {
+        "name": "ammo-9",
+        "label": "Munición 9 mm",
+        "qty": 30,
+        "why": "Munición de la pistola",
+        "verified": true
+      },
+      {
+        "name": "ziptie",
+        "label": "Bridas",
+        "qty": 2,
+        "why": "Secuestrar y esposar al criminal si falta el grillete",
+        "verified": true
+      },
+      {
+        "name": "handcuffs",
+        "label": "Grilletes",
+        "qty": 1,
+        "why": "El agente esposa al criminal",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/daritem <objetivo> <objeto> [cantidad] (staff.items; WEAPON_* y ammo-* solo los da un administrador)",
+      "/hash Nombre_Apellido (muestra el #hash del personaje)"
+    ],
+    "pasos": [
+      "El agente ficha de servicio y se queda en las inmediaciones.",
+      "El criminal roba a un peatón a la vista de testigos (otro peatón o el agente). Entra el aviso de la centralita (10-90, prioridad 1, a todas las agencias): «Atraco a un peatón a punta de pistola».",
+      "Repite con un secuestro con bridas («Secuestro de un peatón en curso») y con una toma de rehén («Toma de rehén en curso»). Cada hecho da 4 estrellas solo si alguien lo ve (testigo, cámara o agente).",
+      "Repite en un callejón sin testigos: el aviso no sube las estrellas.",
+      "Denuncia: tras un robo o un secuestro, deja libre y vivo al peatón (corta las bridas o espera a que huya). A los 30 s y con un 70 % sale «Denuncia: atraco a punta de pistola» o «Denuncia: secuestro». Si el peatón muere o sigue retenido, no llama.",
+      "Máscara: roba con máscara y quítatela antes de que pasen los 30 s. La denuncia cuenta lo que se vio al cometer el hecho: te deja como sospechoso por descripción, no como identificado.",
+      "El agente esposa al criminal y usa Ctrl ▸ Policía ▸ «Cámara y testigos» sobre él: salen los delitos atribuibles.",
+      "Comprueba el artículo de cada uno: robo SAPC 211, secuestro SAPC 207, toma de rehén SAPC 210.5 (36 meses y 15 000 $)."
+    ],
+    "esperado": "Cada hecho produce su aviso con el título del sistema. «Cámara y testigos» pasa a la ficha del detenido los tres hechos con su artículo. La denuncia sale a los 30 s con un 70 %.",
+    "siFalla": [
+      "No llega el aviso: el agente no está de servicio.",
+      "No suben las estrellas: nadie lo vio (sin testigos, cámaras ni agentes).",
+      "No hay denuncia: la víctima murió o sigue retenida, o falló la tirada del 70 %. Repite.",
+      "«Cámara y testigos» no sale: el agente debe ir en un vehículo de emergencias o estar a 5 m o menos de uno."
+    ],
+    "sinVerificar": [
+      "Pieza S1 y arreglo del 06/12/2026 con pruebas automáticas; no probados en el juego.",
+      "Dónde se ve el aviso en pantalla del agente (radio, mini-dispatch U o tablet).",
+      "El código 10-90 consta en el CHANGELOG; no abrí la configuración de govsystem para confirmarlo.",
+      "El SAPC 210.5 se añade al arrancar rp_mdt; no verificado que ya esté en ZAP."
+    ],
+    "estado": "en pruebas",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "bandas-bridas-vehiculo",
+    "title": "Bridas de banda: llevar a alguien y meterlo en un coche",
+    "kind": "ilegal",
+    "system": "Bandas",
+    "resources": [
+      "rp_gangs",
+      "policesystem",
+      "ox_target"
+    ],
+    "requisitos": [
+      "Dos testers: un miembro de una banda de prueba (con permiso gangs.use) y otro, de pie y libre.",
+      "Crea la banda de prueba con «Crear una banda y gestionar miembros» y mete al primero con /factionadd.",
+      "Un vehículo con plazas libres a 5 m o menos."
+    ],
+    "items": [
+      {
+        "name": "ziptie",
+        "label": "Bridas",
+        "qty": 2,
+        "why": "El miembro de banda ata al otro tester",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/daritem <objetivo> <objeto> [cantidad] (staff.items; WEAPON_* y ammo-* solo los da un administrador)",
+      "/hash Nombre_Apellido (muestra el #hash del personaje)",
+      "/unarrest <objetivo> (staff Moderador: quita esposas y escolta si alguien se queda bloqueado)"
+    ],
+    "pasos": [
+      "El miembro de banda pulsa E sobre el otro tester y elige «Poner una brida».",
+      "Elige «Llevar»: el atado camina agarrado del brazo.",
+      "Pulsa E sobre un vehículo cercano: sale una opción por plaza libre («Meter delante», «Meter detrás a la izquierda», «Meter detrás a la derecha» y, en los grandes, «Meter en la plaza N»). Elige una.",
+      "El atado se sienta en esa plaza. Comprueba que es la elegida.",
+      "Pulsa E sobre el vehículo y elige «Sacar del vehículo».",
+      "Elige «Soltar» y por último «Cortar la brida»."
+    ],
+    "esperado": "Las opciones de vehículo solo aparecen mientras llevas a alguien con brida o lo has metido. El atado se sienta en la plaza elegida y puede sacarse con «Sacar del vehículo».",
+    "siFalla": [
+      "«No perteneces a una banda.»: el tester no está en la banda de prueba.",
+      "«No llevas bridas.»: da bridas con /daritem.",
+      "«Solo se puede con quien lleva una brida.»: la víctima va con grilletes y no con brida.",
+      "No salen las plazas: primero «Llevar» y ve a 5 m o menos del vehículo.",
+      "Alguien se queda atado: el staff usa /unarrest."
+    ],
+    "sinVerificar": [
+      "Pieza S8 con pruebas automáticas; no probada en el juego con dos clientes.",
+      "Texto exacto del error si la plaza ya no está libre."
+    ],
+    "estado": "en pruebas",
+    "novedad": "05/12/2026"
+  },
+  {
+    "id": "delitos-catalogo-articulos",
+    "title": "Delitos visibles: cada delito con su artículo",
+    "kind": "ilegal",
+    "system": "Delitos visibles",
+    "resources": [
+      "govsystem",
+      "crimesystem",
+      "rp_mdt",
+      "rp_prision",
+      "policesystem"
+    ],
+    "requisitos": [
+      "Dos testers: el autor y un policía de servicio (lspd, lssd o sahp).",
+      "El autor actúa a cara descubierta y a la vista de peatones del mundo abierto o de una cámara; sin testigo ni cámara no hay delito que ver.",
+      "El policía consulta con «Reconocer» (ox_target a 3 m) o con Ctrl ▸ Policía ▸ «Cámara y testigos» (ficha «Cámara y testigos»).",
+      "No hay comando de staff que cree un delito: se comete jugando. Para limpiar las estrellas entre pruebas, un administrador usa /quitarbusqueda."
+    ],
+    "items": [],
+    "commands": [
+      "/quitarbusqueda [id] (group.admin): quita las estrellas de búsqueda; sin id, a ti mismo"
+    ],
+    "pasos": [
+      "Comete una acción de la lista de abajo con la cara descubierta y con peatones o una cámara delante.",
+      "El policía se acerca a 3 m y pulsa E ▸ «Reconocer»: mira el artículo de la línea («SAPC 211», «SAVC 2800.2»…).",
+      "Atracar a un peatón, una tienda o un buque: SAPC 211, 4 estrellas (antes eran 2). Robo de vehículo, boosting, desguace y helicóptero: SAVC 10851.",
+      "Contenedores del puerto o laboratorio asaltado: SAPC 459. Falsificar documentos: SAPC 470. Manipular un cajero: SAPC 532. Intrusión en la red de cajeros: SAPC 502. Forzar un cajero: SAPC 487.",
+      "Conductor de fuga de un atraco: SAVC 2800.2. Lanzar armas (suministros): tráfico de armas, 18 USC 922(a)(1)(A). Dinero falsificado: 18 USC 471. Carterista: SAPC 488. Atropello sin muerte ni huida: SAVC 23103.",
+      "Fugarse de prisión: 4 estrellas, SAPC 4530 en Bolingbroke y SAPC 4532 en County Jail. Incumplir la libertad condicional: 2 estrellas, SAPC 3056.",
+      "Fabricar droga o alcohol (laboratorio, destilería): el aviso sale en su sitio, pero no se atribuye a nadie: ni autor, ni estrellas, ni artículo.",
+      "En la MDT, abre el código penal y comprueba que existen los artículos nuevos SAPC 532, SAPC 502, SAPC 3056, SABP 23301, 18 USC 471 y SAPC 466."
+    ],
+    "esperado": "Cada delito sale con su artículo en «Reconocer» y en «Cámara y testigos»; ninguno queda «sin clasificar». Los atracos violentos dan 4 estrellas y la fuga de prisión también.",
+    "siFalla": [
+      "«Sin coincidencias»: nadie lo vio, el autor llevaba máscara o se ha cambiado de ropa (mira la ficha «Identificar no destapa»).",
+      "Sin estrellas: sin testigo ni cámara no hay hecho; repite delante de un peatón.",
+      "Un delito sale «sin clasificar» o con un artículo distinto al de la lista: apunta la acción exacta y avisa."
+    ],
+    "sinVerificar": [
+      "No he podido comprobar en el juego qué acciones concretas de cada encargo disparan cada tipo de hecho; la lista sale del CHANGELOG y de config/crime_map.lua.",
+      "Los textos exactos del código penal en la pantalla de la MDT no se han revisado."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "delitos-identificar-no-destapa",
+    "title": "Identificar a un sospechoso no destapa sus delitos",
+    "kind": "legal",
+    "system": "Delitos visibles",
+    "resources": [
+      "govsystem",
+      "policesystem"
+    ],
+    "requisitos": [
+      "Un policía de servicio (lspd, lssd o sahp): da el trabajo y ficha como en la ficha «Policía: dar el trabajo, fichar y armería».",
+      "Un segundo tester para hacer de sospechoso o detenido.",
+      "Un delito visto con la cara tapada: el autor lleva máscara, atraca a un peatón delante de testigos y después se cambia de ropa."
+    ],
+    "items": [
+      {
+        "name": "clothing_mask",
+        "label": "Máscara",
+        "qty": 1,
+        "why": "El autor se la pone antes del delito (prenda de ropa; mejor comprarla en la tienda de ropa)",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_PISTOL",
+        "label": "Pistola",
+        "qty": 1,
+        "why": "Arma corta sin licencia (SAPC 25400 al incautarla). Solo lo da un administrador con /daritem.",
+        "verified": true
+      },
+      {
+        "name": "ammo-9",
+        "label": "Munición 9 mm",
+        "qty": 24,
+        "why": "Munición de la pistola. Solo lo da un administrador con /daritem.",
+        "verified": true
+      },
+      {
+        "name": "handcuffs",
+        "label": "Grilletes",
+        "qty": 1,
+        "why": "Esposar al detenido",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/quitarbusqueda [id] (group.admin): limpiar estrellas entre pruebas"
+    ],
+    "pasos": [
+      "El autor se pone la máscara y encañona a un peatón con la pistola (ver la ficha de atraco y secuestro de peatones). Después se cambia de ropa.",
+      "El policía se acerca al autor, pulsa E ▸ «Identificar» y pide su documentación.",
+      "Ahora pulsa E ▸ «Reconocer» a 3 m (o esposa y abre «Cámara y testigos»).",
+      "Repite con el autor a cara descubierta y la misma ropa del delito: ahora sí debe salir el delito."
+    ],
+    "esperado": "Con máscara y ropa cambiada, «Identificar» da su nombre pero no le atribuye el atraco: «Reconocer» dice «Sin coincidencias». Solo se confirman los delitos en que le vieron la cara sin máscara (si ahora va a cara descubierta) o con la misma ropa que lleva.",
+    "siFalla": [
+      "El atraco sale atribuido tras identificar: es el fallo que arregla esta pieza; apunta ropa, máscara y hora.",
+      "Nunca sale nada, ni a cara descubierta: confirma que el delito lo vio un testigo o una cámara."
+    ],
+    "sinVerificar": [
+      "Si «Identificar» enseña ahora más datos que su nombre y su identificador: no lo he comprobado.",
+      "Que /daritem cree una prenda clothing_mask utilizable (lleva metadatos de diseño): no verificado."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "delitos-antecedentes-48h",
+    "title": "Antecedentes de 48 horas y «Ropa parecida»",
+    "kind": "legal",
+    "system": "Delitos visibles",
+    "resources": [
+      "govsystem",
+      "rp_mdt",
+      "policesystem"
+    ],
+    "requisitos": [
+      "Un policía de servicio (lspd, lssd o sahp): da el trabajo y ficha como en la ficha «Policía: dar el trabajo, fichar y armería».",
+      "Un segundo tester para hacer de sospechoso o detenido.",
+      "Un delito visto por testigos o cámara (por ejemplo, la venta de droga a un peatón), de preferencia reciente.",
+      "Para el reinicio: staff con acceso a la consola del servidor."
+    ],
+    "items": [
+      {
+        "name": "handcuffs",
+        "label": "Grilletes",
+        "qty": 1,
+        "why": "Esposar al detenido",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/quitarbusqueda [id] (group.admin): quita las estrellas pero no los antecedentes"
+    ],
+    "pasos": [
+      "El autor comete un delito delante de testigos o de una cámara y espera a que las estrellas bajen a cero.",
+      "El policía pulsa E ▸ «Reconocer» a 3 m: el delito sigue ahí, con «hace N min», el lugar y la fuente.",
+      "Pide al staff reiniciar el recurso govsystem y repite «Reconocer»: el antecedente debe seguir (se guarda 48 horas reales, también tras un reinicio).",
+      "Si otro jugador conectado lleva exactamente la misma ropa, «Reconocer» o «Cámara y testigos» no atribuyen lo que solo encaja por la ropa: sale «Ropa parecida» sin artículo.",
+      "Esposa al autor, ábrele la ficha y encarcélalo con «Encarcelar · expediente #N»: los antecedentes de los cargos de la ficha se cierran y ya no salen en «Reconocer».",
+      "Anula la ficha en la MDT (o deja que caduque) y comprueba que sus antecedentes vuelven a verse."
+    ],
+    "esperado": "Los antecedentes duran 48 h, aparte de las estrellas. «Encarcelar» cierra los que lleva la ficha; anularla los reabre. Con alguien vestido igual conectado, lo que solo encaja por la ropa sale como «Ropa parecida».",
+    "siFalla": [
+      "«Sin coincidencias» tras bajar las estrellas: el autor ha cambiado de ropa o se tapa la cara; los antecedentes son de lo visto, no de su nombre.",
+      "Tras el reinicio desaparecen: es un fallo de la tabla dispatch_records; avisa con la hora del delito."
+    ],
+    "sinVerificar": [
+      "No he confirmado el comando de reinicio de un recurso (depende de la consola del servidor).",
+      "Cómo copiar la ropa de un tester a otro para provocar «Ropa parecida»: no hay comando verificado; hay que vestirlos igual a mano.",
+      "La caducidad de 48 h es de tiempo real y no puede probarse sin esperar dos días."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "delitos-cabeza-reconocer",
+    "title": "El delito sobre la cabeza en persecución y «Reconocer»",
+    "kind": "legal",
+    "system": "Delitos visibles",
+    "resources": [
+      "govsystem",
+      "policesystem",
+      "socialsystem"
+    ],
+    "requisitos": [
+      "Un policía de servicio (lspd, lssd o sahp): da el trabajo y ficha como en la ficha «Policía: dar el trabajo, fichar y armería».",
+      "Un segundo tester para hacer de sospechoso o detenido.",
+      "El sospechoso con estrellas de búsqueda reales: cometió un delito visto por testigos o cámara y va a cara descubierta o con la misma ropa.",
+      "El policía a pie o en coche, de servicio, dentro del radio indicado."
+    ],
+    "items": [
+      {
+        "name": "handcuffs",
+        "label": "Grilletes",
+        "qty": 1,
+        "why": "Esposar al detenido",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/quitarbusqueda [id] (group.admin): limpiar estrellas entre pruebas"
+    ],
+    "pasos": [
+      "El sospechoso comete un delito visto (SAPC 211 contra un peatón da 4 estrellas) y se queda a la vista.",
+      "El policía se acerca: sobre su cabeza ve «SOSPECHOSO» y debajo el delito más grave, por ejemplo «SAPC 211 · Robo» o «Tentativa · …». Sale a 10 m con 1 o 2 estrellas, a 15 m con 3 y a 20 m con 4 o 5.",
+      "Sin estrellas (espera a que bajen), el policía pulsa E sobre la persona a 3 m ▸ «Reconocer». No la detiene.",
+      "Mira el panel lateral: artículo, «hace N min», lugar, «Por la cara» o «Por la ropa» y la fuente. Si no hay nada, «Sin coincidencias».",
+      "Un tercer jugador con la misma ropa cerca: lo que solo encaja por la ropa pasa a «Ropa parecida»."
+    ],
+    "esperado": "En persecución, el agente de servicio ve el delito más grave sobre la cabeza del sospechoso a la distancia de sus estrellas. «Reconocer» lista sus antecedentes de 48 h atribuibles ahora, sin dar su nombre.",
+    "siFalla": [
+      "No ves la etiqueta: estás de paisano o fuera de servicio, o el sospechoso está fuera del radio de sus estrellas.",
+      "La opción «Reconocer» no sale: debes estar de servicio y a 3 m o menos."
+    ],
+    "sinVerificar": [
+      "Los radios de 10, 15 y 20 m salen del CHANGELOG: no los he medido en config.",
+      "El aspecto del panel lateral no se ha visto en el juego."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "delitos-prostituta-calle",
+    "title": "Servicio de una prostituta en la calle: SAPC 647(b)",
+    "kind": "ilegal",
+    "system": "Delitos visibles",
+    "resources": [
+      "crimesystem",
+      "govsystem"
+    ],
+    "requisitos": [
+      "Un coche con el asiento del copiloto libre (no moto, bici, barco, aeronave ni tren).",
+      "Dinero en efectivo o negro para pagar, o ninguno para dejarlo fiado (deuda).",
+      "Un policía de servicio para comprobar el delito; sin testigo ni cámara, no hay hecho.",
+      "Punto fijo en uno de los 21 barrios, por ejemplo Strawberry o Davis."
+    ],
+    "items": [
+      {
+        "name": "money",
+        "label": "Efectivo",
+        "qty": 450,
+        "why": "Paga el servicio (completo sin preservativo). Solo lo da un administrador con /daritem.",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/daritem <objetivo> money 450 (administrador)"
+    ],
+    "pasos": [
+      "Para el coche a 30 m o menos de ella, apúntala con la cámara y pulsa E «Invitar a subir».",
+      "Contratarla no avisa a nadie. Aparca en un sitio apartado cuando te lo pida.",
+      "Elige servicio, condición y forma de pago (efectivo, negro o nada) y confirma. El servicio ya cuenta como hecho, pagado o fiado.",
+      "Si un testigo o una cámara lo ve, ganas una estrella y la incidencia lleva SAPC 647(b).",
+      "El policía comprueba con «Reconocer» (a 3 m) o «Cámara y testigos» que sale el artículo."
+    ],
+    "esperado": "Contratarla no avisa. El servicio en la calle es un hecho para los testigos: una estrella y SAPC 647(b), pagado o fiado.",
+    "siFalla": [
+      "Sin estrella: nadie lo ha visto; el servicio exige un sitio apartado, así que usa una cámara cercana.",
+      "No sale «Invitar a subir»: estás a más de 30 m, vas sin copiloto libre o no eres el conductor."
+    ],
+    "sinVerificar": [
+      "El servicio exige parar donde ningún peatón a 75 m tiene línea de visión; no he comprobado cómo lo ve entonces un testigo (¿una cámara, otro peatón que llegue?).",
+      "Textos exactos del resumen y las opciones de pago."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "delitos-forzar-casa",
+    "title": "Forzar la puerta de una casa sin alarma: SAPC 459",
+    "kind": "ilegal",
+    "system": "Delitos visibles",
+    "resources": [
+      "housingsystem",
+      "govsystem",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Una casa de otro con puerta física y sin la mejora de alarma.",
+      "Un vecino o una cámara con vista a la puerta. Con alarma, avisa la alarma como antes.",
+      "Un policía de servicio para comprobar el delito."
+    ],
+    "items": [
+      {
+        "name": "lockpick",
+        "label": "Ganzúa",
+        "qty": 1,
+        "why": "Herramienta de robo",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Ponte a 3 m de la puerta de la casa con la ganzúa en el inventario.",
+      "Fuerza la cerradura desde la interacción de la puerta y gana el minijuego (cada intento gasta una ganzúa).",
+      "La puerta se abre. Si un vecino o una cámara te ha visto, ganas dos estrellas y la incidencia lleva SAPC 459.",
+      "Repite en una casa con alarma: avisa la alarma, no el vecino.",
+      "El policía comprueba con «Reconocer» o «Cámara y testigos» que sale SAPC 459."
+    ],
+    "esperado": "Una puerta forzada con éxito en una casa sin alarma lo puede denunciar un vecino que lo vea: dos estrellas y SAPC 459. Con alarma, avisa la alarma. Un policía de servicio queda fuera.",
+    "siFalla": [
+      "Sin estrellas: nadie lo vio.",
+      "La puerta no deja forzarla: la casa no permite el robo o falta la ganzúa."
+    ],
+    "sinVerificar": [
+      "La interacción exacta que abre la partida de forzar la puerta no la he leído en el cliente.",
+      "En código, forzar no exige policías conectados (RequiredCop = 0), pero la ficha «Dar llaves de casa» dice que sí: no lo he resuelto."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "delitos-caza-sin-licencia",
+    "title": "Cazar sin licencia: SAFG 3007",
+    "kind": "ilegal",
+    "system": "Delitos visibles",
+    "resources": [
+      "govsystem",
+      "rp_mdt",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Cazador fuera de servicio de gobierno; un policía de servicio con permiso de licencias (mdt.licenses.manage) para dar la licencia.",
+      "Una zona con fauna (ciervos, jabalíes…); la caza vuelve con rp_hunting 1.4.0.",
+      "Un testigo, otro peatón o una cámara a la vista para ver el delito."
+    ],
+    "items": [
+      {
+        "name": "WEAPON_MUSKET",
+        "label": "Mosquete",
+        "qty": 1,
+        "why": "Arma de caza. Solo lo da un administrador con /daritem.",
+        "verified": true
+      },
+      {
+        "name": "ammo-musket",
+        "label": "Munición .50",
+        "qty": 12,
+        "why": "Munición del mosquete. Solo lo da un administrador con /daritem.",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/daritem <objetivo> WEAPON_MUSKET (administrador)",
+      "/quitarbusqueda [id] (group.admin)"
+    ],
+    "pasos": [
+      "Sin licencia: dispara a un animal a menos de 250 m con el mosquete. Si alguien lo ve, una estrella y SAFG 3007; como mucho un hecho cada 2 minutos por cazador.",
+      "El policía comprueba el artículo con «Reconocer» a 3 m. No cuenta además como disparos (SAPC 246.3).",
+      "El policía abre la MDT ▸ Ciudadanos ▸ ficha del cazador ▸ Licencias, elige la de caza (hunting), pone una fecha de caducidad y un motivo, y la concede.",
+      "Espera hasta 60 s (la licencia se consulta cada minuto) y vuelve a disparar a un animal."
+    ],
+    "esperado": "Sin licencia de caza: SAFG 3007, una estrella si alguien lo ve. Con la licencia vigente que da la policía en la MDT, disparar a un animal no es delito ni hecho.",
+    "siFalla": [
+      "Sigue dando delito con licencia: espera 60 s o comprueba que la licencia está vigente y no suspendida.",
+      "Sin delito sin licencia: nadie lo ve, el animal no es de la lista del servidor, o no han pasado 2 minutos desde el último hecho."
+    ],
+    "sinVerificar": [
+      "El texto exacto del tipo de licencia de caza y del botón de conceder en la MDT.",
+      "rp_hunting no está en la lista de recursos del perfil de esta guía.",
+      "No he comprobado si el mosquete exige además licencia de armas."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "delitos-arma-a-la-vista",
+    "title": "Enseñar un arma: fuera cuenta, dentro de un interior no",
+    "kind": "ilegal",
+    "system": "Delitos visibles",
+    "resources": [
+      "govsystem",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Un peatón a la vista, en la calle y también dentro de un interior (tienda con dependiente, edificio, casa).",
+      "Un policía de servicio para ver el artículo."
+    ],
+    "items": [
+      {
+        "name": "WEAPON_PISTOL",
+        "label": "Pistola",
+        "qty": 1,
+        "why": "Arma corta sin licencia (SAPC 25400 al incautarla). Solo lo da un administrador con /daritem.",
+        "verified": true
+      },
+      {
+        "name": "ammo-9",
+        "label": "Munición 9 mm",
+        "qty": 24,
+        "why": "Munición de la pistola. Solo lo da un administrador con /daritem.",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/quitarbusqueda [id] (group.admin)"
+    ],
+    "pasos": [
+      "En la calle, saca la pistola ante un peatón: una estrella y SAPC 417 («Exhibir un arma de forma amenazante»).",
+      "Entra en un interior (casa, edificio o tienda con dependiente o cámara) y saca el arma: no debe contar, tampoco en tiendas con dependiente o cámara.",
+      "Dispara dentro con testigos: eso sí cuenta como disparos.",
+      "En una galería de tiro de Ammu-Nation, disparar no es delito. Para el policía de servicio, enseñar el arma tampoco cuenta."
+    ],
+    "esperado": "Decisión del propietario del 06/12/2026: enseñar un arma dentro de cualquier interior no cuenta, tampoco en tiendas con dependiente o cámara. Disparar dentro sí cuenta.",
+    "siFalla": [
+      "Cuenta dentro de un interior: apunta el interior exacto (puede no estar registrado como interior para el juego).",
+      "No cuenta en la calle: sin testigo ni cámara no hay hecho; vuelve a sacarla pasados unos 20 s."
+    ],
+    "sinVerificar": [
+      "No ha cambiado código: es una decisión confirmada de lo que ya existía; por eso queda «en pruebas»."
+    ],
+    "estado": "en pruebas",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "delitos-ficha-arresto",
+    "title": "Ficha de arresto única: esposar, «Encarcelar» desde el borrador y caducidad",
+    "kind": "legal",
+    "system": "Delitos visibles",
+    "resources": [
+      "rp_mdt",
+      "govsystem",
+      "policesystem",
+      "rp_prision"
+    ],
+    "requisitos": [
+      "Un policía de servicio (lspd, lssd o sahp): da el trabajo y ficha como en la ficha «Policía: dar el trabajo, fichar y armería».",
+      "Un segundo tester para hacer de sospechoso o detenido.",
+      "El sospechoso con un delito visto, de preferencia, para que la ficha se abra con cargos."
+    ],
+    "items": [
+      {
+        "name": "handcuffs",
+        "label": "Grilletes",
+        "qty": 1,
+        "why": "Esposar al detenido",
+        "verified": true
+      },
+      {
+        "name": "police_tablet",
+        "label": "Tablet policial",
+        "qty": 1,
+        "why": "Abrir el MDT a pie",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/jail <objetivo> [meses] [motivo] (staff Moderador)",
+      "/unarrest <objetivo> (staff Moderador)"
+    ],
+    "pasos": [
+      "El policía esposa al detenido (E ▸ «Esposar»).",
+      "Esposar abre su ficha de arresto en la agencia, o reutiliza la que ya tenga abierta, con los delitos que se le pueden atribuir ahora. Si entran cargos, el agente recibe el aviso con el número de la ficha.",
+      "Pulsa E sobre el detenido: sale «Encarcelar · expediente #N» ya en borrador. Sin ningún cargo no deja encarcelar: «La ficha no tiene cargos».",
+      "Abre «Cámara y testigos», la ficha nueva de la MDT y la de la ficha ciudadana: todas usan esa misma ficha. Un mismo incidente y artículo entra una sola vez.",
+      "Con una ficha pendiente de ingreso, intenta hacer otra desde la MDT: no deja.",
+      "Confirma «Encarcelar» desde el borrador: se firma con su número y el detenido ingresa.",
+      "Ficha sin cambios 24 h: caduca y se anula con registro; sus antecedentes vuelven a verse y el agente recibe el aviso. Un borrador vacío, de esposar y soltar, se borra."
+    ],
+    "esperado": "Una sola ficha de arresto por detenido, desde el momento de esposar. «Encarcelar · expediente #N» sale ya con el borrador. Una ficha abierta caduca a las 24 h.",
+    "siFalla": [
+      "No sale «Encarcelar»: el detenido no está esposado a tu lado (4 m) o no eres de servicio en policía.",
+      "«La ficha no tiene cargos»: añade un cargo en la MDT o usa «Cámara y testigos» ▸ «Añadir a la ficha de arresto».",
+      "Dos fichas para el mismo detenido: apunta quién y a qué hora las abrió."
+    ],
+    "sinVerificar": [
+      "Si esposar sin delitos atribuibles muestra algún aviso con el número de la ficha: en código solo se avisa cuando entran cargos.",
+      "La caducidad se comprueba cada 30 minutos y al arrancar rp_mdt; no se puede probar sin esperar 24 h reales.",
+      "El aspecto del borrador en la MDT no se ha visto en el juego."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "delitos-incautacion-cacheo",
+    "title": "Lo que quitas al cachear va a la ficha con su artículo",
+    "kind": "legal",
+    "system": "Delitos visibles",
+    "resources": [
+      "policesystem",
+      "rp_mdt",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Un policía de servicio (lspd, lssd o sahp): da el trabajo y ficha como en la ficha «Policía: dar el trabajo, fichar y armería».",
+      "Un segundo tester para hacer de sospechoso o detenido.",
+      "El detenido esposado (o caído) con objetos ilegales en el inventario. El policía, de servicio en una agencia de policía (lspd, lssd, sahp)."
+    ],
+    "items": [
+      {
+        "name": "handcuffs",
+        "label": "Grilletes",
+        "qty": 1,
+        "why": "Esposar al detenido",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_PISTOL",
+        "label": "Pistola",
+        "qty": 1,
+        "why": "Arma corta sin licencia (SAPC 25400 al incautarla). Solo lo da un administrador con /daritem.",
+        "verified": true
+      },
+      {
+        "name": "ammo-9",
+        "label": "Munición 9 mm",
+        "qty": 24,
+        "why": "Munición de la pistola. Solo lo da un administrador con /daritem.",
+        "verified": true
+      },
+      {
+        "name": "packaged_weed",
+        "label": "Marihuana envasada",
+        "qty": 12,
+        "why": "12 o más en un movimiento: sugiere SAHS 11359 (venta); menos, SAHS 11357 (posesión)",
+        "verified": true
+      },
+      {
+        "name": "meth_bag",
+        "label": "Metanfetamina envasada",
+        "qty": 5,
+        "why": "5 o más: SAHS 11351 (venta); menos, SAHS 11377",
+        "verified": true
+      },
+      {
+        "name": "lockpick",
+        "label": "Ganzúa",
+        "qty": 1,
+        "why": "Herramienta de robo",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_SMG",
+        "label": "Subfusil",
+        "qty": 1,
+        "why": "Automática: sugiere SAPC 32625. Solo lo da un administrador con /daritem.",
+        "verified": true
+      },
+      {
+        "name": "weaponlicense",
+        "label": "Licencia de armas",
+        "qty": 1,
+        "why": "Con licencia vigente en la MDT, la pistola no sugiere artículo",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/daritem <objetivo> packaged_weed 12",
+      "/daritem <objetivo> WEAPON_PISTOL (administrador)"
+    ],
+    "pasos": [
+      "Da al detenido la pistola, la droga y la ganzúa. Esposa y pulsa E ▸ «Cachear» sobre él.",
+      "Arrastra del inventario del detenido al tuyo cada objeto. El agente recibe un aviso: «Anotado en la ficha #N: Pistola ×1 · sugiere SAPC 25400».",
+      "Queda anotado el objeto, la cantidad, el número de serie, quién y cuándo. Si no hay ficha abierta, se abre el borrador.",
+      "Pulsa E ▸ «Encarcelar · expediente #N»: el diálogo enseña los cargos sugeridos que aún no están en la ficha, cada uno con «Añadir el cargo» marcado. Los marcados suman sus meses y su multa.",
+      "Los artículos sugeridos: pistola sin licencia SAPC 25400, armas largas SAPC 30605, automáticas SAPC 32625, explosivos SAPC 18710, ganzúas SAPC 466 (2 meses, 1.000 $) y lo robado SAPC 496.",
+      "Repite con la licencia de armas vigente en la MDT: la pistola ya no sugiere artículo.",
+      "Haz que otro jugador que no es policía de servicio le quite algo al esposado: solo queda en el registro, no en la ficha."
+    ],
+    "esperado": "Lo que un agente de servicio quita a un detenido esposado o caído se anota solo en su ficha de arresto abierta, con el artículo sugerido; «Encarcelar» lo ofrece. Armas largas de caza y escopetas de corredera no son ilegales.",
+    "siFalla": [
+      "Sin aviso: no estás de servicio en policía, el objeto no es ilegal o el sospechoso no está esposado ni caído.",
+      "La droga no cambia de artículo: lo que cuenta es la cantidad de un mismo movimiento."
+    ],
+    "sinVerificar": [
+      "La vista de lo incautado dentro de la MDT no está compilada aún: solo se ve el aviso y el diálogo de «Encarcelar».",
+      "Requiere las migraciones rp_mdt 0018 y policesystem 0011 en ZAP, que no he comprobado.",
+      "Algún objeto de la lista de contrabando (p. ej. advancedlockpick) no consta como ítem del inventario."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "delitos-incautacion-prision-almacen",
+    "title": "Incautación al ingresar en prisión y almacén de pruebas con ficha",
+    "kind": "legal",
+    "system": "Delitos visibles",
+    "resources": [
+      "rp_prision",
+      "policesystem",
+      "rp_mdt",
+      "rp_inventory"
+    ],
+    "requisitos": [
+      "Un policía de servicio (lspd, lssd o sahp): da el trabajo y ficha como en la ficha «Policía: dar el trabajo, fichar y armería».",
+      "Un segundo tester para hacer de sospechoso o detenido.",
+      "El policía con la capacidad evidence.collect para abrir el almacén de pruebas.",
+      "Una ficha de arresto con el detenido esposado y a 4 m para encarcelarlo."
+    ],
+    "items": [
+      {
+        "name": "handcuffs",
+        "label": "Grilletes",
+        "qty": 1,
+        "why": "Esposar al detenido",
+        "verified": true
+      },
+      {
+        "name": "WEAPON_PISTOL",
+        "label": "Pistola",
+        "qty": 1,
+        "why": "Arma corta sin licencia (SAPC 25400 al incautarla). Solo lo da un administrador con /daritem.",
+        "verified": true
+      },
+      {
+        "name": "ammo-9",
+        "label": "Munición 9 mm",
+        "qty": 24,
+        "why": "Munición de la pistola. Solo lo da un administrador con /daritem.",
+        "verified": true
+      },
+      {
+        "name": "packaged_weed",
+        "label": "Marihuana envasada",
+        "qty": 12,
+        "why": "Lo ilegal que lleva al ingresar",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/releasefromjail <objetivo> [motivo] (staff Moderador)"
+    ],
+    "pasos": [
+      "El detenido lleva pistola y droga encima. Esposa y encarcela con «Encarcelar · expediente #N».",
+      "Al ingresar, lo ilegal ya no se guarda con sus pertenencias: se incauta y queda anotado en la ficha, con su artículo sugerido. El evento de ingreso dice «N incautados».",
+      "Cuando salga de la cárcel, la pistola y la droga no le vuelven (antes le volvían al salir): se comprueba con la ficha «Prisión: salida y pertenencias».",
+      "Por otro lado, quita algo a otro detenido al cachearlo (ficha anterior) y ve a la comisaría: «Almacén de pruebas».",
+      "Arrastra el objeto desde tu inventario al almacén. Sale «Registrar incautación»: ofrece la ficha de arresto que anotaste en las últimas 48 h.",
+      "Elige la ficha: la persona, la relación y el caso salen de ella. Escribe el motivo y pulsa «Depositar». Si eliges «Ninguna: escribir la persona», se escriben a mano como antes."
+    ],
+    "esperado": "Al ingresar con ficha, lo ilegal se incauta y queda en ella; no se guarda con las pertenencias. El almacén de pruebas ofrece la ficha de donde sale lo depositado.",
+    "siFalla": [
+      "«Esa ficha de arresto ya no está disponible»: caducó o fue anulada; vuelve a arrastrar el objeto.",
+      "No sale la ficha en el formulario: lo que depositas no lo anotaste como agente en las últimas 48 h.",
+      "No abre el almacén: falta el rango o la capacidad evidence.collect."
+    ],
+    "sinVerificar": [
+      "Dónde está exactamente el punto «Almacén de pruebas» de cada comisaría (no consta en el código leído).",
+      "Si el objeto incautado en el ingreso se puede ver o recuperar luego desde la MDT: la vista aún no está compilada.",
+      "Requiere las migraciones rp_mdt 0018 y policesystem 0011 en ZAP."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "delitos-indice-centralita",
+    "title": "Índice de sospechosos y rótulos de la Centralita",
+    "kind": "legal",
+    "system": "Delitos visibles",
+    "resources": [
+      "govsystem",
+      "socialsystem"
+    ],
+    "requisitos": [
+      "Staff con acceso al F8 (consola del cliente) y a `resmon`.",
+      "Un policía de servicio y, para la comparación, uno o más buscados conectados."
+    ],
+    "items": [],
+    "commands": [
+      "resmon 1 (consola F8)"
+    ],
+    "pasos": [
+      "Sin ningún buscado conectado, el policía mira `resmon 1` en F8: govsystem debe quedar en 0,00 ms en reposo.",
+      "Haz que un jugador consiga estrellas (un delito visto) y comprueba que su rótulo «SOSPECHOSO» sale al policía cercano.",
+      "Aleja al policía de todo buscado: no debe recibir la lista vacía cada 2 s, solo una vez.",
+      "Pide una consulta (Reconocer o «Cámara y testigos»): el sospechoso se busca por su personaje con un índice, sin recorrer cientos de incidencias."
+    ],
+    "esperado": "Los rótulos de sospechoso cada 2 s no hacen nada si no hay buscados conectados y la consulta no recorre hasta 1.000 incidencias. En las pruebas con 400 jugadores simulados, la CPU de Lua pasó de 71 a 48 ms.",
+    "siFalla": [
+      "govsystem sube en reposo: apunta cuántos jugadores y buscados hay, y la cifra de `resmon`.",
+      "El policía no ve «SOSPECHOSO»: no está de servicio o está lejos del sospechoso."
+    ],
+    "sinVerificar": [
+      "Las cifras de rendimiento son de pruebas automáticas; el CHANGELOG dice que no se han medido con `resmon` en el juego.",
+      "`resmon` es un comando de la consola de FiveM, no de los recursos: no lo he verificado en código."
+    ],
+    "estado": "publicado en ZAP",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "policia-camara-testigos",
+    "title": "Policía: «Cámara y testigos» junto a la patrulla",
+    "kind": "legal",
+    "system": "Policía",
+    "resources": [
+      "govsystem",
+      "rp_mdt",
+      "policesystem"
+    ],
+    "requisitos": [
+      "Un policía de servicio (lspd, lssd o sahp): da el trabajo y ficha como en la ficha «Policía: dar el trabajo, fichar y armería».",
+      "Un segundo tester para hacer de sospechoso o detenido.",
+      "Un detenido esposado (o sentado detrás) a 50 m o menos.",
+      "Dentro de un vehículo de emergencias o a 5 m o menos de uno (sirena de policesystem).",
+      "Un delito visto del detenido a cara descubierta, o con la misma ropa que lleva."
+    ],
+    "items": [
+      {
+        "name": "handcuffs",
+        "label": "Grilletes",
+        "qty": 1,
+        "why": "Esposar al detenido",
+        "verified": true
+      }
+    ],
+    "commands": [],
+    "pasos": [
+      "Esposa al detenido. Estando sentado en tu patrulla, abre el radial (Ctrl) ▸ Policía ▸ «Cámara y testigos».",
+      "Sal del coche y quédate a 5 m o menos de la patrulla: la opción también sale a pie.",
+      "Elige al detenido de la lista («Detenidos a 50 m o menos»): salen sus delitos atribuibles, con hora, lugar, fuente y reconocimiento.",
+      "Pulsa «Añadir a la ficha de arresto»: pasan a su ficha abierta (también si está pendiente de ingreso). Ya en la ficha, salen como «ya en la ficha».",
+      "Aléjate más de 5 m de la patrulla: la opción debe negarse."
+    ],
+    "esperado": "«Cámara y testigos» vale dentro de un vehículo de emergencias o a 5 m o menos de uno, a pie. El servidor mide la distancia y reconoce la patrulla por el modelo.",
+    "siFalla": [
+      "«Solo un agente de servicio en su vehículo de emergencias o junto a él»: estás a más de 5 m o el vehículo no es de la lista de sirenas.",
+      "«No hay ningún detenido a 50 m o menos»: esposa a alguien más cerca.",
+      "«Sin coincidencias»: nada de lo denunciado se le puede atribuir ahora."
+    ],
+    "sinVerificar": [
+      "Qué modelos cuentan como vehículo de emergencias: la lista de sirenas de policesystem no la he revisado.",
+      "El CHANGELOG no dice que esté publicado en ZAP: «en pruebas»."
+    ],
+    "estado": "en pruebas",
+    "novedad": "06/12/2026"
+  },
+  {
+    "id": "delitos-secuestro-peatones-aviso",
+    "title": "Atraco y secuestro de peatones: aviso y denuncia con el aspecto del hecho",
+    "kind": "ilegal",
+    "system": "Delitos visibles",
+    "resources": [
+      "crimesystem",
+      "govsystem",
+      "rp_mdt"
+    ],
+    "requisitos": [
+      "Fuera de servicio de gobierno; un arma de fuego en la mano y bridas para secuestrar.",
+      "Un peatón del mundo abierto, a 10 m o menos, a pie.",
+      "Un policía de servicio con la tablet o el MDT para ver el aviso."
+    ],
+    "items": [
+      {
+        "name": "WEAPON_PISTOL",
+        "label": "Pistola",
+        "qty": 1,
+        "why": "Arma de fuego en la mano. Solo lo da un administrador con /daritem.",
+        "verified": true
+      },
+      {
+        "name": "ammo-9",
+        "label": "Munición 9 mm",
+        "qty": 12,
+        "why": "Munición. Solo lo da un administrador con /daritem.",
+        "verified": true
+      },
+      {
+        "name": "ziptie",
+        "label": "Bridas",
+        "qty": 2,
+        "why": "Esposar o secuestrar con brida",
+        "verified": true
+      }
+    ],
+    "commands": [
+      "/quitarbusqueda [id] (group.admin)"
+    ],
+    "pasos": [
+      "Apunta con la pistola a un peatón a 10 m o menos: levanta las manos y aparece el menú de teclas (X, Y, G; E cierra).",
+      "Elige «Robar»: te da el botín una vez y el peatón huye. Con testigos cerca llega el aviso a la policía y salen 4 estrellas: SAPC 211.",
+      "Repite con «Secuestrar» (bridas): SAPC 207. Con «Tomar de rehén»: SAPC 210.5. Los tres avisos salen como 10-90, prioridad 1, a todas las agencias.",
+      "Quítate la máscara o cámbiate de ropa después del hecho y espera unos 30 s: la víctima, si vive, puede denunciar (70 %). La denuncia cuenta cómo ibas vestido en el momento del hecho, no al llamar.",
+      "El policía mira la incidencia y «Reconocer»: el origen en la centralita es el del hecho."
+    ],
+    "esperado": "Atraco, secuestro y toma de rehén de peatones ya avisan a la policía (antes la incidencia fallaba al crearse: ni aviso, ni estrellas, ni delito). La denuncia de la víctima usa el aspecto del momento del hecho.",
+    "siFalla": [
+      "Sin aviso: sin testigo ni cámara solo hay denuncia, después, de la víctima viva (70 % a los 30 s).",
+      "«Necesitas un arma de fuego en la mano.»: saca la pistola.",
+      "«Necesitas unas bridas.»: falta ziptie para «Secuestrar»."
+    ],
+    "sinVerificar": [
+      "Qué teclas y textos exactos muestra el menú en cada opción más allá de «Robar», «Secuestrar» y «Tomar de rehén».",
+      "La ficha «Secuestro» (encargo del muelle de Del Perro) es otro sistema: no cambia con esto.",
+      "El CHANGELOG no dice que esté publicado en ZAP: «en pruebas»."
+    ],
+    "estado": "en pruebas",
+    "novedad": "06/12/2026"
   }
 ]

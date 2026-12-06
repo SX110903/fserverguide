@@ -262,14 +262,15 @@ const give = (it) => `/daritem #TUHASH ${it.name} ${it.qty || 1}`;
 const giveNote = `<div class="notice"><p><strong>Cómo darse los ítems.</strong> Un miembro del staff con permiso de objetos escribe <code>/daritem #HASH objeto cantidad</code> (alias <code>/giveitem</code>). El objetivo es el <code>#hash</code> del personaje o <code>Nombre_Apellido</code>, nunca el id. Tu #hash aparece en el menú del jugador (F12); el staff también lo ve con <code>/hash Nombre_Apellido</code>. El dinero (<code>money</code>, <code>black_money</code>), las armas (<code>WEAPON_…</code>) y la munición (<code>ammo-…</code>) solo los da un administrador. Desde la consola, <code>/additem id objeto cantidad</code> (requiere <code>group.admin</code>). En los ejemplos, cambia <code>#TUHASH</code> por el tuyo.</p><p>Si aún no tienes acceso, conecta y pide al staff que apruebe tu código de solicitud.</p></div>`;
 const copyBtn = (text) =>
   `<button class="btn mini" type="button" data-cmd="${esc(text)}" aria-label="Copiar ${esc(text)}">${icon("copy", "sm")}</button>`;
+const when = (t) => (t.novedad ? ` · Novedad ${t.novedad.slice(0, 5)}` : "");
 function testCard(t) {
-  return `<a class="result" href="#/prueba/${encodeURIComponent(t.id)}">${icon(t.kind === "ilegal" ? "key" : "shield")}<div><strong>${esc(t.title)}</strong><small>${esc(t.system)} · ${t.items.length} ${t.items.length === 1 ? "ítem" : "ítems"}${t.sinVerificar.length ? " · con puntos sin verificar" : ""}</small></div>${icon("chev", "arrow sm")}</a>`;
+  return `<a class="result" href="#/prueba/${encodeURIComponent(t.id)}">${icon(t.kind === "ilegal" ? "key" : "shield")}<div><strong>${esc(t.title)}</strong><small>${esc(t.system)} · ${t.items.length} ${t.items.length === 1 ? "ítem" : "ítems"}${when(t)}${t.estado === "en pruebas" ? " · en pruebas" : ""}${t.sinVerificar.length ? " · con puntos sin verificar" : ""}</small></div>${icon("chev", "arrow sm")}</a>`;
 }
 function testsPage(params) {
   return page(
     "Cómo probar cada sistema",
     "Requisitos, ítems con su nombre interno, comando para dártelos, pasos numerados, resultado esperado y qué revisar si falla. Legales e ilegales.",
-    `${giveNote}<div class="filterbar">${searchField("test-query", "Buscar una prueba", "Ej. atraco, taladro, MDT, golf…", params.get("q") || "")}${select("kind-filter", "Tipo", [["", "Legales e ilegales"], ["ilegal", "Ilegales"], ["legal", "Legales"]], params.get("tipo") || "")}</div><p>${link("#/objetos", "Tabla de ítems de prueba por sistema", "inlink")}</p><div id="tests-output"></div>`,
+    `${giveNote}<div class="filterbar">${searchField("test-query", "Buscar una prueba", "Ej. atraco, taladro, MDT, golf…", params.get("q") || "")}${select("kind-filter", "Tipo", [["", "Legales e ilegales"], ["ilegal", "Ilegales"], ["legal", "Legales"], ["novedad", "Solo novedades"]], params.get("tipo") || "")}</div><p>${link("#/objetos", "Tabla de ítems de prueba por sistema", "inlink")} · ${link("#/pruebas?tipo=novedad", "Novedades del 5 y 6 de diciembre", "inlink")}</p><div id="tests-output"></div>`,
   );
 }
 function testResults() {
@@ -277,7 +278,9 @@ function testResults() {
     k = document.querySelector("#kind-filter").value,
     w = terms(q);
   const found = tests.filter(
-    (t) => (!k || t.kind === k) && matches(testIndex.get(t.id), w),
+    (t) =>
+      (!k || (k === "novedad" ? t.novedad : t.kind === k)) &&
+      matches(testIndex.get(t.id), w),
   );
   history.replaceState(null, "", "#/pruebas" + queryString({ q, tipo: k }));
   const out = Object.keys(kinds)
@@ -330,7 +333,7 @@ function testDetail(t) {
  ${block("Pasos de la prueba", richList(t.pasos, "ol"))}
  ${block("Resultado esperado", `<p>${rich(t.esperado)}</p>`)}
  ${block("Si falla, revisa", richList(t.siFalla) + link("#/discord/error", "Abrir la plantilla de error", "inlink"))}
- </article><aside>${t.sinVerificar.length ? `<section class="panel"><div class="chip">Sin verificar</div><h2>Puntos sin confirmar</h2>${richList(t.sinVerificar)}</section>` : `<section class="panel"><div class="chip">Verificado en el código</div><p>Los nombres de ítems y comandos de esta ficha se han comprobado en el código del servidor. Falta confirmar el recorrido en FiveM.</p></section>`}
+ </article><aside>${t.estado ? `<section class="panel"><div class="chip">Novedad ${esc(t.novedad)}</div><p class="meta">${t.estado === "publicado en ZAP" ? "Publicada en el servidor de pruebas ZAP. Falta confirmar el recorrido en FiveM." : "Todavía en pruebas: puede no estar disponible en ZAP."}</p></section>` : ""}${t.sinVerificar.length ? `<section class="panel"><div class="chip">Sin verificar</div><h2>Puntos sin confirmar</h2>${richList(t.sinVerificar)}</section>` : `<section class="panel"><div class="chip">Verificado en el código</div><p>Los nombres de ítems y comandos de esta ficha se han comprobado en el código del servidor. Falta confirmar el recorrido en FiveM.</p></section>`}
  <section class="panel"><h2>Recursos</h2><p class="meta">${esc(t.resources.join(" · "))}</p>${peers.length ? `<h3>Fichas de la guía</h3><ul>${peers
    .slice(0, 6)
    .map((e) => `<li>${link(ficha(e.id), e.title)}</li>`)
@@ -421,9 +424,9 @@ function coverage() {
     .join("");
   return page(
     "Cobertura del perfil",
-    "Inventario comprobado el 3 de diciembre de 2026 en el perfil activo de ZAP y en el listado que anunciaba FiveM.",
+    "Inventario comprobado el 6 de diciembre de 2026 en el perfil activo de ZAP y en el listado que anunciaba FiveM.",
     `<div class="guide"><section class="notice"><p><strong>${profile.recursos.length} recursos del perfil · ${entries.length} fichas.</strong> Un recurso puede incluir varias actividades. Los modelos y servicios compartidos aparecen en las fichas donde se aprecia su efecto.</p></section>
- <h2>Cómo leer la evidencia</h2><p>«Observación en FiveM» indica un recorrido o un paso documentado con un personaje. Consulta en la ficha el alcance, la fecha o el perfil observado. «Prueba de jugador pendiente» señala lo que aún necesita esa comprobación. La presencia de un recurso en el servidor solo confirma que ese recurso se anuncia.</p><p>El inventario también anunciaba ${esc(profile.servicios.join(" y "))}, dos servicios de FiveM adicionales al conjunto de 97.</p></div><h2 class="section-label">Recursos y fichas</h2><div class="twocol">${rows}</div>`,
+ <h2>Cómo leer la evidencia</h2><p>«Observación en FiveM» indica un recorrido o un paso documentado con un personaje. Consulta en la ficha el alcance, la fecha o el perfil observado. «Prueba de jugador pendiente» señala lo que aún necesita esa comprobación. La presencia de un recurso en el servidor solo confirma que ese recurso se anuncia.</p><p>El inventario también anunciaba ${esc(profile.servicios.join(" y "))}, dos servicios de FiveM adicionales al conjunto de ${profile.recursos.length}.</p></div><h2 class="section-label">Recursos y fichas</h2><div class="twocol">${rows}</div>`,
   );
 }
 async function copyTemplate(id, button) {

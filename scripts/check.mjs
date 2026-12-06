@@ -18,7 +18,7 @@ const entries = parts.flat();
 const known = new Set(profile.recursos),
   covered = new Set(),
   ids = new Set();
-assert.equal(known.size, 97, "Revisar el catálogo al cambiar el perfil");
+assert.equal(known.size, 98, "Revisar el catálogo al cambiar el perfil");
 assert.deepEqual(profile.servicios, ["hardcap", "monitor"]);
 const text = (value, name) =>
   assert.ok(typeof value === "string" && value.trim().length > 0, name);
@@ -101,6 +101,11 @@ for (const t of tests) {
   for (const res of t.resources)
     assert.ok(known.has(res), t.id + ": recurso fuera del perfil " + res);
   assert.ok(Array.isArray(t.items) && Array.isArray(t.commands), t.id);
+  assert.equal(!!t.estado, !!t.novedad, t.id + ": estado y novedad van juntos");
+  if (t.estado) {
+    assert.ok(["publicado en ZAP", "en pruebas"].includes(t.estado), t.id + " estado");
+    assert.match(t.novedad, /^\d{2}\/\d{2}\/2026$/, t.id + " novedad");
+  }
   assert.ok(Array.isArray(t.sinVerificar), t.id + " sinVerificar");
   for (const it of t.items) {
     assert.match(it.name, /^[\w-]+$/, t.id + " ítem " + it.name);

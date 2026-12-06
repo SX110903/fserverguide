@@ -430,7 +430,7 @@
     "resources": [
       "rp_fauna"
     ],
-    "intro": "Este paquete permite representar animales adicionales. El circuito de caza, transporte de presas y carnicería está desactivado en el perfil actual.",
+    "intro": "Este paquete permite representar animales adicionales. La caza y la pesca tienen su propia ficha, «Caza y pesca».",
     "who": "Cualquier jugador puede observar un animal presente en su entorno.",
     "start": "Si durante el juego aparece una especie adicional, obsérvala con otro jugador en el mismo lugar.",
     "steps": [
@@ -2430,5 +2430,36 @@
       "cleanup": "Recoge el material de prueba y deja anotada la recompensa. Quien preparó el evento restaura su estado previo."
     },
     "issues": "Con suministros desactivados no habrá avisos espontáneos. Alcanzar el nivel del teléfono por sí solo no inicia un evento."
+  },
+  {
+    "id": "caza-pesca",
+    "title": "Caza y pesca",
+    "group": "Deporte y ocio",
+    "resources": [
+      "rp_hunting"
+    ],
+    "intro": "Abate animales o saca peces de cualquier agua del mapa y véndelos en la carnicería o en la lonja.",
+    "who": "Cualquier jugador a pie. Cazar sin la licencia de caza que concede la policía en el MDT es una infracción si alguien lo ve. Pescar es libre.",
+    "start": "Para cazar, lleva un arma de caza y un cuchillo y camina por el campo o el monte. Para pescar, compra caña, cebo y cubeta en una tienda de pesca (muelle de Del Perro, Paleto o el Alamo) y usa la caña junto al agua.",
+    "steps": [
+      "Caza: abate un animal y apunta al cadáver para recogerlo entero o despiezarlo. Puedes llevarlo, dejarlo, cargarlo en un pickup o una furgoneta y venderlo en la carnicería de Cypress Flats.",
+      "Los depredadores (pumas, lobos, felinos y osos) solo atacan si los hieres o te acercas a menos de 5 m, y te dejan en paz cinco minutos si caes.",
+      "Pesca: lanza manteniendo el clic y clava cuando se hunda el flotador. En la pelea mantén la tensión en la zona verde.",
+      "Echa el pez a la cubeta si quieres que siga vivo, o suéltalo. En la lonja puedes vender el pescado (vivo vale más), filetear el muerto y ver los récords de la semana."
+    ],
+    "controls": [
+      "Apunta al animal o a la cubeta y pulsa E. Ctrl abre el radial para dejar la presa, elegir cebo y echar el pez a la cubeta.",
+      "Pesca: mantén y suelta clic izquierdo para lanzar; clic izquierdo para clavar y recoger; A/D inclinan la caña y S baja la punta; clic derecho cancela o corta el sedal."
+    ],
+    "test": {
+      "setup": "Un tester con arma de caza y cuchillo, otro con caña, cebo y cubeta, y un policía con permiso de licencias. El material lo da el staff con /daritem; las armas, un administrador.",
+      "steps": [
+        "Cazador: abatid un animal, despiezadlo y vended la carne y la piel en la carnicería. Probad con y sin la licencia de caza en el MDT.",
+        "Pescador: lanzad, clavad, pelead y echad el pez a la cubeta. Vendedlo en la lonja y filetead uno muerto."
+      ],
+      "expect": "La presa se recoge o se despieza y se paga en efectivo. El pez queda vivo solo en la cubeta, y otro jugador ve caña, sedal y pez. Con licencia de caza no hay delito.",
+      "cleanup": "Vended o soltad las presas y los peces, recoged la cubeta del suelo y guardad la caña."
+    },
+    "issues": "La caza está publicada en ZAP; la pesca sigue en pruebas y sin la migración de récords en ZAP. Una presa que nadie recoge se pudre a los 30 minutos."
   }
 ]

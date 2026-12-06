@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-03",
+  "fecha": "2026-12-06",
   "recursos": [
     "adminsystem",
     "baseevents",
@@ -57,6 +57,7 @@
     "rp_gym",
     "rp_health",
     "rp_hud",
+    "rp_hunting",
     "rp_identity",
     "rp_instances",
     "rp_inventory",

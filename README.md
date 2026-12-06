@@ -10,7 +10,7 @@ Vercel toma la configuración de `vercel.json`. La navegación por fragmentos pe
 
 ## Actualizar el catálogo
 
-El inventario público del 3 de diciembre de 2026 contiene 97 recursos del perfil. Las fichas de `data/` describen tanto los sistemas jugables como los recursos de soporte. Un sistema puede depender de varios recursos y un recurso puede sostener varios recorridos.
+El inventario público del 6 de diciembre de 2026 contiene 98 recursos del perfil (97 el 3 de diciembre y `rp_hunting` desde el 6). Las fichas de `data/` describen tanto los sistemas jugables como los recursos de soporte. Un sistema puede depender de varios recursos y un recurso puede sostener varios recorridos.
 
 Al actualizar la guía, compara el perfil activo y los manifiestos con las configuraciones y las acciones que se cargan en el cliente. Comprueba los controles reemplazados por el radial y los valores que sobreescribe el perfil. Una observación en FiveM documenta el paso concreto, la fecha o la revisión y las limitaciones de esa prueba. Para una prueba pendiente, deja sin rellenar el campo opcional `evidence`.
 
